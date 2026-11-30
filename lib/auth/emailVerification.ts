@@ -1,5 +1,6 @@
 'use server';
 
+import type { Role } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { generateToken, hashToken } from '@/lib/auth/tokens';
 import { sendVerificationEmail } from '@/lib/email/send';
@@ -38,7 +39,9 @@ export async function sendVerificationForNewUser(userId: string, email: string):
   }
 }
 
-export async function verifyEmailToken(token: string): Promise<{ success: true } | { error: string }> {
+export async function verifyEmailToken(
+  token: string,
+): Promise<{ success: true; userId: string; role: Role } | { error: string }> {
   try {
     const tokenHash = hashToken(token);
     const record = await prisma.emailVerificationToken.findUnique({ where: { tokenHash } });
@@ -46,12 +49,12 @@ export async function verifyEmailToken(token: string): Promise<{ success: true }
       throw new Error('This verification link is invalid or has expired.');
     }
 
-    await prisma.$transaction([
-      prisma.user.update({ where: { id: record.userId }, data: { emailVerifiedAt: new Date() } }),
+    const [user] = await prisma.$transaction([
+      prisma.user.update({ where: { id: record.userId }, data: { emailVerifiedAt: new Date() }, select: { id: true, role: true } }),
       prisma.emailVerificationToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
     ]);
 
-    return { success: true };
+    return { success: true, userId: user.id, role: user.role };
   } catch (err) {
     return { error: err instanceof Error ? err.message : 'Could not verify that link.' };
   }
