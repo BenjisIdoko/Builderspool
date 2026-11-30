@@ -5,6 +5,7 @@ import { getCartLinesForBuyer } from '@/lib/cart/store';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { MobileTabBar } from '@/components/mobile-tab-bar';
+import { InstallPrompt } from '@/components/install-prompt';
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const buyer = await getCurrentBuyer();
@@ -24,6 +25,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       </main>
       <SiteFooter />
       <MobileTabBar />
+      <InstallPrompt app="shop" name="BuildersPool" className="bottom-[calc(76px+env(safe-area-inset-bottom))] md:bottom-4" />
     </CartProvider>
   );
 }

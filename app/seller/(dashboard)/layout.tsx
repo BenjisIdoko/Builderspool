@@ -14,6 +14,7 @@ import { SellerAccountMenu } from '@/components/seller/seller-account-menu';
 import { LogoMark } from '@/components/logo';
 import { Avatar } from '@/components/avatar';
 import { SellerTabBar } from '@/components/seller/seller-tab-bar';
+import { InstallPrompt } from '@/components/install-prompt';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PortalTopbar } from '@/components/portal-topbar';
@@ -98,6 +99,7 @@ export default async function SellerDashboardLayout({ children }: { children: Re
           />
           <main className="flex flex-1 flex-col">{children}</main>
           <SellerTabBar />
+          <InstallPrompt app="seller" name="BP Seller" className="bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-4" />
         </div>
       </div>
     </SearchProvider>
