@@ -2,7 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
-import { requireAdminUser } from '@/lib/admin/session';
+import { requireAdminUser, ADMIN_COOKIE } from '@/lib/admin/session';
+import { changeOwnPassword } from '@/lib/auth/changePassword';
+import { safeAction } from '@/lib/actions/safe';
 import { recordAudit } from '@/lib/audit';
 import { SETTING_DEFINITIONS } from '@/lib/settings/definitions';
 import { getDeliveryReadiness } from '@/lib/delivery/readiness';
@@ -55,3 +57,9 @@ export async function updateSettingsAction(formData: FormData): Promise<{ error:
     return { error: err instanceof Error ? err.message : 'Could not save settings.' };
   }
 }
+
+export const changeAdminPasswordAction = safeAction(async (formData: FormData) => {
+  const admin = await requireAdminUser();
+  await changeOwnPassword(admin.id, ADMIN_COOKIE, formData);
+  return { ok: true as const };
+});

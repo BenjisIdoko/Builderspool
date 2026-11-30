@@ -3,7 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { CoverageStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { requireSellerOwner } from '@/lib/seller/session';
+import { requireSellerOwner, getSellerActor, SELLER_COOKIE } from '@/lib/seller/session';
+import { changeOwnPassword } from '@/lib/auth/changePassword';
 import { recordAudit } from '@/lib/audit';
 import { safeAction } from '@/lib/actions/safe';
 import { saveNotificationPreferences } from '@/lib/notifications/preferences';
@@ -116,3 +117,11 @@ async function saveSellerNotificationPreferencesImpl(formData: FormData) {
 }
 
 export const saveSellerNotificationPreferencesAction = safeAction(saveSellerNotificationPreferencesImpl);
+
+// Owner or staff: each person changes their own password.
+export const changeSellerPasswordAction = safeAction(async (formData: FormData) => {
+  const actor = await getSellerActor();
+  if (!actor) throw new Error('Sign in again to change your password.');
+  await changeOwnPassword(actor.userId, SELLER_COOKIE, formData);
+  return { ok: true as const };
+});

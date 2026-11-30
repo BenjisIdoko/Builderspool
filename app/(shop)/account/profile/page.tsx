@@ -4,7 +4,8 @@ import { ActionForm } from '@/components/ui/action-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { updateBuyerProfile } from '../actions';
+import { ChangePasswordForm } from '@/components/change-password-form';
+import { updateBuyerProfile, changeBuyerPasswordAction } from '../actions';
 
 export const metadata = { title: 'Profile' };
 
@@ -43,6 +44,12 @@ export default async function AccountProfilePage() {
             <Button type="submit">Save changes</Button>
           </div>
         </ActionForm>
+      </section>
+      <section aria-labelledby="password-heading" className={`${ACCOUNT_CARD_PAD} mt-4`}>
+        <h2 id="password-heading" className="mb-4 text-heading-sm text-ink">
+          Password
+        </h2>
+        <ChangePasswordForm action={changeBuyerPasswordAction} />
       </section>
     </AccountShell>
   );

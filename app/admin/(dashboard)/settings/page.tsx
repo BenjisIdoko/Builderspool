@@ -1,6 +1,8 @@
 import { SettingsForm } from '@/components/admin/settings-form';
 import { SETTING_DEFINITIONS, SETTING_GROUPS } from '@/lib/settings/definitions';
 import { getSettings } from '@/lib/settings';
+import { ChangePasswordForm } from '@/components/change-password-form';
+import { changeAdminPasswordAction } from './actions';
 
 export const metadata = { title: 'Settings' };
 
@@ -14,6 +16,15 @@ export default async function AdminSettingsPage() {
         The rules the Pool &amp; Save cycle, fees and money switches run on. Every change is recorded in the audit log.
       </p>
       <SettingsForm groups={SETTING_GROUPS} definitions={SETTING_DEFINITIONS} values={values} />
+      <section
+        aria-labelledby="password-heading"
+        className="mt-8 rounded-card bg-card-alt p-5 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-6"
+      >
+        <h2 id="password-heading" className="mb-4 text-heading-sm text-ink">
+          Your password
+        </h2>
+        <ChangePasswordForm action={changeAdminPasswordAction} />
+      </section>
     </div>
   );
 }

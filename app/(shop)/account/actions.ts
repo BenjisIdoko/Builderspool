@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { requireBuyer } from '@/lib/buyer/auth';
+import { BUYER_COOKIE } from '@/lib/buyer/session';
+import { changeOwnPassword } from '@/lib/auth/changePassword';
 import { requestWithdrawal } from '@/lib/wallet';
 import { safeAction } from '@/lib/actions/safe';
 import { markNotificationRead, markAllNotificationsRead } from '@/lib/notifications';
@@ -63,3 +65,9 @@ export async function markAllBuyerNotificationsReadAction() {
   await markAllNotificationsRead(buyer.id);
   revalidatePath('/', 'layout');
 }
+
+export const changeBuyerPasswordAction = safeAction(async (formData: FormData) => {
+  const buyer = await requireBuyer();
+  await changeOwnPassword(buyer.id, BUYER_COOKIE, formData);
+  return { ok: true as const };
+});

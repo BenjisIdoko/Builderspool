@@ -14,7 +14,8 @@ import { KYC_LABEL } from '@/lib/labels';
 import { getSettings } from '@/lib/settings';
 import { getNotificationPreferences } from '@/lib/notifications/preferences';
 import { NotificationPreferences } from '@/components/notification-preferences';
-import { saveSellerNotificationPreferencesAction } from './actions';
+import { ChangePasswordForm } from '@/components/change-password-form';
+import { saveSellerNotificationPreferencesAction, changeSellerPasswordAction } from './actions';
 
 const KYC_ACTION: Record<string, string> = {
   NOT_SUBMITTED: 'Start verification',
@@ -136,6 +137,13 @@ export default async function SellerSettingsPage() {
             textEvents="Only offers you must answer: an award, a sheet offered to you, a Buy Direct order, and a reminder before one expires."
             readOnly={!actor.isOwner}
           />
+        </section>
+
+        <section aria-labelledby="password-heading" className={CARD}>
+          <h2 id="password-heading" className="mb-4 text-heading-sm text-ink">
+            Password
+          </h2>
+          <ChangePasswordForm action={changeSellerPasswordAction} />
         </section>
       </div>
     </div>
