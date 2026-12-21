@@ -18,6 +18,7 @@ export interface GoLiveSnapshot {
   pickerOn: boolean;
   payoutsOn: boolean;
   sheetsOn: boolean;
+  tiersOn?: boolean;
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -100,6 +101,12 @@ export function buildGoLiveChecklist(s: GoLiveSnapshot): Checklist {
   );
 
   steps.push(
+    s.tiersOn
+      ? { id: 'tiers', title: 'Seller verification tiers', status: 'done', detail: 'Sellers sell from Tier 0. Limits and held payouts follow their level.' }
+      : { id: 'tiers', title: 'Seller verification tiers', status: 'info', detail: 'Off: a seller must be KYC-approved to sell. Switch on in Settings once the limits are set. See docs/verification-tiers-runbook.md.', href: '/admin/settings', cta: 'Open settings' },
+  );
+
+  steps.push(
     s.sheetsOn
       ? { id: 'sheets', title: 'The sheet engine is on', status: 'done', detail: 'Paid pool orders with a zone join category sheets.' }
       : { id: 'sheets', title: 'The sheet engine is on', status: 'todo', detail: 'Switch it on when the steps above are done. Until then orders use the older per-material pools.', href: '/admin/settings', cta: 'Open settings' },
@@ -143,6 +150,7 @@ export async function getGoLiveSnapshot(): Promise<GoLiveSnapshot> {
     clockAgeSeconds: clock,
     pickerOn: settings['areas.checkoutPickerEnabled'] === true,
     payoutsOn: settings['money.sellerPayoutsEnabled'] === true,
+    tiersOn: settings['tiers.enabled'] === true,
     sheetsOn: settings['sheets.enabled'] === true,
   };
 }

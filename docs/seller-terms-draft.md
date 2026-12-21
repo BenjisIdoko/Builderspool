@@ -8,11 +8,18 @@ These terms apply to every business that sells through BuildersPool (a "Seller")
 
 ## 2. Your account and verification
 
-1. You must give true and complete details: business registration number, CAC number, ID, TIN, business address and bank details. Details must belong to your business.
-2. We review every submission. We may approve it, reject it with a reason, or ask you to resubmit. We may suspend an approved account (for example for quality problems, missed deliveries or false information). While suspended you cannot bid or be awarded orders. Awards you had not yet accepted are released.
-3. Keep your documents current. Tell us if an expiry date passes. We may pause your account if a required document expires.
-4. Only the Owner can change verification details, bank details, these terms and the team. Staff can bid and manage orders on your behalf.
-5. [If you change your bank details after approval, we re-check that the account name matches your registered business before we pay to the new account.]
+1. You can open an account and start selling with your email, phone number and a bank account. [Your phone number is not yet confirmed by text message.] You must give true and complete details, and they must belong to your business.
+2. Verification works in levels. The more you verify, the more you can sell and the sooner we pay you:
+   - **Tier 0:** email, phone number and bank account. You can list and sell up to [a monthly limit and a single-order limit that we set and may change].
+   - **Tier 1:** your NIN or BVN. We hold payments to you until this level is reached; once it is, we pay what is due.
+   - **Tier 2:** business registration (CAC), Tax ID and the other business documents we ask for. [List to be confirmed by a lawyer.] We review these and may approve, reject with a reason, or ask you to resubmit.
+   - **Tier 3:** a site visit, agreement or other checks we agree with you. [Details to be agreed.]
+3. Your limit is the value of orders you accept in any 30 days. If an order would take you over it, you cannot accept that order until you verify further. Orders you already accepted carry on.
+4. We may suspend an account (for example for quality problems, missed deliveries or false information). While suspended you cannot bid or be awarded orders. Awards you had not yet accepted are released.
+5. Keep your documents current. Tell us if an expiry date passes. We may pause your account if a required document expires.
+6. Only the Owner can change verification details, bank details, these terms and the team. Staff can bid and manage orders on your behalf.
+7. [If you change your bank details, we confirm it with a code sent to your email and check that the account name matches your registered business before we pay to the new account.]
+8. [We keep your NIN or BVN only to confirm who you are. Handling and retention to be confirmed by a lawyer under Nigerian data protection law.]
 
 ## 3. Listings
 
@@ -41,7 +48,7 @@ These terms apply to every business that sells through BuildersPool (a "Seller")
 2. Our commission on Buy Direct orders is [3%: rate not final].
 3. We may hold a payment while we look into a problem with an order. We will tell you why.
 4. [Seller payouts are not switched on yet. We will tell you before they start. Until then, receipts are recorded and nothing is lost.]
-5. Payments go only to the bank account verified on your account.
+5. Payments go only to the bank account on your account, and only once you have reached Tier 1.
 
 ## 7. Your conduct
 

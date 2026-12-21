@@ -75,6 +75,10 @@ Builders Pool is a construction-materials marketplace for Abuja. Buyers can **Bu
 - Termii SMS sender ID and keys are not set on Vercel.
 - Seller terms: draft in `docs/seller-terms-draft.md`, not published.
 
+## Seller verification tiers (built, switched off)
+
+Sellers sell from Tier 0 (email, phone, bank); Tier 1 is NIN/BVN, Tier 2 is CAC/Tax ID documents, Tier 3 is set by hand. Limits are admin settings, payouts are held below Tier 1. Everything is behind the `tiers.enabled` setting (default off). Design: `docs/superpowers/specs/2026-12-21-vendor-verification-tiers-design.md`. Plan: `docs/superpowers/plans/2026-12-21-vendor-verification-tiers.md`. To switch it on, follow `docs/verification-tiers-runbook.md`. Run the rule tests with `npm test`.
+
 ## Optional clean-up
 
 - The `pool-tick` cron can be pointed at `https://builderspool.ng/api/pool/tick`. Check it with `select status, return_message from cron.job_run_details order by start_time desc limit 5;`

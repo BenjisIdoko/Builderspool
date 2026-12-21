@@ -53,7 +53,8 @@ const allGreen: GoLiveSnapshot = { ...bare, zones: { active: 5, activeWithoutFee
 const g = (s: GoLiveSnapshot, id: string) => buildGoLiveChecklist(s).steps.find((x) => x.id === id)!;
 
 ok('go-live: a bare setup lists what is missing and is not complete', !buildGoLiveChecklist(bare).complete && g(bare, 'fees').status === 'todo' && g(bare, 'vendors').status === 'todo' && g(bare, 'listings').status === 'todo' && g(bare, 'picker').status === 'todo' && g(bare, 'sheets').status === 'todo');
-ok('go-live: the payouts row is information only, so it is not counted', g(bare, 'payouts').status === 'info' && buildGoLiveChecklist(bare).total === buildGoLiveChecklist(bare).steps.length - 1);
+ok('go-live: the payouts row is information only, so it is not counted', g(bare, 'payouts').status === 'info' && buildGoLiveChecklist(bare).total === buildGoLiveChecklist(bare).steps.filter((x) => x.status !== 'info').length);
+ok('go-live: the tiers row is information only and turns done once switched on', g(bare, 'tiers').status === 'info' && g({ ...bare, tiersOn: true }, 'tiers').status === 'done');
 ok('go-live: fees: counts the zones without one', /5 active zones have no fee/.test(g(bare, 'fees').detail) && g({ ...bare, zones: { active: 5, activeWithoutFee: 0 } }, 'fees').status === 'done');
 ok('go-live: no active zones at all is not "done"', g({ ...bare, zones: { active: 0, activeWithoutFee: 0 } }, 'fees').status === 'todo');
 ok('go-live: unzoned places are counted in words', /11 places have no zone/.test(g(bare, 'localities').detail) && g({ ...bare, localitiesWithoutZone: 1 }, 'localities').detail.startsWith('1 place has'));
@@ -78,7 +79,7 @@ ok('go-live: ready but the engine still off is not complete', !buildGoLiveCheckl
     const live = buildGoLiveChecklist(snap);
     console.log('\nLIVE go-live readiness: ' + live.done + ' of ' + live.total + ' done');
     for (const s of live.steps) console.log(`   [${s.status.padEnd(7)}] ${s.title}: ${s.detail}`);
-    ok('live: the real snapshot builds a checklist without throwing', live.steps.length === 9);
+    ok('live: the real snapshot builds a checklist without throwing', live.steps.length === 10);
 
     const dangote = await prisma.user.findUnique({ where: { email: 'sales@dangotematerials.example' }, select: { id: true } });
     if (dangote) {
