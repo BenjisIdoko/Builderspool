@@ -83,6 +83,7 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
   { key: 'direct.acceptWindowHours', label: 'Buy Direct: hours a seller has to accept an order line', group: 'pool', type: 'int', default: 24, min: 1, max: 168, help: 'A line the seller does not accept in time is refunded to the buyer.' },
 
   { key: 'tiers.enabled', label: 'Use verification tiers', group: 'tiers', type: 'bool', default: false, help: 'Off: a seller must be KYC-approved to sell, as before. On: sellers sell from Tier 0 and limits and payout rules follow their level.' },
+  { key: 'tiers.bankLookupEnabled', label: 'Check the bank account name with Paystack when a seller first adds it', group: 'tiers', type: 'bool', default: false, help: 'On: the account holder name comes from Paystack, so a wrong or mismatched account is caught. If Paystack cannot answer, the name the seller typed is saved.' },
   { key: 'tiers.limit.0.monthly', label: 'Tier 0: accepted in 30 days (₦)', group: 'tiers', type: 'int', default: 1000000, min: 0 },
   { key: 'tiers.limit.0.single', label: 'Tier 0: largest single order (₦)', group: 'tiers', type: 'int', default: 500000, min: 0 },
   { key: 'tiers.limit.1.monthly', label: 'Tier 1: accepted in 30 days (₦)', group: 'tiers', type: 'int', default: 10000000, min: 0 },

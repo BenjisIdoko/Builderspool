@@ -32,3 +32,7 @@ Turn **Use verification tiers** off. Sellers return to the KYC-approved rule at 
 - Phone numbers are collected, not confirmed by text message (needs the SMS provider).
 - NIN and BVN are confirmed by an admin; there is no identity-check provider.
 - A lawyer should confirm the Tier 2 document list, whether SCUML applies, and how NIN and BVN are stored.
+
+## Bank-name lookup (optional, off)
+
+`tiers.bankLookupEnabled` asks Paystack for the account holder's name when a seller first adds a bank account, so wrong or mismatched accounts are caught. It is off and untested against live accounts. Paystack's test mode may not resolve real account numbers. Before switching it on, add a bank account for a test seller you control and check the name that comes back. If Paystack cannot answer, the seller's typed name is saved and nobody is blocked.

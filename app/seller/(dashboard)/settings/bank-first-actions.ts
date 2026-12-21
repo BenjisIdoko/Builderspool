@@ -7,6 +7,8 @@ import { safeAction } from '@/lib/actions/safe';
 import { compareBusinessNames } from '@/lib/kyc/nameMatch';
 import { cleanPhone } from '@/lib/verification/phone';
 import { recalculateSellerTier } from '@/lib/verification/sync';
+import { resolveBankAccountByName } from '@/lib/payments/resolveAccount';
+import { getSetting } from '@/lib/settings';
 
 function text(formData: FormData, key: string): string {
   const v = formData.get(key);
@@ -42,12 +44,18 @@ export const saveFirstBankDetailsAction = safeAction(async (formData: FormData) 
   ]);
   if (profile.bankAccountNumber) throw new Error('Bank details are already on file. Use Change bank details on the verification page.');
 
+  // Optional: ask Paystack who owns the account. If it can't say (off, unknown bank, outage), save what was typed.
+  let savedAccountName = accountName;
+  if ((await getSetting<boolean>('tiers.bankLookupEnabled')) === true) {
+    const found = await resolveBankAccountByName({ bankName, accountNumber });
+    if (found.ok) savedAccountName = found.accountName;
+  }
   const registryName = profile.cacVerifiedAt ? profile.cacVerifiedCompanyName : null;
-  const bankNameMatch = compareBusinessNames(accountName, registryName ?? user.businessName ?? user.name);
+  const bankNameMatch = compareBusinessNames(savedAccountName, registryName ?? user.businessName ?? user.name);
   // updateMany so a second submit that raced the first cannot overwrite details already saved.
   const { count } = await prisma.sellerProfile.updateMany({
     where: { userId: owner.sellerId, bankAccountNumber: null },
-    data: { bankName, bankAccountNumber: accountNumber, bankAccountName: accountName, bankNameMatch },
+    data: { bankName, bankAccountNumber: accountNumber, bankAccountName: savedAccountName, bankNameMatch },
   });
   if (count === 0) throw new Error('Bank details are already on file. Use Change bank details on the verification page.');
   await recalculateSellerTier(owner.sellerId, owner.userId);
