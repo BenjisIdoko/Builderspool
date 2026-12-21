@@ -2,7 +2,8 @@ import { EmptyState } from '@/components/empty-state/empty-state';
 import { NoResultsIllustration } from '@/components/empty-state/illustrations';
 import Link from 'next/link';
 import { ShieldCheckIcon, ClockIcon, XCircleIcon, IdentificationCardIcon } from '@phosphor-icons/react/ssr';
-import { getSellersForVerification } from '@/lib/queries/adminVerification';
+import { getPendingIdentityChecks, getSellersForVerification } from '@/lib/queries/adminVerification';
+import { IdentityCheckCard } from '@/components/admin/identity-check-card';
 import { getSettings } from '@/lib/settings';
 import { prisma } from '@/lib/prisma';
 import { SellerKycReview } from '@/components/admin/seller-kyc-review';
@@ -25,11 +26,12 @@ export default async function AdminVerificationPage({
   const { status } = await searchParams;
   const validStatus = status && (STATUS_FILTERS as readonly string[]).includes(status) ? (status as KycStatus) : undefined;
 
-  const [allSellers, settings, acceptances, bankQueue] = await Promise.all([
+  const [allSellers, settings, acceptances, bankQueue, identityQueue] = await Promise.all([
     getSellersForVerification(),
     getSettings(),
     prisma.sellerTermsAcceptance.findMany({ orderBy: { acceptedAt: 'desc' } }),
     getBankChangeQueue(),
+    getPendingIdentityChecks(),
   ]);
   const currentTermsVersion = String(settings['accounts.termsVersion']);
   const expiryWarnDays = Number(settings['accounts.documentExpiryWarnDays']);
@@ -84,6 +86,24 @@ export default async function AdminVerificationPage({
           <KpiCard key={kpi.label} {...kpi} size="compact" />
         ))}
       </div>
+
+      <section aria-labelledby="identity-queue-heading" className="mb-8">
+        <h2 id="identity-queue-heading" className="mb-1 text-heading-sm text-ink">
+          Identity checks <span className="font-normal text-muted-foreground tabular-nums">({identityQueue.length} waiting)</span>
+        </h2>
+        <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">
+          A seller sent a NIN or BVN for Tier 1. Confirm it once you have checked it. Payments to that seller are held until you do.
+        </p>
+        {identityQueue.length === 0 ? (
+          <p className="rounded-md bg-card-alt px-4 py-3 text-sm text-muted-foreground">Nothing waiting for review.</p>
+        ) : (
+          <ul className="space-y-4">
+            {identityQueue.map((i) => (
+              <IdentityCheckCard key={i.userId} item={i} />
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section aria-labelledby="bank-queue-heading" className="mb-8">
         <h2 id="bank-queue-heading" className="mb-1 text-heading-sm text-ink">

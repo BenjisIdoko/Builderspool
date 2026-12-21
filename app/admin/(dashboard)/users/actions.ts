@@ -8,6 +8,7 @@ import { recordAudit } from '@/lib/audit';
 import { releasePendingAllocationsForSeller } from '@/lib/bidding/fallback';
 import { publishDraftListingsForSeller } from '@/lib/listings/applyChecks';
 import { safeAction } from '@/lib/actions/safe';
+import { recalculateSellerTier } from '@/lib/verification/sync';
 
 async function approveKycActionImpl(formData: FormData) {
   const admin = await requireAdminUser();
@@ -119,3 +120,39 @@ export const rejectKycAction = safeAction(rejectKycActionImpl);
 export const suspendSellerAction = safeAction(suspendSellerActionImpl);
 
 export const reactivateSellerAction = safeAction(reactivateSellerActionImpl);
+
+
+// Tier 1: an admin has checked the seller's NIN or BVN.
+async function confirmIdentityActionImpl(formData: FormData) {
+  const admin = await requireAdminUser();
+  const userId = formData.get('userId');
+  if (typeof userId !== 'string') throw new Error('Missing seller id.');
+  const { count } = await prisma.sellerProfile.updateMany({
+    where: { userId, identitySubmittedAt: { not: null }, identityVerifiedAt: null },
+    data: { identityVerifiedAt: new Date() },
+  });
+  if (count === 0) throw new Error('There is no identity waiting for this seller.');
+  await recalculateSellerTier(userId, admin.id);
+  await recordAudit({ actor: { id: admin.id, role: admin.role }, action: 'identity.confirmed', entityType: 'SellerProfile', entityId: userId, summary: 'Confirmed a seller NIN or BVN' });
+  revalidatePath('/admin/verification');
+  revalidatePath('/admin/users');
+  revalidatePath('/seller', 'layout');
+}
+
+async function rejectIdentityActionImpl(formData: FormData) {
+  const admin = await requireAdminUser();
+  const userId = formData.get('userId');
+  const reason = formData.get('reason');
+  if (typeof userId !== 'string') throw new Error('Missing seller id.');
+  if (typeof reason !== 'string' || !reason.trim()) throw new Error('Enter a reason for rejecting this identity.');
+  const { count } = await prisma.sellerProfile.updateMany({
+    where: { userId, identitySubmittedAt: { not: null }, identityVerifiedAt: null },
+    data: { identitySubmittedAt: null, idType: null, idNumber: null },
+  });
+  if (count === 0) throw new Error('There is no identity waiting for this seller.');
+  await recordAudit({ actor: { id: admin.id, role: admin.role }, action: 'identity.rejected', entityType: 'SellerProfile', entityId: userId, summary: `Rejected a seller NIN or BVN: ${reason.trim()}` });
+  revalidatePath('/admin/verification');
+}
+
+export const confirmIdentityAction = safeAction(confirmIdentityActionImpl);
+export const rejectIdentityAction = safeAction(rejectIdentityActionImpl);

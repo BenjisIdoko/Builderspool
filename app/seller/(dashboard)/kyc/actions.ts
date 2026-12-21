@@ -109,6 +109,8 @@ export async function submitKyc(formData: FormData): Promise<{ error: string } |
         cacNumber,
         idType,
         idNumber,
+        // A different ID number is a different identity: it needs confirming again.
+        ...(existing.idNumber !== idNumber || existing.idType !== idType ? { identityVerifiedAt: null, identitySubmittedAt: null } : {}),
         tin,
         businessAddress,
         bankName,

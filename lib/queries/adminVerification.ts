@@ -33,3 +33,20 @@ export async function getSellersForVerification() {
 }
 
 export type VerificationSeller = Awaited<ReturnType<typeof getSellersForVerification>>[number];
+
+// Tier 1 identities waiting for an admin to check, oldest first.
+export async function getPendingIdentityChecks() {
+  return prisma.sellerProfile.findMany({
+    where: { identitySubmittedAt: { not: null }, identityVerifiedAt: null },
+    orderBy: { identitySubmittedAt: 'asc' },
+    select: {
+      userId: true,
+      idType: true,
+      idNumber: true,
+      identitySubmittedAt: true,
+      user: { select: { name: true, businessName: true, email: true } },
+    },
+  });
+}
+
+export type PendingIdentity = Awaited<ReturnType<typeof getPendingIdentityChecks>>[number];

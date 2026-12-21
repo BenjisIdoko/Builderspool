@@ -17,6 +17,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { KYC_LABEL } from '@/lib/labels';
 import { tiersEnabled } from '@/lib/verification/access';
+import { IdentityForm } from '@/components/seller/identity-form';
+import { submitIdentityAction } from './identity-actions';
 import { ActionForm } from '@/components/ui/action-form';
 
 const DATE = { dateStyle: 'medium', timeZone: 'Africa/Lagos' } as const;
@@ -48,8 +50,9 @@ export default async function SellerKycPage() {
     prisma.sellerTermsAcceptance.findFirst({ where: { sellerUserId: actor.sellerId }, orderBy: { acceptedAt: 'desc' } }),
   ]);
   const termsVersion = String(settings['accounts.termsVersion']);
+  const tiersOn = await tiersEnabled();
   // An approved owner can ask to change where payouts go. Show the change in progress, or why the last one failed.
-  const showBankPanel = actor.isOwner && !!profile.bankAccountNumber && (profile.kycStatus === 'APPROVED' || (await tiersEnabled()));
+  const showBankPanel = actor.isOwner && !!profile.bankAccountNumber && (profile.kycStatus === 'APPROVED' || tiersOn);
   const bankRequests = showBankPanel
     ? await prisma.bankChangeRequest.findMany({
         where: { sellerId: actor.sellerId, status: { in: ['OTP_PENDING', 'PENDING_REVIEW', 'REJECTED'] } },
@@ -155,6 +158,23 @@ export default async function SellerKycPage() {
           maskedEmail={maskedEmail}
           lastRejection={lastRejected?.reviewNote ?? null}
         />
+      )}
+
+      {tiersOn && actor.isOwner && (
+        <section aria-labelledby="identity-heading" className="mb-6 rounded-lg bg-card-alt p-5">
+          <h2 id="identity-heading" className="mb-1 text-heading-sm text-ink">
+            Tier 1: your identity
+          </h2>
+          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">
+            Add your NIN or BVN. Payments are held until it is confirmed.
+          </p>
+          <IdentityForm
+            action={submitIdentityAction}
+            state={profile.identityVerifiedAt ? 'CONFIRMED' : profile.identitySubmittedAt ? 'WAITING' : 'NONE'}
+            idType={profile.idType}
+            idNumberTail={profile.idNumber ? profile.idNumber.slice(-4) : null}
+          />
+        </section>
       )}
 
       {editable ? (
