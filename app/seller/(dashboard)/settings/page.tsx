@@ -15,6 +15,8 @@ import { getSettings } from '@/lib/settings';
 import { getNotificationPreferences } from '@/lib/notifications/preferences';
 import { NotificationPreferences } from '@/components/notification-preferences';
 import { ChangePasswordForm } from '@/components/change-password-form';
+import { ContactBankForm } from '@/components/seller/contact-bank-form';
+import { saveSellerPhoneAction, saveFirstBankDetailsAction } from './bank-first-actions';
 import { saveSellerNotificationPreferencesAction, changeSellerPasswordAction } from './actions';
 
 const KYC_ACTION: Record<string, string> = {
@@ -81,6 +83,26 @@ export default async function SellerSettingsPage() {
             <Field label="Regions served" value={profile.regionsServed.join(', ') || 'None set'} />
             <Field label="Contact email" value={profile.user.email} />
           </dl>
+        </section>
+
+        <section aria-labelledby="payout-heading" className={CARD}>
+          <h2 id="payout-heading" className="mb-1 text-heading-sm text-ink">
+            Phone and payout bank account
+          </h2>
+          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">
+            Add both to start selling. To change bank details later, use the verification page.
+          </p>
+          <ContactBankForm
+            phone={profile.user.phone}
+            bank={
+              profile.bankName && profile.bankAccountNumber && profile.bankAccountName
+                ? { bankName: profile.bankName, accountNumber: profile.bankAccountNumber, accountName: profile.bankAccountName }
+                : null
+            }
+            phoneAction={saveSellerPhoneAction}
+            bankAction={saveFirstBankDetailsAction}
+            canEdit={actor.isOwner}
+          />
         </section>
 
         <section aria-labelledby="zones-heading" className={CARD}>

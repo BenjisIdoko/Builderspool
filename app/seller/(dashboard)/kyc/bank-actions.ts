@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { BankChangeStatus, KycStatus } from '@prisma/client';
+import { BankChangeStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { requireSellerOwner } from '@/lib/seller/session';
 import { recordAudit } from '@/lib/audit';
@@ -39,7 +39,7 @@ export async function requestBankChangeAction(formData: FormData): Promise<Resul
       prisma.sellerProfile.findUnique({ where: { userId: owner.sellerId } }),
       prisma.user.findUniqueOrThrow({ where: { id: owner.userId }, select: { email: true, name: true, businessName: true } }),
     ]);
-    if (!profile || profile.kycStatus !== KycStatus.APPROVED) throw new Error('Only a verified seller can change bank details here. Use the form above if you are still being verified.');
+    if (!profile?.bankAccountNumber) throw new Error('Add your bank details first in Settings.');
     if (profile.bankName === bankName && profile.bankAccountNumber === accountNumber && profile.bankAccountName === accountName) {
       throw new Error('Those are the details already on file.');
     }

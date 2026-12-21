@@ -16,6 +16,7 @@ import { isWithinDays } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { KYC_LABEL } from '@/lib/labels';
+import { tiersEnabled } from '@/lib/verification/access';
 import { ActionForm } from '@/components/ui/action-form';
 
 const DATE = { dateStyle: 'medium', timeZone: 'Africa/Lagos' } as const;
@@ -48,7 +49,7 @@ export default async function SellerKycPage() {
   ]);
   const termsVersion = String(settings['accounts.termsVersion']);
   // An approved owner can ask to change where payouts go. Show the change in progress, or why the last one failed.
-  const showBankPanel = actor.isOwner && profile.kycStatus === 'APPROVED';
+  const showBankPanel = actor.isOwner && !!profile.bankAccountNumber && (profile.kycStatus === 'APPROVED' || (await tiersEnabled()));
   const bankRequests = showBankPanel
     ? await prisma.bankChangeRequest.findMany({
         where: { sellerId: actor.sellerId, status: { in: ['OTP_PENDING', 'PENDING_REVIEW', 'REJECTED'] } },

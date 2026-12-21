@@ -8,6 +8,7 @@ import { verifyCacNumber } from '@/lib/kyc/metamap';
 import { uploadKycDocument, deleteKycDocument } from '@/lib/storage/kycDocuments';
 import { compareBusinessNames } from '@/lib/kyc/nameMatch';
 import { getSetting } from '@/lib/settings';
+import { tiersEnabled } from '@/lib/verification/access';
 import { recordAudit } from '@/lib/audit';
 import { safeAction } from '@/lib/actions/safe';
 
@@ -74,6 +75,16 @@ export async function submitKyc(formData: FormData): Promise<{ error: string } |
     getSetting<string>('accounts.termsVersion'),
   ]);
   const cacNumberChanged = existing.cacNumber !== cacNumber;
+
+  // With tiers on, bank details saved earlier can only change through the emailed code and ops
+  // review, so this form cannot be used to swap them quietly before a payout.
+  if (
+    existing.bankAccountNumber &&
+    (await tiersEnabled()) &&
+    (existing.bankName !== bankName || existing.bankAccountNumber !== bankAccountNumber || existing.bankAccountName !== bankAccountName)
+  ) {
+    return { error: 'Your bank details are already on file. To change them, use Change bank details below.' };
+  }
 
   // The account name should be the business's own — compared with the CAC-
   // verified company name when that check is current, else the account's

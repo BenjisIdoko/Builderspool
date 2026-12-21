@@ -7,6 +7,7 @@ import { requireSellerOwner, getSellerActor, SELLER_COOKIE } from '@/lib/seller/
 import { changeOwnPassword } from '@/lib/auth/changePassword';
 import { recordAudit } from '@/lib/audit';
 import { safeAction } from '@/lib/actions/safe';
+import { recalculateSellerTier } from '@/lib/verification/sync';
 import { saveNotificationPreferences } from '@/lib/notifications/preferences';
 
 // The owner asks to cover the ticked zones. Ticking a zone creates (or
@@ -113,6 +114,7 @@ export async function saveCategoriesAction(formData: FormData): Promise<{ error:
 async function saveSellerNotificationPreferencesImpl(formData: FormData) {
   const owner = await requireSellerOwner();
   await saveNotificationPreferences(owner.sellerId, formData);
+  await recalculateSellerTier(owner.sellerId, owner.userId); // the phone number lives in this form too
   revalidatePath('/seller/settings');
 }
 

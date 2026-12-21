@@ -7,6 +7,7 @@ import { AllocationStatus, BidStatus, CycleStatus, Role } from '@prisma/client';
 import { SELLER_SESSION, getSellerIdFromSession } from '@/lib/seller/session';
 import { createSession, destroySession, SESSION_TTL } from '@/lib/auth/sessionStore';
 import { isSellerEligible } from '@/lib/bidding/scoring';
+import { cleanPhone } from '@/lib/verification/phone';
 import { assertSellerMaySell, tiersEnabled } from '@/lib/verification/access';
 import { isPastCutoff } from '@/lib/bidding/cycleWindow';
 import { releaseAllocation } from '@/lib/bidding/fallback';
@@ -65,6 +66,8 @@ export async function signUpSeller(formData: FormData): Promise<{ error: string 
     const businessName = requiredText(formData, 'businessName');
     const email = requiredText(formData, 'email').toLowerCase();
     const location = requiredText(formData, 'location');
+    const phone = cleanPhone(requiredText(formData, 'phone'));
+    if (!phone) throw new Error('Enter a valid phone number, for example 08012345678.');
     const password = requiredText(formData, 'password');
     const confirmPassword = requiredText(formData, 'confirmPassword');
 
@@ -76,7 +79,7 @@ export async function signUpSeller(formData: FormData): Promise<{ error: string 
 
     const passwordHash = await hashPassword(password);
     const user = await prisma.user.create({
-      data: { role: Role.SELLER, name, email, businessName, location, passwordHash },
+      data: { role: Role.SELLER, name, email, phone, businessName, location, passwordHash },
     });
     // New sellers start with no served region and a neutral trust score —
     // real signals (real deliveries, real GRNs) are what should move

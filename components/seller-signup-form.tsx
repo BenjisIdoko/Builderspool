@@ -57,6 +57,12 @@ export function SellerSignUpForm() {
           <Input className={AUTH_INPUT} id="email" name="email" type="email" required autoComplete="email" />
         </div>
         <div>
+          <Label htmlFor="phone" className={AUTH_LABEL}>
+            Phone number
+          </Label>
+          <Input className={AUTH_INPUT} id="phone" name="phone" type="tel" required autoComplete="tel" />
+        </div>
+        <div>
           <Label htmlFor="location" className={AUTH_LABEL}>
             Primary region
           </Label>
