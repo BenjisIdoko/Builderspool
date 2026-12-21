@@ -26,6 +26,8 @@ export async function getSellerDirectory() {
     orderBy: { createdAt: 'desc' },
   });
 
+  const tierEvents = await prisma.sellerTierEvent.findMany({ orderBy: { createdAt: 'desc' }, take: 500, select: { sellerId: true, fromTier: true, toTier: true, reason: true, createdAt: true } });
+
   const allocations = await prisma.allocation.findMany({
     where: { status: { not: 'CANCELLED' } },
     select: {
@@ -65,6 +67,10 @@ export async function getSellerDirectory() {
         regionsServed: s.sellerProfile!.regionsServed,
         category: topCategory,
         kycStatus: s.sellerProfile!.kycStatus,
+        tier: s.sellerProfile!.verificationTier,
+        tierManual: s.sellerProfile!.tierManual,
+        suspended: !!s.sellerProfile!.suspendedAt || s.sellerProfile!.kycStatus === KycStatus.SUSPENDED,
+        tierHistory: tierEvents.filter((e) => e.sellerId === s.id).slice(0, 5),
         gmvMtd,
         fulfillmentPct,
         allocationCount: own.length,

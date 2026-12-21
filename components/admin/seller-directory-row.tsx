@@ -11,11 +11,13 @@ import type { SellerDirectoryEntry } from '@/lib/queries/adminSellers';
 import { KYC_LABEL_OPS as KYC_LABEL } from '@/lib/labels';
 import { ActionForm } from '@/components/ui/action-form';
 import { regionLabel } from '@/lib/queries/pickupCenters';
+import { SellerTierPanel } from '@/components/admin/seller-tier-panel';
 
-export function SellerDirectoryRow({ entry }: { entry: SellerDirectoryEntry }) {
+export function SellerDirectoryRow({ entry, tiersOn = false }: { entry: SellerDirectoryEntry; tiersOn?: boolean }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
+    <>
     <TableRow>
       <TableCell className="py-3 text-ink">
         <div className="max-w-48 truncate font-medium">{entry.name}</div>
@@ -41,9 +43,17 @@ export function SellerDirectoryRow({ entry }: { entry: SellerDirectoryEntry }) {
       </TableCell>
       <TableCell className="py-3 text-right font-mono font-medium tabular-nums text-ink"><Money amount={entry.gmvMtd} /></TableCell>
       <TableCell className="py-3">
-        <Badge variant="outline" className={pillClass(kycStatusTone(entry.kycStatus))}>
-          {KYC_LABEL[entry.kycStatus] ?? entry.kycStatus}
-        </Badge>
+        {tiersOn ? (
+          <div className="flex flex-wrap gap-1.5">
+            <Badge variant="outline" className={pillClass(entry.suspended ? 'danger' : 'info')}>
+              {entry.suspended ? 'Suspended' : `Tier ${entry.tier}${entry.tierManual ? ' (set by hand)' : ''}`}
+            </Badge>
+          </div>
+        ) : (
+          <Badge variant="outline" className={pillClass(kycStatusTone(entry.kycStatus))}>
+            {KYC_LABEL[entry.kycStatus] ?? entry.kycStatus}
+          </Badge>
+        )}
       </TableCell>
       <TableCell className="py-3 text-right whitespace-nowrap">
         {entry.kycStatus === 'PENDING' && (
@@ -67,5 +77,13 @@ export function SellerDirectoryRow({ entry }: { entry: SellerDirectoryEntry }) {
         </Button>
       </TableCell>
     </TableRow>
+    {expanded && tiersOn && (
+      <TableRow>
+        <TableCell colSpan={5} className="bg-card-alt/50 py-4">
+          <SellerTierPanel entry={entry} />
+        </TableCell>
+      </TableRow>
+    )}
+    </>
   );
 }

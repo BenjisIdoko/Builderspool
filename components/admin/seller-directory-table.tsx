@@ -14,7 +14,7 @@ import type { SellerDirectoryEntry } from '@/lib/queries/adminSellers';
 const STATUS_TABS = ['All', 'Verified', 'Pending review'] as const;
 type StatusTab = (typeof STATUS_TABS)[number];
 
-export function SellerDirectoryTable({ sellers }: { sellers: SellerDirectoryEntry[] }) {
+export function SellerDirectoryTable({ sellers, tiersOn = false }: { sellers: SellerDirectoryEntry[]; tiersOn?: boolean }) {
   const [status, setStatus] = useState<StatusTab>('All');
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<Record<string, boolean>>({});
@@ -112,13 +112,13 @@ export function SellerDirectoryTable({ sellers }: { sellers: SellerDirectoryEntr
                 <TableHead>Merchant</TableHead>
                 <TableHead>Location</TableHead>
                 <TableHead className="text-right">Sales this month</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>{tiersOn ? 'Level' : 'Status'}</TableHead>
                 <TableHead className="text-right">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.map((s) => (
-                <SellerDirectoryRow key={s.id} entry={s} />
+                <SellerDirectoryRow key={s.id} entry={s} tiersOn={tiersOn} />
               ))}
             </TableBody>
           </Table>

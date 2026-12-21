@@ -2,12 +2,14 @@ import { StorefrontIcon, SealCheckIcon, ClockIcon } from '@phosphor-icons/react/
 import { getSellerDirectory, getSellerDirectoryCounts } from '@/lib/queries/adminSellers';
 import { KpiCard } from '@/components/kpi-card';
 import { SellerDirectoryTable } from '@/components/admin/seller-directory-table';
+import { tiersEnabled } from '@/lib/verification/access';
 
 export const metadata = { title: 'Sellers' };
 
 export default async function AdminSellersPage() {
   const sellers = await getSellerDirectory();
   const counts = await getSellerDirectoryCounts(sellers);
+  const tiersOn = await tiersEnabled();
 
   const kpiCards = [
     { label: 'Total sellers', value: String(counts.total), icon: StorefrontIcon, tone: 'info' as const, chip: 'Registered' },
@@ -35,7 +37,7 @@ export default async function AdminSellersPage() {
         ))}
       </div>
 
-      <SellerDirectoryTable sellers={sellers} />
+      <SellerDirectoryTable sellers={sellers} tiersOn={tiersOn} />
     </div>
   );
 }
