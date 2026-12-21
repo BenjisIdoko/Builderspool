@@ -75,3 +75,19 @@ export function usageLevel(used: number, monthly: number | null, warnPct: number
 export function isInWindow(acceptedAt: Date, now: Date): boolean {
   return acceptedAt.getTime() > now.getTime() - WINDOW_DAYS * DAY_MS;
 }
+
+export interface SellableInput {
+  disabledAt: Date | null;
+  kycStatus: string;
+  suspendedAt: Date | null;
+  tier0CompletedAt: Date | null;
+}
+
+/**
+ * May this seller sell? Suspended and disabled sellers never can. With tiers on, a seller
+ * sells once email, phone and bank are on file; with tiers off, only a KYC-approved seller does.
+ */
+export function isSellable(s: SellableInput, tiersOn: boolean): boolean {
+  if (s.disabledAt || s.suspendedAt || s.kycStatus === 'SUSPENDED') return false;
+  return tiersOn ? s.tier0CompletedAt !== null : s.kycStatus === 'APPROVED';
+}

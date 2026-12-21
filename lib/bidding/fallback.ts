@@ -1,6 +1,7 @@
 import { prisma } from '../prisma';
 import { AllocationStatus, BidStatus, type Allocation } from '@prisma/client';
 import { getSettings } from '../settings';
+import { sellableSellerWhere } from '../verification/access';
 import { sendToOpsSourcing } from '../sourcing';
 import { notifyAwardLapsed, notifyBidWon } from '../notifications';
 import { allocateDemand } from './allocate';
@@ -50,6 +51,7 @@ export async function releaseAllocation(allocationId: string, reason: ReleaseRea
   const settings = await getSettings();
   const maxWinners = Number(settings['pool.maxWinnersPerCategoryZone']);
 
+  const sellable = await sellableSellerWhere();
   const outcome = await prisma.$transaction(async (tx) => {
     const failed = await tx.allocation.findUniqueOrThrow({
       where: { id: allocationId },
@@ -97,7 +99,7 @@ export async function releaseAllocation(allocationId: string, reason: ReleaseRea
         rank: { not: null },
         status: { in: [BidStatus.REJECTED, BidStatus.PARTIALLY_FILLED] },
         OR: [{ rejectionReason: null }, { rejectionReason: 'OVER_WINNER_CAP' }],
-        seller: { sellerProfile: { is: { kycStatus: 'APPROVED' } } },
+        seller: sellable,
       },
       orderBy: { rank: 'asc' },
       include: { allocations: { where: { status: { not: AllocationStatus.CANCELLED } }, select: { quantityFilled: true } } },

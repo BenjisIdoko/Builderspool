@@ -1,6 +1,7 @@
 import { prisma } from '../prisma';
 import { BidStatus, CycleStatus, type PayoutStatus } from '@prisma/client';
 import { isSellerEligible } from '../bidding/scoring';
+import { tiersEnabled } from '../verification/access';
 
 export async function getSellerProfile(userId: string) {
   const profile = await prisma.sellerProfile.findUnique({
@@ -36,8 +37,9 @@ export async function getOpenCyclesForSeller(sellerId: string) {
   });
 
   const now = new Date();
+  const tiersOn = await tiersEnabled();
   return cycles
-    .filter((cycle) => isSellerEligible(profile, cycle))
+    .filter((cycle) => isSellerEligible(profile, cycle, tiersOn))
     .map((cycle) => {
       const myBid = cycle.bids[0];
       return {

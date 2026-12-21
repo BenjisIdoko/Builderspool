@@ -1,4 +1,5 @@
-import { CoverageStatus, KycStatus, Role } from '@prisma/client';
+import { CoverageStatus, Role } from '@prisma/client';
+import { sellableSellerWhere } from '@/lib/verification/access';
 import { prisma } from '@/lib/prisma';
 import { getSetting } from '@/lib/settings';
 
@@ -15,6 +16,7 @@ export type CheckoutAreas = {
 export async function getCheckoutAreas(): Promise<CheckoutAreas> {
   if (!(await getSetting<boolean>('areas.checkoutPickerEnabled'))) return { enabled: false, lgas: [] };
 
+  const sellable = await sellableSellerWhere();
   const [lgas, sellers] = await Promise.all([
     prisma.lga.findMany({
       where: { active: true, state: { active: true } },
@@ -28,7 +30,7 @@ export async function getCheckoutAreas(): Promise<CheckoutAreas> {
       },
     }),
     prisma.user.findMany({
-      where: { role: Role.SELLER, disabledAt: null, sellerProfile: { is: { kycStatus: KycStatus.APPROVED, suspendedAt: null } } },
+      where: { role: Role.SELLER, ...sellable },
       select: {
         sellerProfile: { select: { nationalSupply: true } },
         zoneCoverage: { where: { status: CoverageStatus.APPROVED }, select: { zoneId: true } },

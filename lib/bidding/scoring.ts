@@ -1,4 +1,5 @@
 import type { BidCycle, SellerProfile } from '@prisma/client';
+import { isSellable } from '../verification/tiers';
 
 // Bid evaluation (Transfer File 5.5), kept free of database access so every
 // rule can be tested on plain data. The order is: eligibility (with a reason
@@ -38,7 +39,7 @@ export interface BidInput {
 }
 
 export interface SellerInput {
-  kycStatus: string;
+  sellable: boolean; // may sell today: see lib/verification/tiers.ts isSellable
   regionsServed: string[];
   trustScore: number; // 0-100
   completedOrders: number; // fulfilled allocations so far
@@ -67,15 +68,15 @@ export interface ScoredBid<B extends BidInput = BidInput> {
  * regional restriction.
  */
 export function checkEligibility(bid: BidInput, seller: SellerInput, cycleRegion: string | null): RejectionReason | null {
-  if (seller.kycStatus !== 'APPROVED') return 'NOT_APPROVED';
+  if (!seller.sellable) return 'NOT_APPROVED';
   if (!(bid.unitPrice > 0) || !(bid.quantityOffered > 0) || !(bid.estimatedDeliveryDays >= 0)) return 'INVALID_BID';
   if (cycleRegion && !seller.regionsServed.includes(cycleRegion)) return 'OUTSIDE_SERVICE_AREA';
   return null;
 }
 
 /** What a seller may see and bid on — the same rule, minus per-bid checks. */
-export function isSellerEligible(sellerProfile: SellerProfile, cycle: Pick<BidCycle, 'region'>): boolean {
-  if (sellerProfile.kycStatus !== 'APPROVED') return false;
+export function isSellerEligible(sellerProfile: SellerProfile, cycle: Pick<BidCycle, 'region'>, tiersOn: boolean): boolean {
+  if (!isSellable({ disabledAt: null, ...sellerProfile }, tiersOn)) return false;
   if (!cycle.region) return true;
   return sellerProfile.regionsServed.includes(cycle.region);
 }

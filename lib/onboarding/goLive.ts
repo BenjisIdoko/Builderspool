@@ -1,6 +1,7 @@
 import { CoverageStatus, KycStatus, ListingStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getSettings } from '@/lib/settings';
+import { sellableSellerWhere } from '@/lib/verification/access';
 import { summarise, type Checklist, type ChecklistStep } from './types';
 
 // "Go-live readiness": what must be true before the sheet engine takes real orders, from
@@ -108,6 +109,7 @@ export function buildGoLiveChecklist(s: GoLiveSnapshot): Checklist {
 }
 
 export async function getGoLiveSnapshot(): Promise<GoLiveSnapshot> {
+  const sellable = await sellableSellerWhere();
   const [settings, zones, noFee, unzoned, kyc, zoneReq, catReq, listingReq, vendors, live, clock] = await Promise.all([
     getSettings(),
     prisma.deliveryZone.count({ where: { active: true } }),
@@ -119,8 +121,7 @@ export async function getGoLiveSnapshot(): Promise<GoLiveSnapshot> {
     prisma.sellerListing.count({ where: { status: ListingStatus.PENDING_REVIEW } }),
     prisma.user.count({
       where: {
-        disabledAt: null,
-        sellerProfile: { is: { kycStatus: KycStatus.APPROVED, suspendedAt: null } },
+        ...sellable,
         categoryRegistrations: { some: { status: CoverageStatus.APPROVED } },
         AND: [{ OR: [{ sellerProfile: { is: { nationalSupply: true } } }, { zoneCoverage: { some: { status: CoverageStatus.APPROVED } } }] }],
       },

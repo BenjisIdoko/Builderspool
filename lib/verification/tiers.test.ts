@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkLimit, earnedTier, isInWindow, limitsForTier, usageLevel, type TierFacts } from './tiers';
+import { checkLimit, earnedTier, isInWindow, isSellable, limitsForTier, usageLevel, type TierFacts } from './tiers';
 
 const none: TierFacts = {
   emailVerified: false,
@@ -78,4 +78,26 @@ test('a 30-day window excludes an order accepted 30 days and one second ago', ()
   const now = new Date('2026-12-31T12:00:00Z');
   assert.equal(isInWindow(new Date('2026-12-01T12:00:01Z'), now), true);
   assert.equal(isInWindow(new Date('2026-12-01T11:59:59Z'), now), false);
+});
+
+const t0Done = new Date('2026-12-01T00:00:00Z');
+const active = { disabledAt: null, kycStatus: 'NOT_SUBMITTED', suspendedAt: null, tier0CompletedAt: t0Done };
+
+test('isSellable with tiers on lets a seller with tier 0 complete sell even without KYC approval', () => {
+  assert.equal(isSellable(active, true), true);
+  assert.equal(isSellable({ ...active, tier0CompletedAt: null }, true), false);
+});
+
+test('isSellable with tiers off keeps the old rule: only KYC-approved sellers sell', () => {
+  assert.equal(isSellable(active, false), false);
+  assert.equal(isSellable({ ...active, kycStatus: 'APPROVED' }, false), true);
+});
+
+test('isSellable refuses a suspended, SUSPENDED-status or disabled seller whatever their tier', () => {
+  const approved = { ...active, kycStatus: 'APPROVED' };
+  for (const on of [true, false]) {
+    assert.equal(isSellable({ ...approved, suspendedAt: new Date() }, on), false);
+    assert.equal(isSellable({ ...approved, kycStatus: 'SUSPENDED' }, on), false);
+    assert.equal(isSellable({ ...approved, disabledAt: new Date() }, on), false);
+  }
 });

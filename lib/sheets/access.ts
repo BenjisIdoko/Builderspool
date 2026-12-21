@@ -1,4 +1,5 @@
-import { CoverageStatus, KycStatus } from '@prisma/client';
+import { CoverageStatus } from '@prisma/client';
+import { sellerMaySell } from '@/lib/verification/access';
 import { prisma } from '@/lib/prisma';
 
 export type SheetAccess =
@@ -10,17 +11,12 @@ export type SheetAccess =
 // Checked when a bid is submitted and again when bids close, so a vendor who is
 // suspended or loses coverage in between is excluded with a reason.
 export async function getSheetAccess(sellerId: string, sheet: { category: string; zoneId: string }): Promise<SheetAccess> {
-  const profile = await prisma.sellerProfile.findUnique({
-    where: { userId: sellerId },
-    select: { kycStatus: true, suspendedAt: true, nationalSupply: true, user: { select: { disabledAt: true } } },
-  });
-  if (!profile || profile.user.disabledAt) return { ok: false, code: 'KYC', message: 'This seller account is not active.' };
-  if (profile.suspendedAt || profile.kycStatus === KycStatus.SUSPENDED) {
-    return { ok: false, code: 'SUSPENDED', message: 'Your account is suspended, so you cannot bid. Contact BuildersPool support.' };
+  const profile = await prisma.sellerProfile.findUnique({ where: { userId: sellerId }, select: { nationalSupply: true } });
+  const may = await sellerMaySell(sellerId);
+  if (!may.ok) {
+    return { ok: false, code: may.message.includes('suspended') ? 'SUSPENDED' : 'KYC', message: may.message };
   }
-  if (profile.kycStatus !== KycStatus.APPROVED) {
-    return { ok: false, code: 'KYC', message: 'Your account must pass KYC review before you can bid.' };
-  }
+  if (!profile) return { ok: false, code: 'KYC', message: 'This seller account is not active.' };
 
   const [category, coverage] = await Promise.all([
     prisma.sellerCategory.findUnique({ where: { sellerId_category: { sellerId, category: sheet.category } }, select: { status: true } }),

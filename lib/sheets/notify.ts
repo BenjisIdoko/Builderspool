@@ -1,7 +1,8 @@
-import { CoverageStatus, KycStatus, NotificationType } from '@prisma/client';
+import { CoverageStatus, NotificationType } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { formatLagosClock } from '@/lib/format';
 import { notifyUser } from '@/lib/notifications';
+import { sellableSellerWhere } from '@/lib/verification/access';
 
 // Multi-channel vendor alerts for sheet events (in-app, email, SMS, WhatsApp).
 // Best effort: a failed alert is logged and never blocks the pooling step it describes.
@@ -31,9 +32,8 @@ const when = formatLagosClock;
 export async function eligibleVendorIds(sheet: { category: string; zoneId: string }): Promise<string[]> {
   const users = await prisma.user.findMany({
     where: {
-      disabledAt: null,
+      ...(await sellableSellerWhere()),
       categoryRegistrations: { some: { category: sheet.category, status: CoverageStatus.APPROVED } },
-      sellerProfile: { is: { kycStatus: KycStatus.APPROVED, suspendedAt: null } },
       AND: [{ OR: [{ sellerProfile: { is: { nationalSupply: true } } }, { zoneCoverage: { some: { zoneId: sheet.zoneId, status: CoverageStatus.APPROVED } } }] }],
     },
     select: { id: true },

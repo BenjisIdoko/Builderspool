@@ -3,6 +3,8 @@ import { AllocationStatus, BidStatus, CycleStatus } from '@prisma/client';
 import { getSettings, type SettingValues } from '../settings';
 import { notifyBidWon, notifyBidLost } from '../notifications';
 import { allocateDemand } from './allocate';
+import { isSellable } from '../verification/tiers';
+import { tiersEnabled } from '../verification/access';
 import { checkEligibility, scoreBids, type RejectionReason, type ScoringParams, type SellerInput } from './scoring';
 import type { CycleCloseReport } from './types';
 
@@ -75,13 +77,14 @@ export async function awardCycle(cycleId: string): Promise<CycleCloseReport> {
     include: { seller: { include: { sellerProfile: true } } },
   });
   const completed = await completedOrderCounts([...new Set(bids.map((b) => b.sellerId))]);
+  const tiersOn = await tiersEnabled();
 
   const excluded = new Map<string, RejectionReason>();
   const candidates: { bid: (typeof bids)[number] & { unitPriceNumber: number }; seller: SellerInput }[] = [];
   for (const b of bids) {
     const profile = b.seller.sellerProfile;
     const seller: SellerInput = {
-      kycStatus: profile?.kycStatus ?? 'NOT_SUBMITTED',
+      sellable: !!profile && isSellable({ disabledAt: b.seller.disabledAt, ...profile }, tiersOn),
       regionsServed: profile?.regionsServed ?? [],
       trustScore: Number(profile?.trustScore ?? 0),
       completedOrders: completed.get(b.sellerId) ?? 0,

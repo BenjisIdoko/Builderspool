@@ -1,15 +1,15 @@
 import { cache } from 'react';
-import { KycStatus, ListingStatus } from '@prisma/client';
+import { ListingStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { listingPhotoUrl } from '@/lib/storage/listingPhotos';
+import { sellableSellerWhere } from '@/lib/verification/access';
 
-// A listing a buyer may pick: live, in stock, from a verified and active seller.
-// Used by the offers list, the cart and checkout, so all three agree.
-export const PICKABLE_LISTING = {
-  status: ListingStatus.ACTIVE,
-  stockQty: { gt: 0 },
-  seller: { disabledAt: null, sellerProfile: { is: { kycStatus: KycStatus.APPROVED, suspendedAt: null } } },
-} as const;
+// A listing a buyer may pick: live, in stock, from a seller who may sell. Used by the
+// offers list, the cart and checkout, so all three agree. Who may sell follows the
+// tiers switch (lib/verification/access.ts).
+export async function getPickableListingWhere() {
+  return { status: ListingStatus.ACTIVE, stockQty: { gt: 0 }, seller: await sellableSellerWhere() };
+}
 
 export type Offer = {
   id: string;
@@ -26,7 +26,7 @@ export type Offer = {
 // Cheapest first, so the first row is the pool's reference candidate.
 export const getOffers = cache(async (materialId: string): Promise<Offer[]> => {
   const rows = await prisma.sellerListing.findMany({
-    where: { materialId, ...PICKABLE_LISTING },
+    where: { materialId, ...(await getPickableListingWhere()) },
     select: {
       id: true,
       price: true,
@@ -56,7 +56,7 @@ export const getOffers = cache(async (materialId: string): Promise<Offer[]> => {
 export const getOfferCounts = cache(async (): Promise<Record<string, number>> => {
   const rows = await prisma.sellerListing.groupBy({
     by: ['materialId'],
-    where: PICKABLE_LISTING,
+    where: await getPickableListingWhere(),
     _count: { _all: true },
   });
   return Object.fromEntries(rows.map((r) => [r.materialId, r._count._all]));
@@ -66,7 +66,7 @@ export const getOfferCounts = cache(async (): Promise<Record<string, number>> =>
 // material. Never trust a listing id from the client without this check.
 export async function getPickableListing(listingId: string, materialId: string) {
   return prisma.sellerListing.findFirst({
-    where: { id: listingId, materialId, ...PICKABLE_LISTING },
+    where: { id: listingId, materialId, ...(await getPickableListingWhere()) },
     select: { id: true, price: true, stockQty: true, seller: { select: { businessName: true } } },
   });
 }

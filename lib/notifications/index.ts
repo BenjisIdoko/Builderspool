@@ -1,6 +1,7 @@
 import { prisma } from '../prisma';
 import { NotificationChannel, NotificationDeliveryStatus, NotificationType } from '@prisma/client';
 import { isSellerEligible } from '../bidding/scoring';
+import { tiersEnabled } from '../verification/access';
 import type { BidCycle } from '@prisma/client';
 import { formatLagosClock, formatNaira } from '@/lib/format';
 import { deliverMultiChannel } from './channels';
@@ -78,8 +79,8 @@ async function createAndDeliver(opts: NotifyOptions) {
 }
 
 async function eligibleSellerUserIds(cycle: BidCycle) {
-  const profiles = await prisma.sellerProfile.findMany();
-  return profiles.filter((p) => isSellerEligible(p, cycle)).map((p) => p.userId);
+  const [profiles, tiersOn] = await Promise.all([prisma.sellerProfile.findMany(), tiersEnabled()]);
+  return profiles.filter((p) => isSellerEligible(p, cycle, tiersOn)).map((p) => p.userId);
 }
 
 /** Fires once, the moment a brand-new demand cycle is created (not on every order item that joins an existing one). */

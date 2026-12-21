@@ -7,6 +7,7 @@ import { AllocationStatus, BidStatus, CycleStatus, Role } from '@prisma/client';
 import { SELLER_SESSION, getSellerIdFromSession } from '@/lib/seller/session';
 import { createSession, destroySession, SESSION_TTL } from '@/lib/auth/sessionStore';
 import { isSellerEligible } from '@/lib/bidding/scoring';
+import { assertSellerMaySell, tiersEnabled } from '@/lib/verification/access';
 import { isPastCutoff } from '@/lib/bidding/cycleWindow';
 import { releaseAllocation } from '@/lib/bidding/fallback';
 import { hashPassword, verifyPassword } from '@/lib/auth/password';
@@ -132,14 +133,8 @@ export async function submitBid(formData: FormData) {
   if (cycle.status !== CycleStatus.BIDDING || isPastCutoff(cycle.bidsCloseAt ?? cycle.cutoffAt)) {
     throw new Error('This cycle is no longer accepting bids.');
   }
-  if (profile.kycStatus !== 'APPROVED') {
-    throw new Error(
-      profile.kycStatus === 'SUSPENDED'
-        ? 'Your account is suspended, so you cannot bid. Contact BuildersPool support.'
-        : 'Your account must pass KYC review before you can bid.',
-    );
-  }
-  if (!isSellerEligible(profile, cycle)) {
+  await assertSellerMaySell(sellerId);
+  if (!isSellerEligible(profile, cycle, await tiersEnabled())) {
     throw new Error("Your account doesn't serve this cycle's region.");
   }
 
@@ -208,8 +203,7 @@ export async function acceptAllocation(formData: FormData): Promise<{ error: str
     const allocation = await loadOwnAward(formData.get('allocationId'));
     const now = new Date();
 
-    const profile = await prisma.sellerProfile.findUniqueOrThrow({ where: { userId: allocation.bid.sellerId } });
-    if (profile.kycStatus !== 'APPROVED') throw new Error('Your account is not approved, so you cannot accept awards.');
+    await assertSellerMaySell(allocation.bid.sellerId);
 
     // Compare-and-swap: only a still-waiting award inside its accept window.
     const { count } = await prisma.allocation.updateMany({
