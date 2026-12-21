@@ -1,0 +1,81 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkLimit, earnedTier, isInWindow, limitsForTier, usageLevel, type TierFacts } from './tiers';
+
+const none: TierFacts = {
+  emailVerified: false,
+  hasPhone: false,
+  hasBank: false,
+  bankNameMismatch: false,
+  identityVerified: false,
+  kycApproved: false,
+};
+const tier0: TierFacts = { ...none, emailVerified: true, hasPhone: true, hasBank: true };
+
+const settings = {
+  'tiers.limit.0.monthly': 1000000,
+  'tiers.limit.0.single': 500000,
+  'tiers.limit.1.monthly': 10000000,
+  'tiers.limit.1.single': 5000000,
+  'tiers.limit.2.monthly': 100000000,
+  'tiers.limit.2.single': 30000000,
+};
+const noOverride = { monthly: null, single: null };
+
+test('checkLimit allows an order that lands exactly on the monthly limit', () => {
+  const r = checkLimit({ limits: { monthly: 1000000, single: null }, acceptedLast30Days: 500000, thisOrder: 500000 });
+  assert.equal(r.ok, true);
+});
+
+test('checkLimit refuses one naira over and reports the amount left', () => {
+  const r = checkLimit({ limits: { monthly: 1000000, single: null }, acceptedLast30Days: 500000, thisOrder: 500001 });
+  assert.deepEqual(r, { ok: false, reason: 'MONTHLY', limit: 1000000, remaining: 500000 });
+});
+
+test('checkLimit refuses a single order above the single cap before checking the month', () => {
+  const r = checkLimit({ limits: { monthly: 1000000, single: 500000 }, acceptedLast30Days: 0, thisOrder: 500001 });
+  assert.equal(r.ok, false);
+  assert.equal(!r.ok && r.reason, 'SINGLE');
+});
+
+test('checkLimit with null limits always allows', () => {
+  const r = checkLimit({ limits: noOverride, acceptedLast30Days: 999999999, thisOrder: 999999999 });
+  assert.deepEqual(r, { ok: true, remainingMonthly: null });
+});
+
+test('earnedTier gives 2 to an approved seller even with no other facts', () => {
+  assert.equal(earnedTier({ ...none, kycApproved: true }), 2);
+});
+
+test('earnedTier gives 0 to a seller with a bank-name mismatch and 0 when email is unverified', () => {
+  assert.equal(earnedTier({ ...tier0, bankNameMismatch: true, identityVerified: true }), 0);
+  assert.equal(earnedTier({ ...tier0, emailVerified: false, identityVerified: true }), 0);
+});
+
+test('earnedTier gives 1 only when tier 0 is complete and identity verified', () => {
+  assert.equal(earnedTier({ ...tier0, identityVerified: true }), 1);
+  assert.equal(earnedTier({ ...none, identityVerified: true }), 0);
+  assert.equal(earnedTier(tier0), 0);
+});
+
+test('limitsForTier reads settings for tiers 0-2, leaves tier 3 open, and lets a non-null override win', () => {
+  assert.deepEqual(limitsForTier(0, settings, noOverride), { monthly: 1000000, single: 500000 });
+  assert.deepEqual(limitsForTier(2, settings, noOverride), { monthly: 100000000, single: 30000000 });
+  assert.deepEqual(limitsForTier(3, settings, noOverride), { monthly: null, single: null });
+  assert.deepEqual(limitsForTier(3, settings, { monthly: 250000000, single: null }), { monthly: 250000000, single: null });
+  assert.deepEqual(limitsForTier(1, settings, { monthly: 20000000, single: null }), { monthly: 20000000, single: 5000000 });
+});
+
+test('usageLevel is OK at 79%, WARN at 80% and 99%, FULL at 100%, and OK with no limit', () => {
+  assert.equal(usageLevel(790, 1000, 80), 'OK');
+  assert.equal(usageLevel(800, 1000, 80), 'WARN');
+  assert.equal(usageLevel(990, 1000, 80), 'WARN');
+  assert.equal(usageLevel(1000, 1000, 80), 'FULL');
+  assert.equal(usageLevel(5, null, 80), 'OK');
+});
+
+test('a 30-day window excludes an order accepted 30 days and one second ago', () => {
+  const now = new Date('2026-12-31T12:00:00Z');
+  assert.equal(isInWindow(new Date('2026-12-01T12:00:01Z'), now), true);
+  assert.equal(isInWindow(new Date('2026-12-01T11:59:59Z'), now), false);
+});
