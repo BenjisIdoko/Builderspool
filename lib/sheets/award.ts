@@ -4,6 +4,7 @@ import { recordAudit } from '@/lib/audit';
 import { getSettings } from '@/lib/settings';
 import { completedOrderCounts, scoringParamsFromSettings } from '@/lib/bidding/award';
 import { getSheetAccess } from './access';
+import { assertWithinSellerLimit } from '@/lib/verification/usage';
 import { notifySheetOffered } from './notify';
 import { settleSheet } from './settle';
 import { scoreSheetBids, type SheetScoreCandidate, type SheetScoringParams } from './scoring';
@@ -196,6 +197,11 @@ export async function acceptSheetAward(input: { awardId: string; sellerId: strin
   }
   const access = await getSheetAccess(input.sellerId, award.sheet);
   if (!access.ok) return { ok: false, error: access.message };
+  try {
+    await assertWithinSellerLimit(input.sellerId, Number(award.bid.totalAmount));
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : 'This offer is above your limit.' };
+  }
 
   const won = await prisma.$transaction(async (tx) => {
     const taken = await tx.sheetAward.updateMany({ where: { id: award.id, status: SheetAwardStatus.OFFERED, expiresAt: { gt: now } }, data: { status: SheetAwardStatus.ACCEPTED, respondedAt: now } });

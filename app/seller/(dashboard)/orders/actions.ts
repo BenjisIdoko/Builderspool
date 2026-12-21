@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { getSellerActor } from '@/lib/seller/session';
 import { acceptDirect, declineDirect } from '@/lib/direct';
 import { recordAudit } from '@/lib/audit';
+import { prisma } from '@/lib/prisma';
+import { assertSellerMaySell } from '@/lib/verification/access';
+import { assertWithinSellerLimit } from '@/lib/verification/usage';
 
 type Result = { error: string } | { ok: true };
 
@@ -17,6 +20,18 @@ export async function answerDirectOrderAction(formData: FormData): Promise<Resul
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? '');
   const reason = String(formData.get('reason') ?? '');
+
+  if (decision === 'accept') {
+    try {
+      const line = await prisma.directFulfilment.findFirst({ where: { id, sellerId: actor.sellerId }, select: { quantity: true, unitPrice: true } });
+      if (line) {
+        await assertSellerMaySell(actor.sellerId);
+        await assertWithinSellerLimit(actor.sellerId, line.quantity * Number(line.unitPrice));
+      }
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : 'You cannot accept this order right now.' };
+    }
+  }
 
   const done = decision === 'accept' ? await acceptDirect(id, actor.sellerId) : decision === 'decline' ? await declineDirect(id, actor.sellerId, reason) : false;
   if (!done) return { error: 'This order line can no longer be answered. Its window may have closed.' };

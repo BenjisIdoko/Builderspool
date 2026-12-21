@@ -9,6 +9,7 @@ import { createSession, destroySession, SESSION_TTL } from '@/lib/auth/sessionSt
 import { isSellerEligible } from '@/lib/bidding/scoring';
 import { cleanPhone } from '@/lib/verification/phone';
 import { assertSellerMaySell, tiersEnabled } from '@/lib/verification/access';
+import { assertWithinSellerLimit } from '@/lib/verification/usage';
 import { isPastCutoff } from '@/lib/bidding/cycleWindow';
 import { releaseAllocation } from '@/lib/bidding/fallback';
 import { hashPassword, verifyPassword } from '@/lib/auth/password';
@@ -207,6 +208,7 @@ export async function acceptAllocation(formData: FormData): Promise<{ error: str
     const now = new Date();
 
     await assertSellerMaySell(allocation.bid.sellerId);
+    await assertWithinSellerLimit(allocation.bid.sellerId, allocation.quantityFilled * Number(allocation.bid.unitPrice));
 
     // Compare-and-swap: only a still-waiting award inside its accept window.
     const { count } = await prisma.allocation.updateMany({
