@@ -5,6 +5,7 @@ import { nairaToKobo } from '../money';
 import { postLedgerEntry } from '../ledger';
 import { sendToOpsSourcing } from '../sourcing';
 import { assertNoBankChangeUnderReview } from '../bank/hold';
+import { assertSellerCanBePaid } from '../verification/payout';
 import { notifySellerDirectOrder, notifyBuyerOrderUpdate } from '../notifications';
 
 // Buy Direct fulfilment: a paid line goes straight to the seller whose listing
@@ -215,6 +216,7 @@ export async function disburseDirectPayout(id: string) {
   }
   const row = await prisma.directFulfilment.findUniqueOrThrow({ where: { id } });
   await assertNoBankChangeUnderReview(row.sellerId);
+  await assertSellerCanBePaid(row.sellerId);
   if (row.payoutStatus !== PayoutStatus.PROCESSED) throw new Error('Only a payout cleared by GRN (PROCESSED) can be disbursed.');
 
   // Pay exactly what the GRN made payable, whatever the commission setting is now.

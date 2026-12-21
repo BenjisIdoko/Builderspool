@@ -6,6 +6,7 @@ import { postLedgerEntry } from '@/lib/ledger';
 import { creditSavingsForSheetFulfilment } from '@/lib/wallet';
 import { startDirectFulfilment } from '@/lib/direct';
 import { assertNoBankChangeUnderReview } from '../bank/hold';
+import { assertSellerCanBePaid } from '../verification/payout';
 import { notifyBuyerOrderUpdate, notifyBuyerSavingsCredited } from '@/lib/notifications';
 
 function reference(prefix: string, date = new Date()) {
@@ -85,6 +86,7 @@ export async function disburseSheetPayout(id: string, now = new Date()) {
   }
   const row = await prisma.sheetFulfilment.findUniqueOrThrow({ where: { id } });
   await assertNoBankChangeUnderReview(row.sellerId);
+  await assertSellerCanBePaid(row.sellerId);
   if (row.payoutStatus !== PayoutStatus.PROCESSED) throw new Error('Only a payout cleared by GRN (PROCESSED) can be disbursed.');
   const payable = await prisma.ledgerEntry.findUniqueOrThrow({ where: { entryKey: `sheet-seller-payable:${id}` } });
 

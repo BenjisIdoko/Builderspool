@@ -4,6 +4,7 @@ import { getSetting } from '../settings';
 import { nairaToKobo } from '../money';
 import { postLedgerEntry } from '../ledger';
 import { assertNoBankChangeUnderReview } from '../bank/hold';
+import { assertSellerCanBePaid } from '../verification/payout';
 
 function generatePayoutReference(date = new Date()) {
   const datePart = date.toISOString().slice(0, 10).replace(/-/g, '');
@@ -18,6 +19,7 @@ export async function disbursePayout(allocationId: string) {
   }
   const allocation = await prisma.allocation.findUniqueOrThrow({ where: { id: allocationId }, include: { bid: true } });
   await assertNoBankChangeUnderReview(allocation.bid.sellerId);
+  await assertSellerCanBePaid(allocation.bid.sellerId);
 
   if (allocation.payoutStatus !== PayoutStatus.PROCESSED) {
     throw new Error('Only a payout cleared by GRN (PROCESSED) can be disbursed.');

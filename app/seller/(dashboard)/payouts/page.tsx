@@ -2,6 +2,9 @@ import { getSellerIdFromSession } from '@/lib/seller/session';
 import { getSellerPayouts } from '@/lib/queries/sellerPortal';
 import { AnimatedNaira } from '@/components/ui/animated-number';
 import { PayoutTable, type PayoutRow } from '@/components/seller/payout-table';
+import { prisma } from '@/lib/prisma';
+import { tiersEnabled } from '@/lib/verification/access';
+import Link from 'next/link';
 
 export const metadata = { title: 'Payouts' };
 
@@ -10,6 +13,11 @@ const DATE = { dateStyle: 'medium', timeZone: 'Africa/Lagos' } as const;
 export default async function SellerPayoutsPage() {
   const sellerId = (await getSellerIdFromSession())!;
   const all = await getSellerPayouts(sellerId);
+  const [tiersOn, tierRow] = await Promise.all([
+    tiersEnabled(),
+    prisma.sellerProfile.findUnique({ where: { userId: sellerId }, select: { verificationTier: true } }),
+  ]);
+  const heldForIdentity = tiersOn && (tierRow?.verificationTier ?? 0) < 1;
 
   const paid = all.filter((p) => p.status === 'PAID');
   const pending = all.filter((p) => p.status === 'PENDING_GRN' || p.status === 'PROCESSED');
@@ -40,6 +48,15 @@ export default async function SellerPayoutsPage() {
         Money from every order you&apos;ve won, whether by bid, RFQ or Buy Direct. We pay you once the fulfilment centre confirms it has received your goods.
         Our team sends the payment, so there&apos;s no withdraw button yet.
       </p>
+
+      {heldForIdentity && (
+        <p role="note" className="mb-6 max-w-[64ch] text-pretty rounded-md bg-card-alt px-4 py-3 text-sm text-ink">
+          Payments are held until you add your NIN or BVN.{' '}
+          <Link href="/seller/kyc" className="rounded-sm font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+            Add it now
+          </Link>
+        </p>
+      )}
 
       <dl className="mb-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
         {cards.map((c) => (
