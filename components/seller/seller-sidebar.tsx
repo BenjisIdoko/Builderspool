@@ -58,9 +58,11 @@ const LINK_GROUPS = [
 export function SellerSidebar({
   profile,
   isOwner,
+  tiersOn = false,
 }: {
   profile: NonNullable<Awaited<ReturnType<typeof getSellerProfile>>>;
   isOwner: boolean;
+  tiersOn?: boolean;
 }) {
   const pathname = usePathname();
 
@@ -101,8 +103,8 @@ export function SellerSidebar({
                     <link.icon className="size-4.5" />
                     <span className="flex-1">{link.label}</span>
                     {link.href === '/seller/kyc' && (
-                      <span className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${pillClass(kycStatusTone(profile.kycStatus))}`}>
-                        {KYC_BADGE_LABEL[profile.kycStatus]}
+                      <span className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${pillClass(profile.suspendedAt || profile.kycStatus === 'SUSPENDED' ? 'danger' : tiersOn ? 'info' : kycStatusTone(profile.kycStatus))}`}>
+                        {profile.suspendedAt || profile.kycStatus === 'SUSPENDED' ? 'Suspended' : tiersOn ? `Tier ${profile.verificationTier}` : KYC_BADGE_LABEL[profile.kycStatus]}
                       </span>
                     )}
                   </Link>

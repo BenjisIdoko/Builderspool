@@ -1,6 +1,7 @@
 import { CoverageStatus, ListingStatus, KycStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getSetting } from '@/lib/settings';
+import { tiersEnabled } from '@/lib/verification/access';
 import type { Checklist, ChecklistStep } from './types';
 
 // "Get ready to sell": the gates a new seller clears, in order, from their own data. The
@@ -14,12 +15,14 @@ export interface SellerSnapshot {
   zones: { approved: number; pending: number };
   categories: { approved: number; pending: number };
   listings: { active: number; pendingReview: number; rejected: number };
+  /** Set when verification tiers are on: KYC is then not a gate, a phone number and bank account are. */
+  tiers?: { hasPhone: boolean; hasBank: boolean };
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 export function buildSellerChecklist(s: SellerSnapshot): Checklist {
-  const verified = s.kycStatus === 'APPROVED';
+  const verified = s.tiers ? s.emailVerified && s.tiers.hasPhone && s.tiers.hasBank : s.kycStatus === 'APPROVED';
   const steps: ChecklistStep[] = [];
 
   steps.push(
@@ -29,7 +32,14 @@ export function buildSellerChecklist(s: SellerSnapshot): Checklist {
   );
 
   if (s.kycStatus === 'SUSPENDED') {
-    steps.push({ id: 'kyc', title: 'Get verified (KYC)', status: 'problem', detail: 'Your account is suspended, so you cannot bid. Contact BuildersPool support.' });
+    steps.push({ id: 'kyc', title: s.tiers ? 'Add your phone and bank account' : 'Get verified (KYC)', status: 'problem', detail: 'Your account is suspended, so you cannot bid. Contact BuildersPool support.' });
+  } else if (s.tiers) {
+    const done = s.tiers.hasPhone && s.tiers.hasBank;
+    steps.push(
+      done
+        ? { id: 'kyc', title: 'Add your phone and bank account', status: 'done', detail: 'Your phone number and bank account are on file.' }
+        : { id: 'kyc', title: 'Add your phone and bank account', status: 'todo', detail: 'Add both to start selling. You can verify more later to raise your limit.', href: '/seller/settings', cta: 'Add details' },
+    );
   } else if (s.kycStatus === 'REJECTED') {
     steps.push({
       id: 'kyc',
@@ -78,7 +88,7 @@ export function buildSellerChecklist(s: SellerSnapshot): Checklist {
       id: 'listing',
       title: 'Add your first listing',
       status: 'todo',
-      detail: `Add a product with your price, stock and a photo of at least 1000 px.${verified ? '' : ' It goes live once you are verified.'}`,
+      detail: `Add a product with your price, stock and a photo of at least 1000 px.${verified ? '' : (s.tiers ? ' It goes live once your details are added.' : ' It goes live once you are verified.')}`,
       href: '/seller/listings',
       cta: 'Add a listing',
     });
@@ -99,8 +109,8 @@ export function buildSellerChecklist(s: SellerSnapshot): Checklist {
 
 export async function getSellerSnapshot(sellerId: string): Promise<SellerSnapshot> {
   const [user, profile, termsVersion, zones, categories, listings] = await Promise.all([
-    prisma.user.findUnique({ where: { id: sellerId }, select: { emailVerifiedAt: true } }),
-    prisma.sellerProfile.findUnique({ where: { userId: sellerId }, select: { kycStatus: true, kycRejectionReason: true, nationalSupply: true, suspendedAt: true } }),
+    prisma.user.findUnique({ where: { id: sellerId }, select: { emailVerifiedAt: true, phone: true } }),
+    prisma.sellerProfile.findUnique({ where: { userId: sellerId }, select: { kycStatus: true, kycRejectionReason: true, nationalSupply: true, suspendedAt: true, bankAccountNumber: true } }),
     getSetting<string>('accounts.termsVersion'),
     prisma.sellerZoneCoverage.groupBy({ by: ['status'], where: { sellerId }, _count: { _all: true } }),
     prisma.sellerCategory.groupBy({ by: ['status'], where: { sellerId }, _count: { _all: true } }),
@@ -118,6 +128,7 @@ export async function getSellerSnapshot(sellerId: string): Promise<SellerSnapsho
     zones: { approved: n(zones, CoverageStatus.APPROVED), pending: n(zones, CoverageStatus.PENDING) },
     categories: { approved: n(categories, CoverageStatus.APPROVED), pending: n(categories, CoverageStatus.PENDING) },
     listings: { active: n(listings, ListingStatus.ACTIVE), pendingReview: n(listings, ListingStatus.PENDING_REVIEW), rejected: n(listings, ListingStatus.REJECTED) },
+    ...((await tiersEnabled()) ? { tiers: { hasPhone: !!user?.phone?.trim(), hasBank: !!profile?.bankAccountNumber } } : {}),
   };
 }
 

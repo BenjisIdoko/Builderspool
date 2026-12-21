@@ -4,6 +4,7 @@ import { MapPinIcon, SignOutIcon } from '@phosphor-icons/react/ssr';
 import { getSellerActor } from '@/lib/seller/session';
 import { maybeAdvanceCycles } from '@/lib/bidding';
 import { getSellerProfile } from '@/lib/queries/sellerPortal';
+import { tiersEnabled } from '@/lib/verification/access';
 import { signOutSeller } from '@/app/seller/actions';
 import { getNotificationsForSeller } from '@/lib/notifications';
 import { kycStatusTone, pillClass } from '@/lib/statusColors';
@@ -45,6 +46,7 @@ export default async function SellerDashboardLayout({ children }: { children: Re
   await maybeAdvanceCycles();
 
   const profile = await getSellerProfile(sellerId);
+  const tiersOn = await tiersEnabled();
   if (!profile) redirect('/seller/login');
 
   const { notifications, unreadCount } = await getNotificationsForSeller(sellerId);
@@ -52,7 +54,7 @@ export default async function SellerDashboardLayout({ children }: { children: Re
   return (
     <SearchProvider portal="seller">
       <div className="flex flex-1">
-        <SellerSidebar profile={profile} isOwner={actor.isOwner} />
+        <SellerSidebar profile={profile} isOwner={actor.isOwner} tiersOn={tiersOn} />
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-16 items-center gap-3 border-b border-border bg-surface/95 px-5 backdrop-blur lg:hidden">
             <MobileNav
@@ -68,8 +70,8 @@ export default async function SellerDashboardLayout({ children }: { children: Re
                     <MapPinIcon className="size-3.5" />
                     {profile.regionsServed.join(', ')}
                   </div>
-                  <Badge variant="outline" className={`mb-3 w-fit ${pillClass(kycStatusTone(profile.kycStatus))}`}>
-                    {KYC_LABEL[profile.kycStatus]}
+                  <Badge variant="outline" className={`mb-3 w-fit ${pillClass(tiersOn ? 'info' : kycStatusTone(profile.kycStatus))}`}>
+                    {tiersOn ? `Tier ${profile.verificationTier}` : KYC_LABEL[profile.kycStatus]}
                   </Badge>
                   <form action={signOutSeller}>
                     <Button type="submit" variant="ghost" size="sm" className="w-full justify-start gap-2 px-2">

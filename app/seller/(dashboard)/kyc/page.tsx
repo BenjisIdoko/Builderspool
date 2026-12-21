@@ -75,9 +75,11 @@ export default async function SellerKycPage() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-2xl">
       <div className="mb-1 text-xs text-muted-foreground">Merchant · verification</div>
-      <h1 className="mb-1 text-heading-lg text-ink">KYC verification</h1>
+      <h1 className="mb-1 text-heading-lg text-ink">{tiersOn ? 'Verification' : 'KYC verification'}</h1>
       <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        We verify every seller before they can be paid. Fill in your business details and our team will review them.
+        {tiersOn
+          ? 'Each step you add raises how much you can sell and gets your payments released.'
+          : 'We verify every seller before they can be paid. Fill in your business details and our team will review them.'}
       </p>
 
       <div role="status" className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-card-alt p-4">

@@ -15,6 +15,10 @@ import {
 } from '@phosphor-icons/react/ssr';
 import { getSellerActor } from '@/lib/seller/session';
 import { getSellerOnboarding } from '@/lib/onboarding/seller';
+import { tiersEnabled } from '@/lib/verification/access';
+import { getSellerLimitStatus } from '@/lib/verification/usage';
+import { loadTierFacts } from '@/lib/verification/sync';
+import { VerificationLevelCard } from '@/components/seller/verification-level-card';
 import { ChecklistCard } from '@/components/checklist-card';
 import { getSellerProfile, getOpenCyclesForSeller, getSellerBids, getSellerAllocations } from '@/lib/queries/sellerPortal';
 import { formatNaira, formatLagosClock, formatLagosDateTime, formatQuantity } from '@/lib/format';
@@ -38,6 +42,8 @@ export default async function SellerDashboardPage() {
   // The owner sees the setup checklist until it is complete; staff cannot do the owner-only steps.
   const onboarding = actor.isOwner ? await getSellerOnboarding(sellerId) : null;
   const showChecklist = !!onboarding && !onboarding.complete;
+  const tiersOn = await tiersEnabled();
+  const levelInfo = tiersOn ? await Promise.all([getSellerLimitStatus(sellerId), loadTierFacts(sellerId)]) : null;
   const [profile, cycles, bids, allocations] = await Promise.all([
     getSellerProfile(sellerId),
     getOpenCyclesForSeller(sellerId),
@@ -91,7 +97,14 @@ export default async function SellerDashboardPage() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
       <div className="mb-2.5 flex flex-wrap items-center gap-2">
-        {profile!.kycStatus === 'APPROVED' ? (
+        {tiersOn ? (
+          <Link href="/seller/kyc" className="-my-2 inline-flex items-center rounded-full py-2 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Badge variant="outline" className={pillClass(profile!.suspendedAt || profile!.kycStatus === 'SUSPENDED' ? 'danger' : 'info')}>
+              <SealCheckIcon weight="fill" className="size-3" />
+              {profile!.suspendedAt || profile!.kycStatus === 'SUSPENDED' ? 'Account suspended' : `Tier ${profile!.verificationTier}`}
+            </Badge>
+          </Link>
+        ) : profile!.kycStatus === 'APPROVED' ? (
           <Badge variant="outline" className={pillClass('success')}>
             <SealCheckIcon weight="fill" className="size-3" />
             KYC verified
@@ -133,6 +146,18 @@ export default async function SellerDashboardPage() {
           above the seller's own name on a fresh page load. */}
       {!profile!.user.emailVerifiedAt && <VerifyEmailBanner />}
 
+      {levelInfo && (
+        <div className="mb-8">
+          <VerificationLevelCard
+            tier={levelInfo[0].tier}
+            facts={levelInfo[1]}
+            limits={levelInfo[0].limits}
+            used={levelInfo[0].used}
+            level={levelInfo[0].level}
+          />
+        </div>
+      )}
+
       {showChecklist && onboarding && (
         <ChecklistCard
           title="Get ready to sell"
@@ -141,7 +166,7 @@ export default async function SellerDashboardPage() {
         />
       )}
 
-      {!showChecklist && profile!.kycStatus !== 'APPROVED' && (
+      {!showChecklist && !tiersOn && profile!.kycStatus !== 'APPROVED' && (
         <Link
           href="/seller/kyc"
           className={`mb-8 flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm transition-colors ${

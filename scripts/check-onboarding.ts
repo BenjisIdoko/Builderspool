@@ -34,6 +34,12 @@ ok('seller: a listing held for review waits on BuildersPool', step({ ...fresh, l
 ok('seller: a rejected listing with nothing live is a problem that links to listings', (() => { const k = step({ ...fresh, listings: { active: 0, pendingReview: 0, rejected: 1 } }, 'listing'); return k.status === 'problem' && k.href === '/seller/listings'; })());
 ok('seller: a live listing beats a rejected one', step({ ...fresh, listings: { active: 1, pendingReview: 0, rejected: 2 } }, 'listing').status === 'done');
 ok('seller: the listing step tells an unverified seller it goes live once verified', /once you are verified/.test(step(fresh, 'listing').detail) && !/once you are verified/.test(step({ ...fresh, kycStatus: 'APPROVED' }, 'listing').detail));
+// With tiers on, KYC is not a gate: the step becomes "add your phone and bank account".
+const tierFresh: SellerSnapshot = { ...fresh, emailVerified: true, tiers: { hasPhone: false, hasBank: false } };
+ok('seller (tiers): the KYC gate is replaced by a details step that links to Settings', (() => { const k = step(tierFresh, 'kyc'); return k.status === 'todo' && k.href === '/seller/settings' && /phone and bank/i.test(k.title); })());
+ok('seller (tiers): phone and bank on file makes the step done, whatever the KYC status', step({ ...tierFresh, tiers: { hasPhone: true, hasBank: true } }, 'kyc').status === 'done');
+ok('seller (tiers): suspended is still a problem', step({ ...tierFresh, kycStatus: 'SUSPENDED' }, 'kyc').status === 'problem');
+ok('seller (tiers): the listing step no longer says KYC', !/verified/.test(step({ ...tierFresh, tiers: { hasPhone: true, hasBank: true } }, 'listing').detail));
 const cr = buildSellerChecklist(ready);
 ok('seller: everything done is 5 of 5, complete, and the final row is done', cr.done === 5 && cr.complete && step(ready, 'ready').status === 'done', cr);
 ok('seller: one missing gate keeps it incomplete', !buildSellerChecklist({ ...ready, emailVerified: false }).complete);
