@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getSellerActor } from '@/lib/seller/session';
 import { prisma } from '@/lib/prisma';
+import { sellerMaySell, tiersEnabled } from '@/lib/verification/access';
 import { QC_REASON_TEXT } from '@/lib/listings/qc';
 import { isListingUploadConfigured, listingPhotoUrl } from '@/lib/storage/listingPhotos';
 import { ListingForm, type ListingFormValues } from '@/components/seller/listing-form';
@@ -11,7 +12,7 @@ export default async function SellerListingsPage() {
   const actor = await getSellerActor();
   if (!actor) redirect('/seller/login');
 
-  const [listings, materials, profile] = await Promise.all([
+  const [listings, materials] = await Promise.all([
     prisma.sellerListing.findMany({
       where: { sellerId: actor.sellerId },
       include: { photos: { orderBy: { sortOrder: 'asc' } }, material: { select: { name: true } } },
@@ -22,9 +23,11 @@ export default async function SellerListingsPage() {
       select: { id: true, name: true, unit: true, perishable: true, category: true },
       orderBy: [{ category: 'asc' }, { name: 'asc' }],
     }),
-    prisma.sellerProfile.findUnique({ where: { userId: actor.sellerId }, select: { kycStatus: true } }),
   ]);
-  const verified = profile?.kycStatus === 'APPROVED';
+  const verified = (await sellerMaySell(actor.sellerId)).ok;
+  const notLiveNote = (await tiersEnabled())
+    ? 'Saved, but not live. It goes live once you verify your email and add your phone number and bank account.'
+    : 'Saved, but not live. It goes live once your KYC is verified.';
 
   const listed = new Set(listings.map((l) => l.materialId));
   const available = materials.filter((m) => !listed.has(m.id));
@@ -60,7 +63,7 @@ export default async function SellerListingsPage() {
           {available.length === 0 ? (
             <p className="text-sm text-muted-foreground">You have listed every product in the catalogue.</p>
           ) : (
-            <ListingForm key={listings.length} materials={available} values={null} reasonText={reasonText} uploadsEnabled={uploadsEnabled} verified={verified} />
+            <ListingForm key={listings.length} materials={available} values={null} reasonText={reasonText} uploadsEnabled={uploadsEnabled} verified={verified} notLiveNote={notLiveNote} />
           )}
         </div>
       </div>
@@ -75,7 +78,7 @@ export default async function SellerListingsPage() {
           <ul className="divide-y divide-border">
             {listings.map((l) => (
               <li key={l.id} className="px-5 py-4">
-                <ListingForm materials={materials} values={toValues(l)} reasonText={reasonText} uploadsEnabled={uploadsEnabled} verified={verified} />
+                <ListingForm materials={materials} values={toValues(l)} reasonText={reasonText} uploadsEnabled={uploadsEnabled} verified={verified} notLiveNote={notLiveNote} />
               </li>
             ))}
           </ul>

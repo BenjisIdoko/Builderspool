@@ -1,12 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { KycStatus, ListingQcResult, ListingStatus } from '@prisma/client';
+import { ListingQcResult, ListingStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getSellerActor } from '@/lib/seller/session';
 import { recordAudit } from '@/lib/audit';
 import { notLiveMessage } from '@/lib/listings/qc';
 import { applyListingChecks } from '@/lib/listings/applyChecks';
+import { sellerMaySell } from '@/lib/verification/access';
 import { deleteListingPhotoFile, isListingUploadConfigured, uploadListingPhoto } from '@/lib/storage/listingPhotos';
 
 type Result = { error: string } | { ok: true; message: string };
@@ -38,10 +39,7 @@ export async function saveListingAction(formData: FormData): Promise<Result> {
     if (leadTimeDays == null || Number.isNaN(leadTimeDays) || leadTimeDays < 0) return { error: 'Enter the lead time in whole days.' };
     if (shelfLifeDays != null && (Number.isNaN(shelfLifeDays) || shelfLifeDays < 0)) return { error: 'Enter the shelf life in whole days.' };
 
-    const [material, profile] = await Promise.all([
-      prisma.material.findFirst({ where: { id: materialId, retired: false, needsPriceReview: false } }),
-      prisma.sellerProfile.findUnique({ where: { userId: actor.sellerId }, select: { kycStatus: true } }),
-    ]);
+    const material = await prisma.material.findFirst({ where: { id: materialId, retired: false, needsPriceReview: false } });
     if (!material) return { error: 'That product is not available.' };
 
     const existing = await prisma.sellerListing.findUnique({
@@ -70,7 +68,7 @@ export async function saveListingAction(formData: FormData): Promise<Result> {
       await prisma.listingPhoto.createMany({ data: stored.map((s, i) => ({ listingId: listing.id, ...s, sortOrder: base + i })) });
     }
 
-    const verified = profile?.kycStatus === KycStatus.APPROVED;
+    const verified = (await sellerMaySell(actor.sellerId)).ok;
     const qc = await applyListingChecks(listing, material.perishable, verified);
     await recordAudit({
       actor: { id: actor.userId, role: actor.isOwner ? 'SELLER' : 'SELLER_STAFF' },
@@ -128,13 +126,13 @@ export async function removeListingPhotoAction(photoId: string): Promise<Result>
   // still has a good photo stays live; one left with none says what to fix.
   const listing = await prisma.sellerListing.findUnique({
     where: { id: photo.listingId },
-    include: { material: { select: { perishable: true } }, seller: { select: { sellerProfile: { select: { kycStatus: true } } } } },
+    include: { material: { select: { perishable: true } } },
   });
   revalidatePath('/seller/listings');
   // Paused, flagged or ops-decided listings keep their status; only live and draft ones are re-checked.
   if (!listing || (listing.status !== ListingStatus.ACTIVE && listing.status !== ListingStatus.DRAFT)) return { ok: true, message: 'Photo removed. Save the listing to run the checks again.' };
 
-  const qc = await applyListingChecks(listing, listing.material.perishable, listing.seller.sellerProfile?.kycStatus === KycStatus.APPROVED);
+  const qc = await applyListingChecks(listing, listing.material.perishable, (await sellerMaySell(listing.sellerId)).ok);
   if (qc.result === ListingQcResult.REJECTED) return { ok: true, message: notLiveMessage(qc.reasons) };
   if (qc.result === ListingQcResult.NEEDS_REVIEW) return { ok: true, message: 'Photo removed. Our team will check the listing before it goes live.' };
   return { ok: true, message: 'Photo removed.' };

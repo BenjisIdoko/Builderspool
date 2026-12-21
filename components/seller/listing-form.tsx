@@ -37,12 +37,14 @@ export function ListingForm({
   reasonText,
   uploadsEnabled,
   verified,
+  notLiveNote,
 }: {
   materials: MaterialOption[];
   values: ListingFormValues | null;
   reasonText: Record<string, string>;
   uploadsEnabled: boolean;
   verified: boolean;
+  notLiveNote: string;
 }) {
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ tone: 'error' | 'ok'; text: string } | null>(null);
@@ -127,7 +129,7 @@ export function ListingForm({
 
       {values?.status === 'DRAFT' && values.reasons.length === 0 && (
         <p role="note" className="text-pretty rounded-md bg-card-alt px-4 py-3 text-sm text-ink">
-          {verified ? 'Not live yet. Save changes to run the checks and put it live.' : 'Saved, but not live. It goes live once your KYC is verified.'}
+          {verified ? 'Not live yet. Save changes to run the checks and put it live.' : notLiveNote}
         </p>
       )}
 
