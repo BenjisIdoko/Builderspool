@@ -196,6 +196,7 @@ model User {
   notifyEmail     Boolean   @default(true)
   notifySms       Boolean   @default(true)
   notifyWhatsapp  Boolean   @default(false) // opt-in: WhatsApp requires the person's agreement first
+  tierEvents      SellerTierEvent[] @relation("SellerTierEvents")
 
   pickupCenter            FulfillmentCenter?       @relation("BuyerPickupCenter", fields: [pickupCenterId], references: [id], onDelete: SetNull)
   addresses               BuyerAddress[]
@@ -435,7 +436,34 @@ model SellerProfile {
   cacVerifiedEntityType  String? // BN, RC, or LLC
   cacVerificationError   String?
 
+  // Verification tiers (2026-12-21, docs/superpowers/specs/2026-12-21-vendor-verification-tiers-design.md).
+  // verificationTier is 0-3. tier0CompletedAt is set once email, phone and bank are on file.
+  // tierManual means an admin owns the tier and automatic recalculation leaves it alone.
+  // Overrides are whole naira and give Tier 3 (or a single seller) their own limits.
+  verificationTier     Int       @default(0)
+  tier0CompletedAt     DateTime?
+  tierManual           Boolean   @default(false)
+  limitOverrideMonthly Int?
+  limitOverrideSingle  Int?
+  identitySubmittedAt  DateTime?
+  identityVerifiedAt   DateTime?
+
   user User @relation(fields: [userId], references: [id])
+}
+
+// One row each time a seller's verification tier changes, automatically or by an admin.
+model SellerTierEvent {
+  id        String   @id @default(cuid())
+  sellerId  String
+  fromTier  Int
+  toTier    Int
+  reason    String
+  actorId   String?
+  createdAt DateTime @default(now())
+
+  seller User @relation("SellerTierEvents", fields: [sellerId], references: [id])
+
+  @@index([sellerId, createdAt])
 }
 
 model FulfillmentCenter {

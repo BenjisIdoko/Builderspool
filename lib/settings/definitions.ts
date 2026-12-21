@@ -15,7 +15,7 @@ export interface SettingDefinition {
   max?: number;
 }
 
-export type SettingGroupId = 'cycle' | 'sheets' | 'scoring' | 'pool' | 'fees' | 'money' | 'accounts' | 'delivery' | 'notifications';
+export type SettingGroupId = 'cycle' | 'sheets' | 'scoring' | 'pool' | 'fees' | 'money' | 'accounts' | 'delivery' | 'notifications' | 'tiers';
 
 export const SETTING_GROUPS: { id: SettingGroupId; title: string; description: string }[] = [
   {
@@ -42,6 +42,11 @@ export const SETTING_GROUPS: { id: SettingGroupId; title: string; description: s
     id: 'delivery',
     title: 'Delivery pricing',
     description: 'Fee from load, vehicle and distance. Vehicle rates and item weights are set under Delivery pricing in the admin menu.',
+  },
+  {
+    id: 'tiers',
+    title: 'Seller verification tiers',
+    description: 'What a seller may accept in any 30 days, by verification level. Amounts are whole naira. Tier 3 limits are set per seller.',
   },
   {
     id: 'notifications',
@@ -76,6 +81,15 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
 
   { key: 'areas.checkoutPickerEnabled', label: 'Checkout: buyers pick their locality and zone', group: 'pool', type: 'bool', default: false, help: 'Turn on once every zone you deliver to has a delivery fee. Off: checkout uses the old region-based delivery charge.' },
   { key: 'direct.acceptWindowHours', label: 'Buy Direct: hours a seller has to accept an order line', group: 'pool', type: 'int', default: 24, min: 1, max: 168, help: 'A line the seller does not accept in time is refunded to the buyer.' },
+
+  { key: 'tiers.enabled', label: 'Use verification tiers', group: 'tiers', type: 'bool', default: false, help: 'Off: a seller must be KYC-approved to sell, as before. On: sellers sell from Tier 0 and limits and payout rules follow their level.' },
+  { key: 'tiers.limit.0.monthly', label: 'Tier 0: accepted in 30 days (₦)', group: 'tiers', type: 'int', default: 1000000, min: 0 },
+  { key: 'tiers.limit.0.single', label: 'Tier 0: largest single order (₦)', group: 'tiers', type: 'int', default: 500000, min: 0 },
+  { key: 'tiers.limit.1.monthly', label: 'Tier 1: accepted in 30 days (₦)', group: 'tiers', type: 'int', default: 10000000, min: 0 },
+  { key: 'tiers.limit.1.single', label: 'Tier 1: largest single order (₦)', group: 'tiers', type: 'int', default: 5000000, min: 0 },
+  { key: 'tiers.limit.2.monthly', label: 'Tier 2: accepted in 30 days (₦)', group: 'tiers', type: 'int', default: 100000000, min: 0 },
+  { key: 'tiers.limit.2.single', label: 'Tier 2: largest single order (₦)', group: 'tiers', type: 'int', default: 30000000, min: 0 },
+  { key: 'tiers.warnPercent', label: 'Warn a seller at this share of their limit (%)', group: 'tiers', type: 'percent', default: 80, min: 1, max: 100 },
 
   { key: 'fees.buyDirectCommissionPct', label: 'Buy Direct commission (%)', group: 'fees', type: 'percent', default: 3, min: 0, max: 100 },
   { key: 'fees.poolSavingsBuyerSharePct', label: "Buyer's share of verified Pool & Save savings (%)", group: 'fees', type: 'percent', default: 50, min: 0, max: 100, help: 'BuildersPool keeps the rest. Any odd kobo goes to the buyer.' },
