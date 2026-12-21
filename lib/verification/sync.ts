@@ -37,9 +37,12 @@ export async function loadTierFacts(sellerId: string): Promise<TierFacts> {
 export async function recalculateSellerTier(sellerId: string, actorId?: string): Promise<Tier> {
   const profile = await prisma.sellerProfile.findUnique({
     where: { userId: sellerId },
-    select: { verificationTier: true, tierManual: true, tier0CompletedAt: true },
+    select: { verificationTier: true, tierManual: true, tier0CompletedAt: true, kycStatus: true },
   });
   if (!profile) return 0;
+  // A suspended seller's KYC status reads SUSPENDED, which would look like "not approved" and
+  // lower their tier. Leave the tier alone until they are reinstated (which recalculates).
+  if (profile.kycStatus === KycStatus.SUSPENDED) return profile.verificationTier as Tier;
 
   const facts = await loadTierFacts(sellerId);
   const earned = earnedTier(facts);

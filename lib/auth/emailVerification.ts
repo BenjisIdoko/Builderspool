@@ -4,6 +4,7 @@ import type { Role } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { generateToken, hashToken } from '@/lib/auth/tokens';
 import { sendVerificationEmail } from '@/lib/email/send';
+import { recalculateSellerTier } from '@/lib/verification/sync';
 import { getRequestOrigin } from '@/lib/http/origin';
 import { getBuyerIdFromSession } from '@/lib/buyer/session';
 import { getSellerActor } from '@/lib/seller/session';
@@ -54,6 +55,7 @@ export async function verifyEmailToken(
       prisma.emailVerificationToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
     ]);
 
+    if (user.role === 'SELLER') await recalculateSellerTier(user.id);
     return { success: true, userId: user.id, role: user.role };
   } catch (err) {
     return { error: err instanceof Error ? err.message : 'Could not verify that link.' };

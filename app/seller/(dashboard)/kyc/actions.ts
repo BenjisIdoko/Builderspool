@@ -9,6 +9,7 @@ import { uploadKycDocument, deleteKycDocument } from '@/lib/storage/kycDocuments
 import { compareBusinessNames } from '@/lib/kyc/nameMatch';
 import { getSetting } from '@/lib/settings';
 import { tiersEnabled } from '@/lib/verification/access';
+import { recalculateSellerTier } from '@/lib/verification/sync';
 import { recordAudit } from '@/lib/audit';
 import { safeAction } from '@/lib/actions/safe';
 
@@ -143,6 +144,7 @@ export async function submitKyc(formData: FormData): Promise<{ error: string } |
   }
 
   if (stored && existing.documentPath) await deleteKycDocument(existing.documentPath);
+  await recalculateSellerTier(sellerId, actorId);
 
   // Terms acceptance is a history by version, never overwritten.
   const alreadyAccepted = await prisma.sellerTermsAcceptance.findFirst({ where: { sellerUserId: sellerId, version: termsVersion } });

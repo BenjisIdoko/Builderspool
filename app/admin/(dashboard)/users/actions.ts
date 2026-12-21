@@ -9,6 +9,7 @@ import { releasePendingAllocationsForSeller } from '@/lib/bidding/fallback';
 import { publishDraftListingsForSeller } from '@/lib/listings/applyChecks';
 import { safeAction } from '@/lib/actions/safe';
 import { recalculateSellerTier } from '@/lib/verification/sync';
+import { tiersEnabled } from '@/lib/verification/access';
 
 async function approveKycActionImpl(formData: FormData) {
   const admin = await requireAdminUser();
@@ -26,6 +27,7 @@ async function approveKycActionImpl(formData: FormData) {
 
   // Listings the seller saved before approval were held as drafts: check them again and let the good ones go live.
   const listings = await publishDraftListingsForSeller(userId);
+  await recalculateSellerTier(userId, admin.id);
   await recordAudit({
     actor: { id: admin.id, role: admin.role },
     action: 'kyc.approved',
@@ -71,11 +73,21 @@ async function suspendSellerActionImpl(formData: FormData) {
   if (typeof userId !== 'string') throw new Error('Missing seller id.');
   if (typeof reason !== 'string' || !reason.trim()) throw new Error('Enter a reason for suspending this seller.');
 
-  const { count } = await prisma.sellerProfile.updateMany({
+  const { count: approved } = await prisma.sellerProfile.updateMany({
     where: { userId, kycStatus: KycStatus.APPROVED },
     data: { kycStatus: KycStatus.SUSPENDED, suspendedAt: new Date(), suspensionReason: reason.trim() },
   });
-  if (count === 0) throw new Error('Only an approved seller can be suspended.');
+  if (approved === 0) {
+    // With tiers on, a seller who is not KYC-approved sells too, so they can be suspended too.
+    // Their KYC status stays as it is; suspendedAt alone stops them selling.
+    const { count: other } = (await tiersEnabled())
+      ? await prisma.sellerProfile.updateMany({
+          where: { userId, suspendedAt: null, kycStatus: { not: KycStatus.SUSPENDED } },
+          data: { suspendedAt: new Date(), suspensionReason: reason.trim() },
+        })
+      : { count: 0 };
+    if (other === 0) throw new Error('Only an approved seller can be suspended.');
+  }
 
   // Awards the seller hasn't accepted yet pass to the next-ranked bids.
   const released = await releasePendingAllocationsForSeller(userId, 'SELLER_SUSPENDED');
@@ -99,11 +111,18 @@ async function reactivateSellerActionImpl(formData: FormData) {
   const userId = formData.get('userId');
   if (typeof userId !== 'string') throw new Error('Missing seller id.');
 
-  const { count } = await prisma.sellerProfile.updateMany({
+  const { count: wasApproved } = await prisma.sellerProfile.updateMany({
     where: { userId, kycStatus: KycStatus.SUSPENDED },
     data: { kycStatus: KycStatus.APPROVED, suspendedAt: null, suspensionReason: null },
   });
-  if (count === 0) throw new Error('Only a suspended seller can be reactivated.');
+  if (wasApproved === 0) {
+    const { count: other } = await prisma.sellerProfile.updateMany({
+      where: { userId, suspendedAt: { not: null }, kycStatus: { not: KycStatus.SUSPENDED } },
+      data: { suspendedAt: null, suspensionReason: null },
+    });
+    if (other === 0) throw new Error('Only a suspended seller can be reactivated.');
+  }
+  await recalculateSellerTier(userId, admin.id);
 
   await publishDraftListingsForSeller(userId);
   await recordAudit({ actor: { id: admin.id, role: admin.role }, action: 'seller.reactivated', entityType: 'SellerProfile', entityId: userId, summary: 'Reactivated a suspended seller' });
