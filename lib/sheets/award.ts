@@ -4,6 +4,7 @@ import { recordAudit } from '@/lib/audit';
 import { getSettings } from '@/lib/settings';
 import { completedOrderCounts, scoringParamsFromSettings } from '@/lib/bidding/award';
 import { getSheetAccess } from './access';
+import { withSellerAcceptLock } from '@/lib/verification/lock';
 import { assertWithinSellerLimit } from '@/lib/verification/usage';
 import { notifySheetOffered } from './notify';
 import { settleSheet } from './settle';
@@ -197,19 +198,24 @@ export async function acceptSheetAward(input: { awardId: string; sellerId: strin
   }
   const access = await getSheetAccess(input.sellerId, award.sheet);
   if (!access.ok) return { ok: false, error: access.message };
-  try {
-    await assertWithinSellerLimit(input.sellerId, Number(award.bid.totalAmount));
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'This offer is above your limit.' };
-  }
-
-  const won = await prisma.$transaction(async (tx) => {
-    const taken = await tx.sheetAward.updateMany({ where: { id: award.id, status: SheetAwardStatus.OFFERED, expiresAt: { gt: now } }, data: { status: SheetAwardStatus.ACCEPTED, respondedAt: now } });
-    if (taken.count === 0) return false;
-    await tx.poolSheet.updateMany({ where: { id: award.sheetId, status: SheetStatus.AWARDING }, data: { status: SheetStatus.AWARDED, awardedAt: now } });
-    await tx.sheetAward.updateMany({ where: { sheetId: award.sheetId, status: SheetAwardStatus.WAITING }, data: { status: SheetAwardStatus.EXPIRED, declineReason: 'Sheet awarded to a higher rank' } });
-    return true;
+  // One accept at a time per seller, so two at once cannot both pass the limit check.
+  const outcome = await withSellerAcceptLock(input.sellerId, async () => {
+    try {
+      await assertWithinSellerLimit(input.sellerId, Number(award.bid.totalAmount));
+    } catch (err) {
+      return { limitError: err instanceof Error ? err.message : 'This offer is above your limit.' };
+    }
+    const accepted = await prisma.$transaction(async (tx) => {
+      const taken = await tx.sheetAward.updateMany({ where: { id: award.id, status: SheetAwardStatus.OFFERED, expiresAt: { gt: now } }, data: { status: SheetAwardStatus.ACCEPTED, respondedAt: now } });
+      if (taken.count === 0) return false;
+      await tx.poolSheet.updateMany({ where: { id: award.sheetId, status: SheetStatus.AWARDING }, data: { status: SheetStatus.AWARDED, awardedAt: now } });
+      await tx.sheetAward.updateMany({ where: { sheetId: award.sheetId, status: SheetAwardStatus.WAITING }, data: { status: SheetAwardStatus.EXPIRED, declineReason: 'Sheet awarded to a higher rank' } });
+      return true;
+    });
+    return { won: accepted };
   });
+  if (outcome.limitError !== undefined) return { ok: false, error: outcome.limitError };
+  const won = outcome.won === true;
   if (!won) return { ok: false, error: 'This offer is no longer open.' };
   await recordAudit({
     actor: { id: input.actorId, role: 'SELLER' },

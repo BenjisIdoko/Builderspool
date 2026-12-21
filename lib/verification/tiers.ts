@@ -89,5 +89,16 @@ export interface SellableInput {
  */
 export function isSellable(s: SellableInput, tiersOn: boolean): boolean {
   if (s.disabledAt || s.suspendedAt || s.kycStatus === 'SUSPENDED') return false;
-  return tiersOn ? s.tier0CompletedAt !== null : s.kycStatus === 'APPROVED';
+  if (s.kycStatus === 'APPROVED') return true; // approval already means tier 0 is done
+  return tiersOn ? s.tier0CompletedAt !== null : false;
+}
+
+/** Money goes only to a seller who has Tier 1 (identity on file) or an approved KYC. Applies with tiers on or off. */
+export function mayBePaid(s: { tier: number; kycApproved: boolean }): boolean {
+  return s.tier >= 1 || s.kycApproved;
+}
+
+/** An admin setting Tier 1 or higher must also let the seller sell, so the tier 0 mark is set with it. */
+export function needsTier0Mark(tier: number, tier0CompletedAt: Date | null): boolean {
+  return tier >= 1 && tier0CompletedAt === null;
 }

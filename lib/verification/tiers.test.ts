@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkLimit, earnedTier, isInWindow, isSellable, limitsForTier, usageLevel, type TierFacts } from './tiers';
+import { checkLimit, earnedTier, isInWindow, isSellable, limitsForTier, mayBePaid, needsTier0Mark, usageLevel, type TierFacts } from './tiers';
 
 const none: TierFacts = {
   emailVerified: false,
@@ -100,4 +100,20 @@ test('isSellable refuses a suspended, SUSPENDED-status or disabled seller whatev
     assert.equal(isSellable({ ...approved, kycStatus: 'SUSPENDED' }, on), false);
     assert.equal(isSellable({ ...approved, disabledAt: new Date() }, on), false);
   }
+});
+
+test('isSellable with tiers on keeps an approved seller selling even if they have no tier 0 mark', () => {
+  assert.equal(isSellable({ ...active, kycStatus: 'APPROVED', tier0CompletedAt: null }, true), true);
+});
+
+test('mayBePaid needs Tier 1 or an approved KYC, whether tiers are on or off', () => {
+  assert.equal(mayBePaid({ tier: 0, kycApproved: false }), false);
+  assert.equal(mayBePaid({ tier: 1, kycApproved: false }), true);
+  assert.equal(mayBePaid({ tier: 0, kycApproved: true }), true);
+});
+
+test('needsTier0Mark is true when an admin sets Tier 1 or higher on a seller with no mark', () => {
+  assert.equal(needsTier0Mark(0, null), false);
+  assert.equal(needsTier0Mark(3, null), true);
+  assert.equal(needsTier0Mark(3, t0Done), false);
 });

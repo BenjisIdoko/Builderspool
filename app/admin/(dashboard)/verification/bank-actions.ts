@@ -1,5 +1,6 @@
 'use server';
 
+import { recalculateSellerTier } from '@/lib/verification/sync';
 import { revalidatePath } from 'next/cache';
 import { BankChangeStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
@@ -92,6 +93,7 @@ export async function approveBankChangeAction(formData: FormData): Promise<Resul
         data: { bankName: request.newBankName, bankAccountNumber: request.newAccountNumber, bankAccountName: request.newAccountName, bankNameMatch: request.nameMatch },
       });
     });
+    await recalculateSellerTier(request.sellerId, admin.id);
     await recordAudit({
       actor: { id: admin.id, role: admin.role },
       action: 'bank_change.approved',

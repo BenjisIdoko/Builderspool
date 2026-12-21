@@ -69,6 +69,8 @@ export async function getSellerDirectory() {
         kycStatus: s.sellerProfile!.kycStatus,
         tier: s.sellerProfile!.verificationTier,
         tierManual: s.sellerProfile!.tierManual,
+        limitOverrideMonthly: s.sellerProfile!.limitOverrideMonthly,
+        limitOverrideSingle: s.sellerProfile!.limitOverrideSingle,
         suspended: !!s.sellerProfile!.suspendedAt || s.sellerProfile!.kycStatus === KycStatus.SUSPENDED,
         tierHistory: tierEvents.filter((e) => e.sellerId === s.id).slice(0, 5),
         gmvMtd,

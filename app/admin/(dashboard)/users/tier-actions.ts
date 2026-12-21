@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { prisma } from '@/lib/prisma';
 import { requireAdminUser } from '@/lib/admin/session';
 import { recordAudit } from '@/lib/audit';
 import { safeAction } from '@/lib/actions/safe';
@@ -47,6 +48,33 @@ export const releaseSellerTierAction = safeAction(async (formData: FormData) => 
   revalidatePath('/admin/users');
   revalidatePath('/admin/sellers');
   revalidatePath('/admin/verification');
+  revalidatePath('/seller', 'layout');
+  return { ok: true as const };
+});
+
+// A per-seller limit that replaces the level's default (Tier 3 has no default). Leave a box empty to clear it.
+export const setSellerLimitOverrideAction = safeAction(async (formData: FormData) => {
+  const admin = await requireAdminUser();
+  const userId = formData.get('userId');
+  if (typeof userId !== 'string') throw new Error('Missing seller id.');
+  const read = (key: string): number | null => {
+    const raw = String(formData.get(key) ?? '').replace(/[,\s]/g, '');
+    if (!raw) return null;
+    const n = Number(raw);
+    if (!Number.isInteger(n) || n < 0) throw new Error('Enter limits as whole naira amounts, or leave a box empty.');
+    return n;
+  };
+  const monthly = read('monthly');
+  const single = read('single');
+  await prisma.sellerProfile.update({ where: { userId }, data: { limitOverrideMonthly: monthly, limitOverrideSingle: single } });
+  await recordAudit({
+    actor: { id: admin.id, role: admin.role },
+    action: 'tier.limit_override',
+    entityType: 'SellerProfile',
+    entityId: userId,
+    summary: `Set a seller's own limits: monthly ${monthly ?? 'level default'}, single order ${single ?? 'level default'}`,
+  });
+  revalidatePath('/admin/sellers');
   revalidatePath('/seller', 'layout');
   return { ok: true as const };
 });

@@ -162,7 +162,7 @@ export default async function SellerKycPage() {
         />
       )}
 
-      {tiersOn && actor.isOwner && (
+      {tiersOn && actor.isOwner && profile.kycStatus !== 'APPROVED' && (
         <section aria-labelledby="identity-heading" className="mb-6 rounded-lg bg-card-alt p-5">
           <h2 id="identity-heading" className="mb-1 text-heading-sm text-ink">
             Tier 1: your identity

@@ -14,7 +14,13 @@ export async function sellableSellerWhere(): Promise<Prisma.UserWhereInput> {
   if (await tiersEnabled()) {
     return {
       disabledAt: null,
-      sellerProfile: { is: { suspendedAt: null, kycStatus: { not: KycStatus.SUSPENDED }, tier0CompletedAt: { not: null } } },
+      sellerProfile: {
+        is: {
+          suspendedAt: null,
+          kycStatus: { not: KycStatus.SUSPENDED },
+          OR: [{ tier0CompletedAt: { not: null } }, { kycStatus: KycStatus.APPROVED }],
+        },
+      },
     };
   }
   return { disabledAt: null, sellerProfile: { is: { kycStatus: KycStatus.APPROVED, suspendedAt: null } } };
@@ -36,7 +42,7 @@ export async function sellerMaySell(sellerId: string): Promise<MaySell> {
     return { ok: false, message: 'Your account is suspended, so you cannot bid. Contact BuildersPool support.' };
   }
   if (enabled) {
-    if (!profile.tier0CompletedAt) {
+    if (!profile.tier0CompletedAt && profile.kycStatus !== KycStatus.APPROVED) {
       return { ok: false, message: 'Verify your email and add your phone number and bank account to start selling.' };
     }
     return { ok: true };

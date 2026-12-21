@@ -166,9 +166,11 @@ async function rejectIdentityActionImpl(formData: FormData) {
   if (typeof reason !== 'string' || !reason.trim()) throw new Error('Enter a reason for rejecting this identity.');
   const { count } = await prisma.sellerProfile.updateMany({
     where: { userId, identitySubmittedAt: { not: null }, identityVerifiedAt: null },
-    data: { identitySubmittedAt: null, idType: null, idNumber: null },
+    data: { identitySubmittedAt: null },
   });
   if (count === 0) throw new Error('There is no identity waiting for this seller.');
+  // Clear the number too, unless a KYC submission is using the same fields.
+  await prisma.sellerProfile.updateMany({ where: { userId, kycStatus: 'NOT_SUBMITTED' }, data: { idType: null, idNumber: null } });
   await recordAudit({ actor: { id: admin.id, role: admin.role }, action: 'identity.rejected', entityType: 'SellerProfile', entityId: userId, summary: `Rejected a seller NIN or BVN: ${reason.trim()}` });
   revalidatePath('/admin/verification');
 }

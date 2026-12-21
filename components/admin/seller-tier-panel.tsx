@@ -1,6 +1,6 @@
 'use client';
 
-import { releaseSellerTierAction, setSellerTierAction } from '@/app/admin/(dashboard)/users/tier-actions';
+import { releaseSellerTierAction, setSellerLimitOverrideAction, setSellerTierAction } from '@/app/admin/(dashboard)/users/tier-actions';
 import { reactivateSellerAction, suspendSellerAction } from '@/app/admin/(dashboard)/users/actions';
 import { ActionForm } from '@/components/ui/action-form';
 import { Button } from '@/components/ui/button';
@@ -45,6 +45,21 @@ export function SellerTierPanel({ entry }: { entry: SellerDirectoryEntry }) {
             </Button>
           </ActionForm>
         )}
+
+        <ActionForm action={setSellerLimitOverrideAction} successMessage="Limits saved." className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <input type="hidden" name="userId" value={entry.id} />
+          <div className="flex flex-1 flex-col gap-1.5">
+            <Label htmlFor={`lim-m-${entry.id}`}>Own limit per 30 days (₦)</Label>
+            <Input id={`lim-m-${entry.id}`} name="monthly" inputMode="numeric" defaultValue={entry.limitOverrideMonthly ?? ''} placeholder="Level default" />
+          </div>
+          <div className="flex flex-1 flex-col gap-1.5">
+            <Label htmlFor={`lim-s-${entry.id}`}>Own limit per order (₦)</Label>
+            <Input id={`lim-s-${entry.id}`} name="single" inputMode="numeric" defaultValue={entry.limitOverrideSingle ?? ''} placeholder="Level default" />
+          </div>
+          <Button type="submit" variant="outline">
+            Save limits
+          </Button>
+        </ActionForm>
 
         {entry.suspended ? (
           <ActionForm

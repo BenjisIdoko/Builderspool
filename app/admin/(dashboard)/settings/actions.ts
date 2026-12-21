@@ -6,6 +6,7 @@ import { requireAdminUser, ADMIN_COOKIE } from '@/lib/admin/session';
 import { changeOwnPassword } from '@/lib/auth/changePassword';
 import { safeAction } from '@/lib/actions/safe';
 import { recordAudit } from '@/lib/audit';
+import { publishDraftListingsForSeller } from '@/lib/listings/applyChecks';
 import { SETTING_DEFINITIONS } from '@/lib/settings/definitions';
 import { getDeliveryReadiness } from '@/lib/delivery/readiness';
 import { getSettings, parseSettingValue, validateSettingsSet, type SettingValues } from '@/lib/settings';
@@ -50,6 +51,16 @@ export async function updateSettingsAction(formData: FormData): Promise<{ error:
       summary: `Changed ${changed.map((d) => d.label).join('; ')}`,
       metadata: Object.fromEntries(changed.map((d) => [d.key, { from: current[d.key], to: next[d.key] }])),
     });
+
+    // Switching tiers on makes sellers who completed their details earlier able to sell: publish the drafts they were holding.
+    if (next['tiers.enabled'] === true && current['tiers.enabled'] !== true) {
+      const waiting = await prisma.sellerListing.findMany({
+        where: { status: 'DRAFT', seller: { sellerProfile: { is: { suspendedAt: null, OR: [{ tier0CompletedAt: { not: null } }, { kycStatus: 'APPROVED' }] } } } },
+        select: { sellerId: true },
+        distinct: ['sellerId'],
+      });
+      for (const w of waiting) await publishDraftListingsForSeller(w.sellerId).catch((err) => console.error('publish drafts failed', w.sellerId, err));
+    }
 
     revalidatePath('/admin/settings');
     return { saved: changed.length };

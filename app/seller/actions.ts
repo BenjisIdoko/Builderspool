@@ -9,6 +9,7 @@ import { createSession, destroySession, SESSION_TTL } from '@/lib/auth/sessionSt
 import { isSellerEligible } from '@/lib/bidding/scoring';
 import { cleanPhone } from '@/lib/verification/phone';
 import { assertSellerMaySell, tiersEnabled } from '@/lib/verification/access';
+import { withSellerAcceptLock } from '@/lib/verification/lock';
 import { assertWithinSellerLimit } from '@/lib/verification/usage';
 import { isPastCutoff } from '@/lib/bidding/cycleWindow';
 import { releaseAllocation } from '@/lib/bidding/fallback';
@@ -207,26 +208,29 @@ export async function acceptAllocation(formData: FormData): Promise<{ error: str
     const allocation = await loadOwnAward(formData.get('allocationId'));
     const now = new Date();
 
-    await assertSellerMaySell(allocation.bid.sellerId);
-    await assertWithinSellerLimit(allocation.bid.sellerId, allocation.quantityFilled * Number(allocation.bid.unitPrice));
+    // One accept at a time per seller, so two at once cannot both pass the limit check.
+    await withSellerAcceptLock(allocation.bid.sellerId, async () => {
+      await assertSellerMaySell(allocation.bid.sellerId);
+      await assertWithinSellerLimit(allocation.bid.sellerId, allocation.quantityFilled * Number(allocation.bid.unitPrice));
 
-    // Compare-and-swap: only a still-waiting award inside its accept window.
-    const { count } = await prisma.allocation.updateMany({
-      where: {
-        id: allocation.id,
-        status: AllocationStatus.PENDING,
-        OR: [{ acceptDeadlineAt: null }, { acceptDeadlineAt: { gt: now } }],
-      },
-      data: { status: AllocationStatus.CONFIRMED, acceptedAt: now },
+      // Compare-and-swap: only a still-waiting award inside its accept window.
+      const { count } = await prisma.allocation.updateMany({
+        where: {
+          id: allocation.id,
+          status: AllocationStatus.PENDING,
+          OR: [{ acceptDeadlineAt: null }, { acceptDeadlineAt: { gt: now } }],
+        },
+        data: { status: AllocationStatus.CONFIRMED, acceptedAt: now },
+      });
+      if (count === 0) {
+        const fresh = await prisma.allocation.findUniqueOrThrow({ where: { id: allocation.id } });
+        throw new Error(
+          fresh.status === AllocationStatus.PENDING
+            ? 'The time to accept this award has passed.'
+            : awardNoLongerWaiting(fresh.status, fresh.cancelReason),
+        );
+      }
     });
-    if (count === 0) {
-      const fresh = await prisma.allocation.findUniqueOrThrow({ where: { id: allocation.id } });
-      throw new Error(
-        fresh.status === AllocationStatus.PENDING
-          ? 'The time to accept this award has passed.'
-          : awardNoLongerWaiting(fresh.status, fresh.cancelReason),
-      );
-    }
 
     const fullAlloc = await prisma.allocation.findUnique({
       where: { id: allocation.id },

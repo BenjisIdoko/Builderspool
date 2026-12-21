@@ -1,7 +1,7 @@
 import { KycStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { publishDraftListingsForSeller } from '@/lib/listings/applyChecks';
-import { earnedTier, tier0Complete, type Tier, type TierFacts } from './tiers';
+import { earnedTier, needsTier0Mark, tier0Complete, type Tier, type TierFacts } from './tiers';
 import { tiersEnabled } from './access';
 
 const filled = (v: string | null | undefined) => typeof v === 'string' && v.trim().length > 0;
@@ -76,13 +76,18 @@ export async function recalculateSellerTier(sellerId: string, actorId?: string):
 export async function setTierManually(input: { sellerId: string; tier: Tier; reason: string; actorId: string }): Promise<void> {
   const reason = input.reason.trim();
   if (!reason) throw new Error('Give a reason for the change.');
-  const profile = await prisma.sellerProfile.findUniqueOrThrow({ where: { userId: input.sellerId }, select: { verificationTier: true } });
+  const profile = await prisma.sellerProfile.findUniqueOrThrow({ where: { userId: input.sellerId }, select: { verificationTier: true, tier0CompletedAt: true } });
+  const mark = needsTier0Mark(input.tier, profile.tier0CompletedAt);
   await prisma.$transaction([
-    prisma.sellerProfile.update({ where: { userId: input.sellerId }, data: { verificationTier: input.tier, tierManual: true } }),
+    prisma.sellerProfile.update({ where: { userId: input.sellerId }, data: { verificationTier: input.tier, tierManual: true, ...(mark ? { tier0CompletedAt: new Date() } : {}) } }),
     prisma.sellerTierEvent.create({
       data: { sellerId: input.sellerId, fromTier: profile.verificationTier, toTier: input.tier, reason, actorId: input.actorId },
     }),
   ]);
+  if (mark && (await tiersEnabled())) {
+    const drafts = await prisma.sellerListing.count({ where: { sellerId: input.sellerId, status: 'DRAFT' } });
+    if (drafts > 0) await publishDraftListingsForSeller(input.sellerId);
+  }
 }
 
 export async function releaseManualTier(sellerId: string, actorId: string): Promise<Tier> {
