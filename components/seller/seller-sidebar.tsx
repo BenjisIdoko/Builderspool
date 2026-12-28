@@ -96,7 +96,7 @@ export function SellerSidebar({
                     key={link.href}
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/70 ${
+                    className={`flex items-center gap-3 h-10 rounded-md px-3 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/70 ${
                       active ? 'bg-white/15 text-white' : 'text-white/75 hover:bg-white/10 hover:text-white'
                     }`}
                   >
@@ -117,12 +117,12 @@ export function SellerSidebar({
 
       <div className="mt-auto p-4">
         <div
-          className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-3 py-3"
+          className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-3 py-2"
           title={profile.regionsServed.join(', ')}
         >
           <Avatar
             name={profile.user.businessName ?? profile.user.name}
-            className="size-8 shrink-0 bg-white! text-sm text-ink!"
+            className="size-8 shrink-0 bg-white! text-xs text-ink!"
           />
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold text-white">
