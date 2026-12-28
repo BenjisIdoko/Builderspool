@@ -64,7 +64,7 @@ export default function CartPage() {
                 imageUrl={line.imageUrl}
                 category={line.category}
                 alt={line.name}
-                className="size-16 shrink-0 rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                className="size-16 shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                 sizes="64px"
               />
 

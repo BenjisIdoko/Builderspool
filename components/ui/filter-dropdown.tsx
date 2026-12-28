@@ -34,7 +34,7 @@ export function FilterDropdown({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-[34px] items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink hover:bg-well"
+        className="flex h-[34px] items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink hover:bg-well"
       >
         <FunnelIcon className="size-4" />
         {label}

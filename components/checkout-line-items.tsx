@@ -44,7 +44,7 @@ export function CheckoutLineItems({
                   imageUrl={line.imageUrl}
                   category={line.category}
                   alt={line.name}
-                  className="size-12 shrink-0 rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                  className="size-12 shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                   sizes="48px"
                 />
 
@@ -57,11 +57,11 @@ export function CheckoutLineItems({
                   {onToggleItemMode && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       {hasSeller ? (
-                        <div className="inline-flex rounded-full border border-border bg-well p-0.5 text-xs font-semibold">
+                        <div className="inline-flex rounded-md border border-border bg-well p-0.5 text-xs font-semibold">
                           <button
                             type="button"
                             onClick={() => onToggleItemMode(line.materialId, 'POOL')}
-                            className={`rounded-full px-2.5 py-0.5 transition-colors ${
+                            className={`rounded-md px-2.5 py-0.5 transition-colors ${
                               lineMode === 'POOL' ? 'bg-brand text-white' : 'text-slate hover:text-ink'
                             }`}
                           >
@@ -70,7 +70,7 @@ export function CheckoutLineItems({
                           <button
                             type="button"
                             onClick={() => onToggleItemMode(line.materialId, 'DIRECT')}
-                            className={`rounded-full px-2.5 py-0.5 transition-colors ${
+                            className={`rounded-md px-2.5 py-0.5 transition-colors ${
                               lineMode === 'DIRECT' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
                             }`}
                           >

@@ -87,7 +87,7 @@ export default async function AdminSavingsPage({
       <div className="mb-6 flex flex-wrap gap-1">
         <Link href="/admin/savings">
           <span
-            className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
               !validQueue ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
             }`}
           >
@@ -97,7 +97,7 @@ export default async function AdminSavingsPage({
         {QUEUE_FILTERS.map((f) => (
           <Link key={f.value} href={`/admin/savings?queue=${f.value}`}>
             <span
-              className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 validQueue === f.value ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
               }`}
             >

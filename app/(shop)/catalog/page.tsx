@@ -121,7 +121,7 @@ export default async function CatalogPage({
                 key={c.label}
                 href={urlFor({ category: c.name, page: 1 })}
                 aria-current={(category ?? '') === c.name ? 'true' : undefined}
-                className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-body-sm font-medium whitespace-nowrap outline-none transition-[background-color,border-color,scale] duration-150 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96] ${
+                className={`inline-flex min-h-11 shrink-0 items-center rounded-md border px-4 text-body-sm font-medium whitespace-nowrap outline-none transition-[background-color,border-color,scale] duration-150 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96] ${
                   (category ?? '') === c.name ? 'border-brand bg-brand text-brand-ink' : 'border-input bg-surface text-ink hover:bg-well'
                 }`}
               >

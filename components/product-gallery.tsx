@@ -92,7 +92,7 @@ export function ProductGallery({
             // there are fewer real photos) — nothing for a screen reader to
             // announce, so it's hidden rather than labeled "no photo" 3 times.
             aria-hidden={!img || undefined}
-            className={`overflow-hidden rounded-lg border-2 transition-[border-color,scale] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.96] ${
+            className={`overflow-hidden rounded-card border-2 transition-[border-color,scale] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.96] ${
               img && i === activeIndex ? 'border-brand' : 'border-border enabled:hover:border-border-strong'
             } ${!img ? 'cursor-default' : ''}`}
           >
@@ -109,7 +109,7 @@ export function ProductGallery({
               imageUrl={activeImage}
               category={category}
               alt={alt}
-              className="aspect-square w-full rounded-lg"
+              className="aspect-square w-full"
               sizes="(max-width: 768px) 100vw, 768px"
             />
           )}

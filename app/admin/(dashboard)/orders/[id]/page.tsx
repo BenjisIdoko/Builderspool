@@ -148,7 +148,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <a
               href={`mailto:${order.buyer.email}`}
               aria-label={`Email ${buyerName}`}
-              className="flex size-9 items-center justify-center rounded-full border border-border text-slate transition-colors hover:text-ink"
+              className="flex size-9 items-center justify-center rounded-md border border-border text-slate transition-colors hover:text-ink"
             >
               <EnvelopeSimpleIcon className="size-4" />
             </a>
@@ -157,7 +157,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 <a
                   href={`tel:${order.buyer.phone}`}
                   aria-label={`Call ${buyerName}`}
-                  className="flex size-9 items-center justify-center rounded-full border border-border text-slate transition-colors hover:text-ink"
+                  className="flex size-9 items-center justify-center rounded-md border border-border text-slate transition-colors hover:text-ink"
                 >
                   <PhoneIcon className="size-4" />
                 </a>
@@ -166,7 +166,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`WhatsApp ${buyerName}`}
-                  className="flex size-9 items-center justify-center rounded-full border border-border text-slate transition-colors hover:text-ink"
+                  className="flex size-9 items-center justify-center rounded-md border border-border text-slate transition-colors hover:text-ink"
                 >
                   <WhatsappLogoIcon className="size-4" />
                 </a>
@@ -363,7 +363,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 imageUrl={item.material.imageUrl}
                 category={item.material.category}
                 alt={item.material.name}
-                className="size-12 shrink-0 rounded-md border border-border"
+                className="size-12 shrink-0 border border-border"
                 sizes="48px"
               />
               <div className="flex-1">

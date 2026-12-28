@@ -19,7 +19,7 @@ export function MaterialImage({
 }) {
   if (imageUrl) {
     return (
-      <div className={`relative overflow-hidden bg-well ${className}`}>
+      <div className={`relative overflow-hidden rounded-card bg-well ${className}`}>
         <Image
           src={imageUrl}
           alt={alt}
@@ -35,7 +35,7 @@ export function MaterialImage({
   // (DESIGN.md v3.0 section 8). The label shows only where there is room.
   return (
     <div
-      className={`@container flex flex-col items-center justify-center gap-1.5 bg-well text-muted-foreground ${className}`}
+      className={`@container flex flex-col items-center justify-center gap-1.5 rounded-card bg-well text-muted-foreground ${className}`}
     >
       <ImageSquareIcon className="size-7" weight="regular" aria-hidden />
       <span className="hidden text-caption @min-[7.5rem]:block">Photo coming soon</span>

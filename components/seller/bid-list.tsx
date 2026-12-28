@@ -26,7 +26,7 @@ export function SellerBidList({ bids }: { bids: SellerBid[] }) {
             imageUrl={bid.material.imageUrl}
             category={bid.material.category}
             alt={bid.material.name}
-            className="size-12 shrink-0 rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+            className="size-12 shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
             sizes="48px"
           />
 

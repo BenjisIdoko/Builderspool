@@ -87,7 +87,7 @@ export default async function AdminUsersPage({
             return (
               <Link key={f.label} href={urlFor({ role: f.value ?? '', page: 1 })}>
                 <span
-                  className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
                   }`}
                 >

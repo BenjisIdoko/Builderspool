@@ -183,7 +183,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
           <ul className="divide-y divide-hairline overflow-hidden rounded-lg bg-card-alt">
             {rfq.lines.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
-                <MaterialImage imageUrl={l.imageUrl} category={l.category} alt={l.name} className="size-16 shrink-0 rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10" sizes="64px" />
+                <MaterialImage imageUrl={l.imageUrl} category={l.category} alt={l.name} className="size-16 shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10" sizes="64px" />
                 <div className="min-w-0 flex-1 basis-48">
                   <div className="text-pretty font-semibold text-ink">{l.name}</div>
                   <div className="mt-0.5 text-sm text-muted-foreground">

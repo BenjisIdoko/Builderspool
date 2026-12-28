@@ -45,7 +45,7 @@ export function SellerAllocationList({ allocations }: { allocations: Allocation[
                   imageUrl={a.bid.material.imageUrl}
                   category={a.bid.material.category}
                   alt={a.bid.material.name}
-                  className="size-11 shrink-0 rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                  className="size-11 shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                   sizes="44px"
                 />
                 <div className="min-w-0">

@@ -92,7 +92,7 @@ export function HeaderSearch() {
       <form
         role="search"
         onSubmit={handleSubmit}
-        className="flex h-11 items-center gap-1 rounded-full bg-canvas pr-1 pl-4 focus-within:ring-2 focus-within:ring-cyan/60 focus-within:ring-inset"
+        className="flex h-11 items-center gap-1 rounded-md bg-canvas pr-1 pl-4 focus-within:ring-2 focus-within:ring-cyan/60 focus-within:ring-inset"
       >
         <MagnifyingGlassIcon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
         <input
@@ -110,7 +110,7 @@ export function HeaderSearch() {
           autoComplete="off"
           className="h-full min-w-0 flex-1 bg-transparent text-base text-text-storefront outline-none placeholder:text-muted-foreground lg:text-base"
         />
-        <Button type="submit" variant="cta" className="relative h-9 rounded-full px-5 text-sm after:absolute after:inset-x-0 after:-inset-y-1">
+        <Button type="submit" variant="cta" className="relative h-9 rounded-md px-5 text-sm after:absolute after:inset-x-0 after:-inset-y-1">
           Search
         </Button>
       </form>
@@ -149,7 +149,7 @@ export function HeaderSearch() {
                         imageUrl={m.imageUrl}
                         category={m.category}
                         alt={m.name}
-                        className="size-10 shrink-0 rounded-sm"
+                        className="size-10 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium text-text-storefront">{m.name}</div>

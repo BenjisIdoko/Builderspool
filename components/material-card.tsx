@@ -13,8 +13,8 @@ export function MaterialCard({
   offerCount?: number;
 }) {
   return (
-    <Card className="h-full gap-2 rounded-md border-0 p-2 shadow-none transition-shadow duration-150 hover:shadow-card-hover">
-      <Link href={`/catalog/${material.id}`} className="relative block overflow-hidden rounded-sm bg-canvas outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 outline-offset-0 focus-visible:ring-2 focus-visible:ring-ring">
+    <Card className="h-full gap-2 rounded-card border-0 p-2 shadow-none transition-shadow duration-150 hover:shadow-card-hover">
+      <Link href={`/catalog/${material.id}`} className="relative block overflow-hidden rounded-card bg-canvas outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 outline-offset-0 focus-visible:ring-2 focus-visible:ring-ring">
         <MaterialImage
           imageUrl={material.imageUrl}
           category={material.category}

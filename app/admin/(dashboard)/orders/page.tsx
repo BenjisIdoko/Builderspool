@@ -56,7 +56,7 @@ function shortOrderNumber(id: string) {
 
 export const metadata = { title: 'Orders' };
 
-const PILL = 'inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring';
+const PILL = 'inline-flex min-h-9 items-center rounded-md px-3.5 text-xs font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring';
 
 export default async function AdminOrdersPage({
   searchParams,

@@ -650,7 +650,7 @@ export function CheckoutForm({
                   setMode(opt.value);
                   setItemModeOverrides({});
                 }}
-                className={`flex items-start gap-2.5 rounded-lg border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`flex items-start gap-2.5 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${
                   selected ? 'border-brand bg-info-soft' : 'border-input enabled:hover:border-brand'
                 }`}
               >
@@ -689,7 +689,7 @@ export function CheckoutForm({
                 type="button"
                 disabled={unavailable}
                 onClick={() => setFulfillmentMethod(method)}
-                className={`flex items-center justify-between gap-3 rounded-lg border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`flex items-center justify-between gap-3 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${
                   selected ? 'border-brand bg-info-soft' : 'border-input enabled:hover:border-brand'
                 }`}
               >
@@ -746,7 +746,7 @@ export function CheckoutForm({
                 type="button"
                 disabled={!enabled}
                 onClick={() => setPaymentProvider(provider)}
-                className={`flex items-start gap-2 rounded-lg border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 ${
+                className={`flex items-start gap-2 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 ${
                   selected ? 'border-brand bg-info-soft' : 'border-input enabled:hover:border-brand'
                 }`}
               >
@@ -771,7 +771,7 @@ export function CheckoutForm({
                 key={method}
                 type="button"
                 onClick={() => setPaymentMethod(method)}
-                className={`flex items-center gap-2.5 rounded-lg border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] ${
+                className={`flex items-center gap-2.5 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] ${
                   selected ? 'border-brand bg-info-soft' : 'border-input hover:border-brand'
                 }`}
               >

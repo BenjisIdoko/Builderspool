@@ -48,7 +48,7 @@ export function SellerDirectoryTable({ sellers, tiersOn = false }: { sellers: Se
               type="button"
               aria-pressed={status === tab}
               onClick={() => setStatus(tab)}
-              className={`inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`inline-flex min-h-9 items-center rounded-md px-3.5 text-xs font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring ${
                 status === tab ? 'bg-ink text-canvas' : 'bg-well text-slate hover:text-ink'
               }`}
             >

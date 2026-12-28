@@ -341,7 +341,7 @@ export default async function OrderConfirmationPage({
                   imageUrl={item.material.imageUrl}
                   category={item.material.category}
                   alt={item.material.name}
-                  className="size-12 shrink-0 rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                  className="size-12 shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                   sizes="48px"
                 />
                 <div>

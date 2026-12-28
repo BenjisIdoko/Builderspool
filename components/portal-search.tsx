@@ -145,7 +145,7 @@ export function TopbarSearchTrigger({ width = 240 }: { width?: number }) {
       type="button"
       onClick={open}
       style={{ width }}
-      className="flex h-[34px] shrink-0 items-center gap-2 rounded-[9px] border border-border bg-well px-3 text-left text-xs text-muted-foreground hover:bg-well/70"
+      className="flex h-[34px] shrink-0 items-center gap-2 rounded-md border border-border bg-well px-3 text-left text-xs text-muted-foreground hover:bg-well/70"
     >
       <MagnifyingGlassIcon className="size-3.5 shrink-0" />
       Search anything…
@@ -160,7 +160,7 @@ export function SidebarSearchTrigger() {
     <button
       type="button"
       onClick={open}
-      className="flex h-[34px] w-full items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 text-left text-xs text-white/70 hover:bg-white/15"
+      className="flex h-[34px] w-full items-center gap-2 rounded-md border border-white/15 bg-white/10 px-2.5 text-left text-xs text-white/70 hover:bg-white/15"
     >
       <MagnifyingGlassIcon className="size-3.5 shrink-0" />
       <span className="flex-1">Search</span>

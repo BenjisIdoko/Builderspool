@@ -61,7 +61,7 @@ export function SellerOrderTable({ orders }: { orders: SellerOrderRow[] }) {
               type="button"
               onClick={() => setStatus(tab)}
               aria-pressed={status === tab}
-              className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring transition-[background-color,color,scale] duration-150 active:scale-[0.96] lg:min-h-8 lg:px-3 ${
+              className={`inline-flex min-h-11 shrink-0 items-center rounded-md px-4 text-xs font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring transition-[background-color,color,scale] duration-150 active:scale-[0.96] lg:min-h-8 lg:px-3 ${
                 status === tab ? 'bg-ink text-canvas' : 'bg-well text-slate hover:text-ink'
               }`}
             >

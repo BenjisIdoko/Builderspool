@@ -73,7 +73,7 @@ export function CartSheet() {
                     imageUrl={line.imageUrl}
                     category={line.category}
                     alt={line.name}
-                    className="size-14 shrink-0 rounded-md border border-border"
+                    className="size-14 shrink-0 border border-border"
                     sizes="56px"
                   />
 

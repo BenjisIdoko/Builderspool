@@ -117,7 +117,7 @@ export default async function AdminVerificationPage({
       <div className="mb-6 flex flex-wrap gap-1">
         <Link href="/admin/verification">
           <span
-            className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
               !validStatus ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
             }`}
           >
@@ -127,7 +127,7 @@ export default async function AdminVerificationPage({
         {STATUS_FILTERS.map((s) => (
           <Link key={s} href={`/admin/verification?status=${s}`}>
             <span
-              className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 validStatus === s ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
               }`}
             >
