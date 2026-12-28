@@ -13,7 +13,6 @@ export default async function ResetPasswordPage({
   return (
     <AuthSplitScreen
       headline="Choose a new password."
-      body="Once reset, you'll sign back in with your new password."
     >
       {token ? (
         <ResetPasswordForm token={token} role={role ?? 'buyer'} />

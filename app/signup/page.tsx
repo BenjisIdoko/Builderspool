@@ -7,7 +7,6 @@ export default function SignUpPage() {
   return (
     <AuthSplitScreen
       headline="Buy materials at a fair, fixed price."
-      body="Pooled daily with other buyers for a better price than you'd get alone."
     >
       <BuyerSignUpForm />
     </AuthSplitScreen>

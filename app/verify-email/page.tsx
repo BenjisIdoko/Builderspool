@@ -40,7 +40,7 @@ export default async function VerifyEmailPage({
     if (await signedInAs(result.userId)) redirect(target.href);
 
     return (
-      <AuthSplitScreen headline="Verify your email." body="Confirming your email helps keep your account secure.">
+      <AuthSplitScreen headline="Verify your email.">
         <CheckCircleIcon className="mb-3 size-8 text-success" />
         <h1 className="mb-1 text-2xl font-semibold tracking-tight text-ink">Email verified</h1>
         <p className="mb-7 text-sm text-muted-foreground">Your email address is confirmed. Sign in to carry on.</p>
@@ -52,7 +52,7 @@ export default async function VerifyEmailPage({
   }
 
   return (
-    <AuthSplitScreen headline="Verify your email." body="Confirming your email helps keep your account secure.">
+    <AuthSplitScreen headline="Verify your email.">
       <XCircleIcon className="mb-3 size-8 text-danger" />
       <h1 className="mb-1 text-2xl font-semibold tracking-tight text-ink">Couldn&apos;t verify</h1>
       <p className="mb-7 text-sm text-danger">{result.error}</p>

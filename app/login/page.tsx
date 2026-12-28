@@ -7,7 +7,6 @@ export default function LoginPage() {
   return (
     <AuthSplitScreen
       headline="One fixed price, no back-and-forth."
-      body="Track orders, reorder in one click and manage price alerts."
     >
       <BuyerSignInForm />
     </AuthSplitScreen>

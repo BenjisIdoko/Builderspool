@@ -13,7 +13,6 @@ export default async function ForgotPasswordPage({
   return (
     <AuthSplitScreen
       headline="Get back into your account."
-      body="Reset links work once and expire in an hour."
     >
       <ForgotPasswordForm role={role ?? 'buyer'} />
     </AuthSplitScreen>
