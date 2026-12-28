@@ -7,7 +7,7 @@ const WHATSAPP_HREF = 'https://wa.me/2348054207559';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-14 bg-ink text-white">
+    <footer data-site-footer className="mt-14 bg-ink text-white">
       <div className="mx-auto grid-12 max-w-section gap-y-8 py-12">
         <div className="col-span-12 lg:col-span-5">
           <div className="mb-2 flex items-center gap-2">

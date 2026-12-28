@@ -12,8 +12,9 @@ export function CategoryStrip({ categories }: { categories: string[] }) {
 
   if (categories.length === 0) return null;
 
+  // On phones the strip stays on the home page only, so inner screens get the height back.
   return (
-    <nav aria-label="Categories" className="border-t border-hairline">
+    <nav aria-label="Categories" className={`border-t border-hairline ${pathname === '/' ? '' : 'max-md:hidden'}`}>
       <ul className="mx-auto flex h-12 max-w-section items-stretch gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {categories.map((name) => {
           const isActive = pathname.startsWith('/catalog') && active === name;

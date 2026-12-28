@@ -74,7 +74,10 @@ export async function SiteHeader() {
                 Log in
               </Link>
             )}
-            <CartSheet />
+            {/* Hidden on phones while the tab bar, which has its own Cart, is showing (globals.css). */}
+            <div data-header-cart>
+              <CartSheet />
+            </div>
           </div>
         </div>
         <div className="pb-3 lg:hidden">

@@ -52,7 +52,7 @@ export default async function Home() {
     .slice(0, 12);
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div data-home className="flex flex-1 flex-col">
       <div className="relative">
       <section className="relative isolate overflow-hidden bg-ink text-white">
         <Image

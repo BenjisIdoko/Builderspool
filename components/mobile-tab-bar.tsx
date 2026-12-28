@@ -57,8 +57,9 @@ export function MobileTabBar() {
         className="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden"
       />
       <nav
+        data-tab-bar
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-hairline bg-surface px-2 pt-2 pb-[calc(4px+env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-hairline bg-surface/95 backdrop-blur-[10px] select-none px-2 pt-2 pb-[calc(4px+env(safe-area-inset-bottom))] md:hidden"
       >
         {TABS.map(({ href, label, icon: Icon, match }) => {
           const active = match(pathname);
@@ -67,7 +68,7 @@ export function MobileTabBar() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`relative flex min-h-12 flex-1 flex-col items-center justify-center gap-[3px] text-xs ${active ? "font-semibold text-orange-text" : "font-medium text-muted-foreground"}`}
+              className={`relative flex min-h-12 flex-1 flex-col items-center justify-center gap-[3px] text-xs transition-[color,scale] duration-150 active:scale-[0.96] ${active ? "font-semibold text-orange-text" : "font-medium text-muted-foreground"}`}
             >
               <Icon
                 weight={active ? "fill" : "regular"}
