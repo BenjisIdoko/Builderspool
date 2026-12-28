@@ -9,8 +9,6 @@ import { Button } from '@/components/ui/button';
 
 export const metadata = { title: 'RFQs' };
 
-const LINK = 'rounded-sm font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring';
-
 export default async function SellerRfqsPage() {
   const sellerId = await getSellerIdFromSession();
   if (!sellerId) redirect('/seller/login');
@@ -18,16 +16,7 @@ export default async function SellerRfqsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-5xl">
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · bidding</div>
-      <h1 className="mb-1 text-heading-lg text-ink">RFQs</h1>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Each request is one category in one delivery zone, with every item the pool ordered that day. Price every item and send one bid. Bids on a single
-        product are on{' '}
-        <Link href="/seller/bids" className={LINK}>
-          My bids
-        </Link>
-        .
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">RFQs</h1>
 
       {rfqs.length === 0 ? (
         <div className="rounded-lg bg-card-alt">

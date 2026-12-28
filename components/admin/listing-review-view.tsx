@@ -62,11 +62,7 @@ export function ListingReviewView({
 }) {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · commerce</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Listing review</h1>
-      <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
-        Flagged listings wait for you here. Every listing, whatever its status, is under All listings.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Listing review</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard size="compact" label="Waiting for review" value={String(pending.length)} icon={ListChecksIcon} tone={pending.length > 0 ? 'warning' : 'success'} chip="" />

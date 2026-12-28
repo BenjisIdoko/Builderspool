@@ -243,7 +243,9 @@ export default async function SellerDashboardPage() {
                   {allocations.slice(0, 6).map((a) => (
                     <TableRow key={a.id}>
                       <TableCell className="py-3 font-semibold text-ink" title={a.id}>
-                        #{a.id.slice(-6).toUpperCase()}
+                        <Link data-row-action href="/seller/allocations" className="hover:underline">
+                          #{a.id.slice(-6).toUpperCase()}
+                        </Link>
                       </TableCell>
                       <TableCell className="py-3 text-ink">
                         <div className="max-w-40 truncate">{a.bid.material.name}</div>
@@ -288,10 +290,7 @@ export default async function SellerDashboardPage() {
       </div>
 
       <h2 className="mb-1 text-heading-md text-ink">Open demand pools</h2>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Blind bidding — you&apos;ll never see other sellers&apos; bids or buyer identities, only the
-        aggregated demand.
-      </p>
+      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">You won&rsquo;t see other bids or buyer names.</p>
 
       {cycles.length === 0 ? (
         <div className="rounded-lg bg-card-alt">

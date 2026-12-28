@@ -14,12 +14,8 @@ export default async function SellerAllocationsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · awards</div>
       <h1 className="mb-1 text-heading-lg text-ink">Allocations</h1>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Materials awarded to you. Accept each award before its deadline, or it passes to the next supplier. After you accept, deliver to the
-        fulfilment centre shown. We confirm receipt, then pay you.
-      </p>
+      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">Accept before the deadline, or the award passes to the next supplier.</p>
 
       {allocations.length === 0 ? (
         <div className="rounded-lg bg-card-alt">

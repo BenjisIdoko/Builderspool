@@ -28,12 +28,7 @@ export default async function AdminSheetsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · pooling</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Pool sheets</h1>
-      <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
-        A sheet is one category in one delivery zone for one day. Paid pool orders join it until the pool closes, then its reference prices are fixed and
-        registered vendors price every item. The engine is {engineOn ? 'on' : 'off'}; switch it in Settings.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Pool sheets</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
         <KpiCard size="compact" label="Engine" value={engineOn ? 'On' : 'Off'} icon={GavelIcon} tone={engineOn ? 'success' : 'neutral'} chip="" />
@@ -43,7 +38,6 @@ export default async function AdminSheetsPage() {
 
       <section className="mb-8 rounded-card bg-card-alt p-5">
         <h2 className="mb-1 text-heading-md text-ink">Vendor category requests</h2>
-        <p className="mb-4 text-sm text-muted-foreground">A vendor receives a category&apos;s sheets only after you approve it, and also needs approved coverage of the zone.</p>
         {requests.length === 0 ? (
           <p className="text-sm text-muted-foreground">No requests waiting.</p>
         ) : (
@@ -72,11 +66,6 @@ export default async function AdminSheetsPage() {
 
       <section className="mb-8 rounded-card bg-card-alt p-5">
         <h2 className="mb-1 text-heading-md text-ink">Goods to receive and vendors to pay</h2>
-        <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
-          Lines a vendor accepted on a sheet, at their bid price. Issue the goods received note once the fulfilment centre has received the goods and the quality
-          check passed; that makes the vendor&rsquo;s payment due and credits the buyer&rsquo;s share of any saving. If a vendor never delivers a line, mark it as not
-          supplied and it goes back to the seller the buyer picked, or is refunded.
-        </p>
         {fulfilments.length === 0 ? (
           <p className="text-sm text-muted-foreground">Nothing waiting.</p>
         ) : (

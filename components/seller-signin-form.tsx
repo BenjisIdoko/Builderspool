@@ -32,8 +32,7 @@ export function SellerSignInForm() {
 
   return (
     <>
-      <h1 className="mb-1 text-2xl font-semibold tracking-tight text-ink">Seller login</h1>
-      <p className="mb-7 text-sm text-muted-foreground">Log in to submit bids and manage allocations.</p>
+      <h1 className="mb-7 text-2xl font-semibold tracking-tight text-ink">Seller login</h1>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>

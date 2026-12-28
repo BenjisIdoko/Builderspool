@@ -21,13 +21,7 @@ export default async function AdminDirectPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · logistics &amp; settlement</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Buy Direct orders</h1>
-      <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
-        Lines the buyer bought straight from a seller. The seller accepts, sends the goods to the fulfilment centre, and you issue
-        the goods received note once the centre has received and checked them. That makes the seller&rsquo;s payment due, less the
-        Buy Direct commission. A line the seller declines or does not accept in time is refunded to the buyer automatically.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Buy Direct orders</h1>
 
       <section className="rounded-card bg-card-alt p-5">
         {lines.length === 0 ? (

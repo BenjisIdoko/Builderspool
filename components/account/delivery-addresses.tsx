@@ -182,7 +182,6 @@ export function DeliveryAddresses({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-[60ch] text-pretty text-sm text-muted-foreground">Checkout starts with your default address. You can pick another for a single order.</p>
         <AddressDialog areas={areas} defaultName={defaultName} defaultPhone={defaultPhone}>
           {addButton}
         </AddressDialog>

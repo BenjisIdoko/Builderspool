@@ -160,13 +160,9 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · platform overview</div>
-      <h1 className="mb-1 text-heading-lg text-ink">
+      <h1 className="mb-6 text-heading-lg text-ink">
         {greeting((new Date().getUTCHours() + 1) % 24)}, {(admin?.name ?? 'there').split(' ')[0]}
       </h1>
-      <p className="mb-6 text-sm text-muted-foreground">
-        Marketplace health across escrow, fulfillment, and merchant activity — last updated just now.
-      </p>
 
       {!readiness.complete && (
         <ChecklistCard
@@ -227,7 +223,9 @@ export default async function AdminDashboardPage() {
                 {recentOrders.map((order) => (
                   <TableRow key={order.id}>
                     <TableCell className="py-3 font-semibold text-ink" title={order.id}>
-                      {shortOrderNumber(order.id)}
+                      <Link data-row-action href={`/admin/orders/${order.id}`} className="hover:underline">
+                        {shortOrderNumber(order.id)}
+                      </Link>
                     </TableCell>
                     <TableCell className="py-3 text-slate">{order.buyer.businessName ?? order.buyer.name}</TableCell>
                     <TableCell className="py-3 text-right font-semibold tabular-nums text-ink">
@@ -300,9 +298,6 @@ export default async function AdminDashboardPage() {
 
       <div className="mb-4 border-t border-border pt-10">
         <h2 className="text-heading-sm text-ink">More detail</h2>
-        <p className="text-xs text-muted-foreground">
-          Platform-specific views with no equivalent in the top summary above.
-        </p>
       </div>
 
       <div className="mb-14">
@@ -310,7 +305,6 @@ export default async function AdminDashboardPage() {
           <ChartPieSliceIcon className="size-4.5 text-slate" />
           <h2 className="text-heading-sm text-ink">Bid cycles by status</h2>
         </div>
-        <p className="mb-5 text-xs text-muted-foreground">Every cycle ever created, {cycles.length} total.</p>
         <div className="max-w-md rounded-lg bg-card-alt p-6">
           <div className="flex flex-col gap-4">
             {cycleStatusCounts.map(({ status, count }) => (
@@ -344,9 +338,6 @@ export default async function AdminDashboardPage() {
           <GavelIcon className="size-4.5 text-slate" />
           <h2 className="text-heading-md text-ink">Open bids</h2>
         </div>
-        <p className="mb-4 text-sm text-muted-foreground">
-          Demand pools still accepting seller bids, soonest cutoff first — {openCycles.length} open right now.
-        </p>
         {openCycles.length === 0 ? (
           <p className="rounded-lg bg-card-alt p-6 text-sm text-muted-foreground">
             No cycles are currently open for bidding.
@@ -380,7 +371,7 @@ export default async function AdminDashboardPage() {
                     </TableCell>
                     <TableCell className="py-3 text-ink">{cycle.bidCount}</TableCell>
                     <TableCell className="py-3 text-right">
-                      <Link href={`/admin/cycles/${cycle.id}`} className="text-sm text-brand hover:underline">
+                      <Link data-row-action href={`/admin/cycles/${cycle.id}`} className="text-sm text-brand hover:underline">
                         View
                       </Link>
                     </TableCell>

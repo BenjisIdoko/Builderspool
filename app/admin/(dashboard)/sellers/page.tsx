@@ -25,11 +25,7 @@ export default async function AdminSellersPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · merchant governance</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Sellers</h1>
-      <p className="mb-8 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Every seller account with its verification status, sales this month and how much of what was awarded it delivered.
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Sellers</h1>
 
       <div className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-3">
         {kpiCards.map((kpi) => (

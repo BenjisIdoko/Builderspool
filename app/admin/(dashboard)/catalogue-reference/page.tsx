@@ -33,13 +33,8 @@ export default async function CatalogueReferencePage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
       <h1 className="mb-1 text-heading-lg text-ink">Catalogue reference library</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        Researched specs, standards, and common brands across the wider Nigerian construction-materials
-        market. Reference only, not the live buyer catalog: most of these have no fixed price, since real
-        pricing here comes from seller bidding.
-      </p>
+      <p className="mb-8 text-sm text-muted-foreground">Reference only, not the live catalog.</p>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {kpiCards.map((kpi) => (

@@ -27,8 +27,7 @@ export default async function AdminSourcingPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <h1 className="mb-1 text-heading-lg text-ink">Sourcing</h1>
-      <p className="mb-6 max-w-3xl text-sm text-muted-foreground">Lines no supplier took. Source them, or refund as a last resort.</p>
+      <h1 className="mb-6 text-heading-lg text-ink">Sourcing</h1>
 
       <section className="mb-8 rounded-card bg-card-alt p-5">
         <h2 className="mb-4 text-heading-md text-ink">To source ({open.length})</h2>

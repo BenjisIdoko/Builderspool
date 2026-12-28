@@ -25,13 +25,10 @@ export default async function AccountSavingsPage() {
 
   return (
     <AccountShell>
-      <h1 className="mb-2 flex items-center gap-2 text-ink">
+      <h1 className="mb-6 flex items-center gap-2 text-ink">
         <WalletIcon aria-hidden className="size-7 shrink-0" />
         Savings credit
       </h1>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Your share of each saving, added after we check your order.
-      </p>
 
       <section aria-label="Your savings credit" className={ACCOUNT_CARD}>
         <dl className="grid grid-cols-1 gap-4 border-b border-border p-5 sm:grid-cols-3">
@@ -72,9 +69,7 @@ export default async function AccountSavingsPage() {
           </div>
         )}
         {wallet.entries.length === 0 ? (
-          <p className="max-w-[64ch] text-pretty p-5 text-sm text-muted-foreground">
-            No savings yet. You earn credit when an order is filled for less than you paid.
-          </p>
+          <p className="max-w-[64ch] text-pretty p-5 text-sm text-muted-foreground">No savings yet.</p>
         ) : (
           <ul className="divide-y divide-border">
             {wallet.entries.map((entry) => (

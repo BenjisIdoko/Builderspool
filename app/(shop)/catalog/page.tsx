@@ -102,12 +102,11 @@ export default async function CatalogPage({
     <div className="mx-auto w-full max-w-section pt-6 pb-10">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-balance text-ink">
+          <h1 className="mb-8 text-balance text-ink">
             {q ? `Results for "${q}"` : category ? category : 'Building materials'}
           </h1>
         </div>
       </div>
-      <p className="mb-8 text-body-sm text-slate"><span className="tabular-nums">{total}</span> materials · Fixed catalogue prices</p>
 
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-[240px_1fr]">
         <aside className="hidden flex-col gap-8 rounded-card bg-surface p-5 lg:sticky lg:top-44 lg:flex lg:self-start">

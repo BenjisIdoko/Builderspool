@@ -22,12 +22,7 @@ export default async function SellerTeamPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-3xl">
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · team</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Team</h1>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Staff get their own login to bid, manage listings and track orders for your business. Only you can change
-        verification details, bank details, terms and this team.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Team</h1>
 
       <div className="mb-6 overflow-hidden rounded-lg bg-card-alt">
         <div className="border-b border-border px-5 py-4">

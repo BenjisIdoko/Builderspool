@@ -25,13 +25,7 @@ export default async function AdminDeliveryPricingPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · logistics &amp; settlement</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Delivery pricing</h1>
-      <p className="mb-6 max-w-3xl text-pretty text-sm text-muted-foreground">
-        The delivery fee is worked out from what is ordered. We add up the weight, choose the smallest vehicle that can carry it, and charge the
-        base fare plus that vehicle&apos;s rate for each kilometre from the nearest fulfilment centre. A load too big for one truck is split
-        into trips, and each trip pays the base fare.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Delivery pricing</h1>
 
       <section aria-labelledby="ready-heading" className="mb-8 max-w-3xl rounded-card bg-card-alt p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -62,10 +56,7 @@ export default async function AdminDeliveryPricingPage() {
         <h2 id="vehicles-heading" className="mb-1 text-heading-sm text-ink">
           Vehicle classes
         </h2>
-        <p className="mb-4 max-w-3xl text-pretty text-sm text-muted-foreground">
-          Each class carries up to its maximum load and its longest item. Leave the rate empty and the class is never used. Rates are in naira per
-          kilometre.
-        </p>
+        <p className="mb-4 max-w-3xl text-pretty text-sm text-muted-foreground">Rates are naira per kilometre. An empty rate is never used.</p>
         <div className="space-y-4">
           {vehicles.map((v) => (
             <ActionForm key={v.id} action={saveVehicleClassAction} successMessage="Saved." className="rounded-lg bg-background p-4">
@@ -101,10 +92,7 @@ export default async function AdminDeliveryPricingPage() {
         <h2 id="weights-heading" className="mb-1 text-heading-sm text-ink">
           Item weights
         </h2>
-        <p className="mb-4 max-w-3xl text-pretty text-sm text-muted-foreground">
-          What one unit weighs, as sold, and the longest side of one unit. A weight counts only after you tick confirmed, so an estimate never sets a
-          fee. An item with no confirmed weight sends that order back to the zone or region fee.
-        </p>
+        <p className="mb-4 max-w-3xl text-pretty text-sm text-muted-foreground">Only confirmed weights set a fee.</p>
         <div className="space-y-3">
           {materials.map((m) => (
             <ActionForm key={m.id} action={saveMaterialWeightAction} successMessage="Saved." className="rounded-lg bg-background p-4">

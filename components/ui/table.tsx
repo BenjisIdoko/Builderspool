@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { openRowOnClick } from "@/lib/rowAction"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
@@ -51,12 +52,16 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+function TableRow({ className, onClick, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
+      onClick={(e) => {
+        onClick?.(e)
+        openRowOnClick(e)
+      }}
       className={cn(
-        "border-b border-hairline transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
+        "has-data-row-action:cursor-pointer border-b border-hairline transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
         className
       )}
       {...props}

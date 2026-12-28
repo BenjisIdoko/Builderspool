@@ -74,12 +74,7 @@ export default async function AdminVerificationPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Vendor verification</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        Every seller&apos;s real KYC submission, reviewed here instead of buried in the general user
-        directory — sellers still awaiting review are listed first.
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Vendor verification</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {kpiCards.map((kpi) => (
@@ -91,9 +86,7 @@ export default async function AdminVerificationPage({
         <h2 id="identity-queue-heading" className="mb-1 text-heading-sm text-ink">
           Identity checks <span className="font-normal text-muted-foreground tabular-nums">({identityQueue.length} waiting)</span>
         </h2>
-        <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-          A seller sent a NIN or BVN for Tier 1. Confirm it once you have checked it. Payments to that seller are held until you do.
-        </p>
+        <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">Payments to the seller are held until you confirm.</p>
         {identityQueue.length === 0 ? (
           <p className="rounded-md bg-card-alt px-4 py-3 text-sm text-muted-foreground">Nothing waiting for review.</p>
         ) : (
@@ -109,10 +102,7 @@ export default async function AdminVerificationPage({
         <h2 id="bank-queue-heading" className="mb-1 text-heading-sm text-ink">
           Bank-detail changes <span className="font-normal text-muted-foreground tabular-nums">({bankQueue.waiting.length} waiting)</span>
         </h2>
-        <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-          An approved seller asked to change where payouts go and confirmed the emailed code. Payouts to that seller are held until you decide. You can require a confirmation call first.
-          {bankQueue.openCodes > 0 && ` ${bankQueue.openCodes} more ${bankQueue.openCodes === 1 ? 'is' : 'are'} waiting for the seller to enter the code.`}
-        </p>
+        <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">Payouts to the seller are held until you decide.</p>
         {bankQueue.waiting.length === 0 ? (
           <p className="rounded-md bg-card-alt px-4 py-3 text-sm text-muted-foreground">Nothing waiting for review.</p>
         ) : (

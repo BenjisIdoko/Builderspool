@@ -25,10 +25,6 @@ export function CyclesTable({ cycles }: { cycles: AdminCycleSummary[] }) {
       <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-heading-md text-ink">Bid cycles</h2>
-          <p className="text-sm text-muted-foreground">
-            Every demand cycle the bidding engine has created or resolved — one per material, per
-            region (national if none), per day.
-          </p>
         </div>
         <div className="relative w-full shrink-0 sm:w-64">
           <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -85,7 +81,7 @@ export function CyclesTable({ cycles }: { cycles: AdminCycleSummary[] }) {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Link href={`/admin/cycles/${cycle.id}`} className="text-sm text-brand hover:underline">
+                    <Link data-row-action href={`/admin/cycles/${cycle.id}`} className="text-sm text-brand hover:underline">
                       View
                     </Link>
                   </TableCell>

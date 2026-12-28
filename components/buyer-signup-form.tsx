@@ -32,8 +32,7 @@ export function BuyerSignUpForm() {
 
   return (
     <>
-      <h1 className="mb-1 text-2xl font-semibold tracking-tight text-ink">Create your account</h1>
-      <p className="mb-7 text-pretty text-sm text-muted-foreground">Takes under a minute.</p>
+      <h1 className="mb-7 text-2xl font-semibold tracking-tight text-ink">Create your account</h1>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>

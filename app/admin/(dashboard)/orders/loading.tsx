@@ -6,9 +6,7 @@ export default function OrdersLoading() {
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Skeleton className="mb-2 h-3 w-24" />
-          <Skeleton className="mb-2 h-7 w-32" />
-          <Skeleton className="h-4 w-56" />
+          <Skeleton className="mb-6 h-7 w-32" />
         </div>
         <div className="flex gap-2">
           <Skeleton className="h-8 w-20" />

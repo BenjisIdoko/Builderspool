@@ -64,11 +64,7 @@ export default async function SellerSettingsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-[900px]">
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · account</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Settings</h1>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Your business details, where you deliver, and which categories you sell in.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Settings</h1>
 
       <div className="flex flex-col gap-4">
         <section aria-labelledby="profile-heading" className={CARD}>
@@ -89,9 +85,7 @@ export default async function SellerSettingsPage() {
           <h2 id="payout-heading" className="mb-1 text-heading-sm text-ink">
             Phone and payout bank account
           </h2>
-          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-            Add both to start selling. To change bank details later, use the verification page.
-          </p>
+          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">Add both to start selling.</p>
           <ContactBankForm
             phone={profile.user.phone}
             bank={
@@ -109,9 +103,7 @@ export default async function SellerSettingsPage() {
           <h2 id="zones-heading" className="mb-1 text-heading-sm text-ink">
             Delivery zones you cover
           </h2>
-          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-            Tick the zones you can supply. You can bid in a zone once BuildersPool approves it.
-          </p>
+          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">Each zone needs approval before you can bid in it.</p>
           <ZoneCoverageForm zones={coverage.zones} nationalSupply={coverage.nationalSupply} canEdit={actor.isOwner} />
         </section>
 
@@ -119,9 +111,7 @@ export default async function SellerSettingsPage() {
           <h2 id="categories-heading" className="mb-1 text-heading-sm text-ink">
             Categories you sell in
           </h2>
-          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-            Tick the product categories you can supply. You get requests for quotation (RFQs) only for categories BuildersPool has approved.
-          </p>
+          <p className="mb-4 max-w-[64ch] text-pretty text-sm text-muted-foreground">Each category needs approval before you get requests for it.</p>
           <CategoryRegistrationForm categories={categories} canEdit={actor.isOwner} />
         </section>
 

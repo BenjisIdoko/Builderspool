@@ -94,7 +94,7 @@ export function MaterialTableRow({
         >
           {expanded ? 'Hide' : 'View'}
         </button>
-        <Link href={`/admin/materials/${id}`} className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline">
+        <Link data-row-action href={`/admin/materials/${id}`} className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline">
           <PencilSimpleIcon className="size-3.5" />
           Edit
         </Link>

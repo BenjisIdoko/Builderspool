@@ -20,13 +20,7 @@ export default async function AdminAreasPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · logistics &amp; settlement</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Service areas</h1>
-      <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
-        Area Councils contain localities; localities belong to at most one delivery zone. The zone decides pooling, the
-        delivery fee and which sellers can supply. A zone with no fee offers pickup only. Moving a locality never changes
-        existing orders or open pools.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Service areas</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard size="compact" label="Zones with delivery on" value={`${deliverable} of ${zones.length}`} icon={TruckIcon} tone={deliverable > 0 ? 'success' : 'warning'} chip="" />
@@ -37,10 +31,6 @@ export default async function AdminAreasPage() {
 
       <section className="mb-8 rounded-card bg-card-alt p-5">
         <h2 className="mb-1 text-heading-md text-ink">Where buyers want delivery</h2>
-        <p className="mb-4 text-sm text-muted-foreground">
-          Buyers in an area we do not deliver to can leave their number at checkout. The busiest areas are first, which is a good
-          guide to which zones to open and set a fee for.
-        </p>
         {demand.length === 0 ? (
           <p className="text-sm text-muted-foreground">No delivery requests yet.</p>
         ) : (
@@ -117,7 +107,6 @@ export default async function AdminAreasPage() {
 
       <section className="mb-8 rounded-card bg-card-alt p-5">
         <h2 className="mb-1 text-heading-md text-ink">Seller coverage requests</h2>
-        <p className="mb-4 text-sm text-muted-foreground">A seller can bid in a zone only after you approve their coverage of it.</p>
         {requests.length === 0 ? (
           <p className="text-sm text-muted-foreground">No requests waiting.</p>
         ) : (
@@ -146,9 +135,7 @@ export default async function AdminAreasPage() {
 
       <section className="mb-8 rounded-card bg-card-alt p-5">
         <h2 className="mb-1 text-heading-md text-ink">Sellers</h2>
-        <p className="mb-4 text-sm text-muted-foreground">
-          &ldquo;National supply&rdquo; covers every zone (products that come from far away). Otherwise a seller covers only the zones you approved.
-        </p>
+        <p className="mb-4 text-sm text-muted-foreground">&ldquo;National supply&rdquo; covers every zone.</p>
         <Table>
           <TableHeader>
             <TableRow>

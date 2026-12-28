@@ -72,7 +72,7 @@ export function SellerDirectoryRow({ entry, tiersOn = false }: { entry: SellerDi
             </Button>
           </ActionForm>
         )}
-        <Button type="button" variant="outline" size="sm" aria-expanded={expanded} aria-label={`${expanded ? 'Hide' : 'Show'} details for ${entry.name}`} onClick={() => setExpanded((v) => !v)}>
+        <Button data-row-action type="button" variant="outline" size="sm" aria-expanded={expanded} aria-label={`${expanded ? 'Hide' : 'Show'} details for ${entry.name}`} onClick={() => setExpanded((v) => !v)}>
           {expanded ? 'Hide' : 'Details'}
         </Button>
       </TableCell>

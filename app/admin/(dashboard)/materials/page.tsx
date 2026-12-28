@@ -38,7 +38,7 @@ export default async function AdminMaterialsPage({
     | 'REGIONAL'
   )[];
 
-  const [{ materials, total, pageCount }, categories, needsReviewCount, retiredCount, kpis] = await Promise.all([
+  const [{ materials, pageCount }, categories, needsReviewCount, retiredCount, kpis] = await Promise.all([
     getMaterialsForAdmin({ category, query: q, page, needsReview, retired: showRetired, scope }),
     getAdminMaterialCategories(),
     getMaterialsNeedingPriceReviewCount(),
@@ -85,13 +85,7 @@ export default async function AdminMaterialsPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Catalog materials</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        {showRetired
-          ? `${total} retired material${total === 1 ? '' : 's'} — off the live catalog, kept for their order/bid history.`
-          : `The live buyer catalog — ${total} materials. Admin is the only place these can be edited; every price change is recorded as a real price-history point buyers can see.`}
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Catalog materials</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
         {kpiCards.map((kpi) => (

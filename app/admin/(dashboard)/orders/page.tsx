@@ -147,11 +147,7 @@ export default async function AdminOrdersPage({
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="mb-1 text-xs text-muted-foreground">Admin · logistics &amp; settlement</div>
           <h1 className="mb-1 text-heading-lg text-ink">Orders &amp; escrow</h1>
-          <p className="max-w-[64ch] text-pretty text-sm text-muted-foreground">
-            Every order placed on BuildersPool, and the money held for it until the goods are received.
-          </p>
         </div>
         <div className="flex gap-2">
           <Button asChild variant="outline" className="gap-2">

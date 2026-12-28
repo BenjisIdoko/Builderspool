@@ -44,7 +44,6 @@ export function SettingsForm({
         <section key={group.id} className="rounded-lg bg-card-alt">
           <div className="border-b border-border px-5 py-4">
             <h2 className="text-heading-sm text-ink">{group.title}</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">{group.description}</p>
           </div>
           <div className="grid grid-cols-1 gap-x-6 gap-y-4 p-5 sm:grid-cols-2">
             {definitions

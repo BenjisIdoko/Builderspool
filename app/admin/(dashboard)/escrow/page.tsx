@@ -81,12 +81,7 @@ export default async function AdminEscrowPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Escrow settlement</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        Every seller allocation&apos;s real escrow position in one queue, instead of clicking into each
-        demand cycle separately. Funds move from locked to released only on a real fulfillment center GRN.
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Escrow settlement</h1>
 
       {!payoutsEnabled && (
         <div className="mb-6 rounded-lg border border-warning/40 bg-warning-soft/60 px-4 py-3 text-sm text-warning-text">
@@ -147,7 +142,7 @@ export default async function AdminEscrowPage({
               {rows.map((allocation) => (
                 <TableRow key={allocation.id}>
                   <TableCell className="py-3 text-ink">
-                    <Link
+                    <Link data-row-action
                       href={`/admin/orders/${allocation.orderItem.orderId}`}
                       className="font-semibold hover:underline"
                     >

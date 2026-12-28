@@ -97,7 +97,6 @@ export default async function AccountPage() {
 
         <OverviewCard id="savings-heading" title="Savings credit" href="/account/savings" action="Details">
           <div className="text-xl font-semibold tabular-nums text-ink">{formatNaira(wallet.available)}</div>
-          <p className="mt-1 text-pretty text-sm text-muted-foreground">Your share of the savings on your orders.</p>
         </OverviewCard>
 
         <OverviewCard id="alerts-heading" title="Price alerts" href="/account/alerts" action="Manage">

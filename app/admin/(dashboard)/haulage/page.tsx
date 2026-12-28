@@ -75,12 +75,7 @@ export default async function AdminHaulagePage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Haulage &amp; dispatch</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        Real dispatch assignment and status across every delivery order — no live GPS, so location is
-        exactly what ops last physically confirmed.
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Haulage &amp; dispatch</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {kpiCards.map((kpi) => (
@@ -134,7 +129,7 @@ export default async function AdminHaulagePage({
                 return (
                   <TableRow key={dispatch.id}>
                     <TableCell className="py-3 text-ink">
-                      <Link href={`/admin/orders/${dispatch.orderItem.orderId}`} className="font-semibold hover:underline">
+                      <Link data-row-action href={`/admin/orders/${dispatch.orderItem.orderId}`} className="font-semibold hover:underline">
                         #{dispatch.orderItem.orderId.slice(-6).toUpperCase()}
                       </Link>
                       <div className="text-xs text-muted-foreground">{dispatch.orderItem.material.name}</div>

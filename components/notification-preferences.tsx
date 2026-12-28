@@ -37,9 +37,6 @@ export function NotificationPreferences({ action, values, phone, phoneHref, smsE
 
   return (
     <ActionForm action={action} successMessage="Saved." className="flex flex-col gap-2">
-      <p className="mb-1 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Alerts always show in the app. Choose where else to receive them.
-      </p>
       {channels.map((c) => (
         <label key={c.name} className={ROW}>
           <input type="checkbox" name={c.name} defaultChecked={c.on} disabled={readOnly} className="mt-0.5 size-4 shrink-0 accent-brand" />

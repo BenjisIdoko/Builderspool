@@ -49,11 +49,7 @@ export default async function SellerListingsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-3xl">
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · listings</div>
-      <h1 className="mb-1 text-heading-lg text-ink">My listings</h1>
-      <p className="mb-6 text-pretty text-sm text-muted-foreground">
-        Pick a category and product, set your price and stock, and add a photo. Listings that pass our checks go live straight away.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">My listings</h1>
 
       <div className="mb-6 overflow-hidden rounded-lg bg-card-alt">
         <div className="border-b border-border px-5 py-4">

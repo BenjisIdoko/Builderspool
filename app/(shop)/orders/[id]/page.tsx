@@ -300,9 +300,6 @@ export default async function OrderConfirmationPage({
             <TruckIcon className="size-4.5 text-slate" />
             <h2 className="text-heading-sm text-ink">Delivery tracking</h2>
           </div>
-          <p className="mb-5 text-pretty text-sm text-muted-foreground">
-            No live GPS yet — status reflects what our fulfilment team last logged.
-          </p>
           <div className="divide-y divide-border">
             {dispatchItems.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm">

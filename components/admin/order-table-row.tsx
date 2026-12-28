@@ -80,7 +80,7 @@ export function OrderTableRow({
         </Badge>
       </TableCell>
       <TableCell className="py-3 text-right">
-        <Button type="button" variant="outline" size="sm" aria-expanded={expanded} aria-label={`${expanded ? 'Hide' : 'Show'} details for order ${shortId}`} onClick={() => setExpanded((v) => !v)}>
+        <Button data-row-action type="button" variant="outline" size="sm" aria-expanded={expanded} aria-label={`${expanded ? 'Hide' : 'Show'} details for order ${shortId}`} onClick={() => setExpanded((v) => !v)}>
           {expanded ? 'Hide' : 'Details'}
         </Button>
       </TableCell>

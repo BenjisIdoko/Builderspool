@@ -77,6 +77,7 @@ export function SellerOrderTableRow({
       <TableCell className="py-3 text-right">
         <button
           type="button"
+          data-row-action
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           aria-label={`${expanded ? 'Hide' : 'View'} details for ${shortId}`}

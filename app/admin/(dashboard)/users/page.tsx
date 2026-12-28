@@ -69,11 +69,7 @@ export default async function AdminUsersPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Users</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        Every real account on the platform — buyers, sellers, and admins.
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Users</h1>
 
       <div className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {ROLE_FILTERS.map((f) => (

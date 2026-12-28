@@ -23,12 +23,7 @@ export default async function AdminPickupStationsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · logistics &amp; settlement</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Pickup stations</h1>
-      <p className="mb-6 max-w-3xl text-pretty text-sm text-muted-foreground">
-        The places buyers can collect orders from. Every station shows on buyers&apos; account pages and at checkout for their region, and a
-        buyer can save one as their default. A station that orders have already used can be edited but not deleted.
-      </p>
+      <h1 className="mb-6 text-heading-lg text-ink">Pickup stations</h1>
 
       <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <KpiCard size="compact" label="Pickup stations" value={String(stations.length)} icon={MapPinIcon} tone="neutral" chip="" />

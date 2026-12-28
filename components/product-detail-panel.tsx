@@ -32,7 +32,6 @@ export function ProductDetailPanel({
   const [alertPrice, setAlertPrice] = useState('');
   const [alertState, setAlertState] = useState<'idle' | 'saving' | 'saved'>('idle');
 
-  const regionLabel = material.sourcingScope === 'NATIONAL' ? 'National' : 'Regional';
   const hasDetails = SPEC_FIELDS.some(({ key }) => material[key]);
   // Only real, content-backed tabs — no "Reviews"/"Company"/"Usage guide"
   // equivalents exist (no review system, and a seller identity can never
@@ -95,11 +94,6 @@ export function ProductDetailPanel({
 
           <div className="rounded-lg bg-surface p-4 shadow-[0_0_0_1px_var(--color-hairline)]">
             <div className="mb-1 text-sm font-semibold text-slate">Serving hubs</div>
-            <p className="mb-3 text-pretty text-sm text-muted-foreground">
-              {regionLabel === 'National'
-                ? 'Sourced nationally, from the hub closest to you.'
-                : 'Sourced regionally, from the hub covering your region.'}
-            </p>
             <div className="flex flex-wrap gap-1.5">
               {fulfillmentCenters.map((center) => (
                 <Badge key={center.name} variant="outline" className="border-border text-slate">

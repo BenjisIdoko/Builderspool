@@ -93,7 +93,6 @@ export function SavedStations({ saved, available, defaultId }: { saved: PickupCe
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-[60ch] text-pretty text-sm text-muted-foreground">Checkout uses your default station. You can pick another for a single order.</p>
         <AddStationDialog available={available}>{addButton}</AddStationDialog>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2">

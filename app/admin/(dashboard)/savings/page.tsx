@@ -76,12 +76,7 @@ export default async function AdminSavingsPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Admin · ops desk</div>
-      <h1 className="mb-1 text-heading-lg text-ink">Savings settlement</h1>
-      <p className="mb-8 text-sm text-muted-foreground">
-        Every buyer&apos;s real savings-wallet entry — half of the gap between what they paid and what a
-        material actually cost to procure, credited once a GRN confirms real fulfillment.
-      </p>
+      <h1 className="mb-8 text-heading-lg text-ink">Savings settlement</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         {kpiCards.map((kpi) => (

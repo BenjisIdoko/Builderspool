@@ -257,18 +257,8 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
           <LockKeyIcon className="size-4.5 text-slate" />
           <h2 className="text-label text-muted-foreground uppercase">Escrow ledger</h2>
         </div>
-        <p className="mb-5 text-xs text-muted-foreground">
-          Buyer funds are held once payment confirms and released per allocation only after that
-          fulfillment center issues a GRN — the same real payout pipeline as{' '}
-          <Link href={`/admin/orders`} className="text-brand hover:underline">
-            every other order
-          </Link>
-          , not a separate ledger.
-        </p>
         {allAllocations.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            No allocation yet — funds are locked but not yet assigned to a seller.
-          </p>
+          <p className="text-sm text-muted-foreground">No allocation yet.</p>
         ) : (
           <div className="divide-y divide-border">
             {allAllocations.map((a, i) => (
@@ -294,10 +284,6 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <TruckIcon className="size-4.5 text-slate" />
             <h2 className="text-label text-muted-foreground uppercase">Haulage</h2>
           </div>
-          <p className="mb-5 text-xs text-muted-foreground">
-            Real dispatch assignment and status — no live GPS, so location is what ops last logged
-            manually.
-          </p>
           <div className="divide-y divide-border">
             {dispatchItems.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm">

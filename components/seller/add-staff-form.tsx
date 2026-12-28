@@ -32,9 +32,7 @@ export function AddStaffForm() {
     <form ref={formRef} onSubmit={submit} className="space-y-4 rounded-lg bg-card-alt p-5">
       <div>
         <h2 className="text-heading-sm text-ink">Add a staff member</h2>
-        <p className="mt-1 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-          They get their own login. You&apos;ll get a private link to send them, and they choose their own password.
-        </p>
+        <p className="mt-1 max-w-[64ch] text-pretty text-sm text-muted-foreground">You&rsquo;ll get a private link to send them.</p>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>

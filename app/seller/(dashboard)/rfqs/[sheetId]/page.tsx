@@ -62,7 +62,6 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
         <ArrowLeftIcon aria-hidden className="size-4" />
         All RFQs
       </Link>
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · request for quotation</div>
       <h1 className="mb-1 text-pretty text-heading-lg text-ink">{rfq.category}</h1>
       <p className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-muted-foreground">
         <span>{rfq.zoneName}</span>
@@ -71,9 +70,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
           Bids close {closesText(rfq.bidsCloseAt)}
         </span>
       </p>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Bids are blind: you cannot see other vendors&apos; prices. Price every item. A price above an item&apos;s limit rules out your whole bid.
-      </p>
+      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">Price every item. One price above its limit rules out your whole bid.</p>
 
       {offerOpen && award?.expiresAt && (
         <div className="mb-4 rounded-lg bg-pale-blue px-5 py-4 ring-1 ring-cyan/30">
@@ -88,10 +85,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
       {award?.status === 'WAITING' && (
         <div className="mb-4 rounded-lg bg-card-alt px-5 py-4">
           <h2 className="text-heading-sm text-ink">You are rank {award.rank}: waiting for your turn</h2>
-          <p className="mt-1 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-            Your bid is one of the top three. The sheet is offered to you only if the vendors ranked above you decline or do not answer in time. If it reaches you, you
-            will get an alert and can accept until no later than <strong className="text-ink">{closesText(award.windowEndsAt)}</strong>. Nothing is needed from you until then.
-          </p>
+          <p className="mt-1 max-w-[64ch] text-pretty text-sm text-muted-foreground">You are in the top three. We&rsquo;ll alert you if the sheet reaches you.</p>
         </div>
       )}
       {award?.status === 'ACCEPTED' && (
@@ -117,7 +111,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
             </span>
           </div>
           {rfq.myBid.status === 'INELIGIBLE' && <p className="mt-2 text-pretty text-sm text-danger">{reasonText(rfq.myBid.reason)}</p>}
-          {rfq.myBid.status === 'SUBMITTED' && <p className="mt-2 text-sm text-muted-foreground">Your bid is in. It is checked when bids close, and it cannot be changed.</p>}
+          {rfq.myBid.status === 'SUBMITTED' && <p className="mt-2 text-sm text-muted-foreground">Your bid is in and can&rsquo;t be changed.</p>}
         </div>
       )}
 
@@ -129,9 +123,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
               <Money amount={rfq.supply.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0)} />
             </span>
           </div>
-          <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-            Send these to the fulfilment centre. You are paid at your bid price once the centre has received the goods and the quality check has passed.
-          </p>
+          <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">You are paid after the fulfilment centre checks the goods.</p>
           <ul className="divide-y divide-hairline">
             {rfq.supply.map((l) => (
               <li key={l.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">

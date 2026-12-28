@@ -42,12 +42,8 @@ export default async function SellerPayoutsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-1 text-xs text-muted-foreground">Merchant · settlements</div>
       <h1 className="mb-1 text-heading-lg text-ink">Payouts</h1>
-      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">
-        Money from every order you&apos;ve won, whether by bid, RFQ or Buy Direct. We pay you once the fulfilment centre confirms it has received your goods.
-        Our team sends the payment, so there&apos;s no withdraw button yet.
-      </p>
+      <p className="mb-6 max-w-[64ch] text-pretty text-sm text-muted-foreground">You are paid after the fulfilment centre receives your goods.</p>
 
       {heldForIdentity && (
         <p role="note" className="mb-6 max-w-[64ch] text-pretty rounded-md bg-card-alt px-4 py-3 text-sm text-ink">

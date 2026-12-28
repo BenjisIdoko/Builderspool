@@ -161,6 +161,7 @@ export function SellerKycReview({
     <>
       <button
         type="button"
+        data-row-action
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-1.5 hover:underline"
       >
