@@ -70,7 +70,7 @@ export function ProductBuyBox({ material }: { material: BuyerMaterial }) {
           <QuantityStepper value={quantity} onChange={setQuantity} label={material.name} />
         </div>
 
-        <div className="mb-5 flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
+        <div className="mb-5 flex flex-col gap-2 border-t border-border pt-4 text-sm">
           <div className="flex justify-between text-slate">
             <span>Subtotal</span>
             <span className="font-semibold tabular-nums text-ink">
@@ -92,7 +92,7 @@ export function ProductBuyBox({ material }: { material: BuyerMaterial }) {
           <IconSwap swapped={added} from={<PlusIcon className="size-full" />} to={<CheckIcon weight="bold" className="size-full" />} />
           {added ? "Added" : "Add to cart"}
         </Button>
-        <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
+        <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <LockKeyIcon className="mt-0.5 size-3.5 shrink-0" />
           Suppliers are paid only after we receive your goods.
         </p>

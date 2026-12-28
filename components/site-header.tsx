@@ -24,7 +24,7 @@ export async function SiteHeader() {
         <div className="mx-auto flex h-10 max-w-section items-center justify-between text-sm">
           <Link
             href="/seller/signup"
-            className="inline-flex min-h-8 items-center gap-1.5 font-medium text-orange-text hover:underline"
+            className="inline-flex min-h-8 items-center gap-2 font-medium text-orange-text hover:underline"
           >
             <StorefrontIcon className="size-4" />
             Sell on BuildersPool
@@ -68,7 +68,7 @@ export async function SiteHeader() {
             ) : (
               <Link
                 href="/login"
-                className="hidden min-h-11 items-center gap-1.5 rounded-md px-2 text-base font-medium text-text-storefront outline-none hover:text-orange-text focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
+                className="hidden min-h-11 items-center gap-2 rounded-md px-2 text-base font-medium text-text-storefront outline-none hover:text-orange-text focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
               >
                 <UserIcon className="size-5" />
                 Log in
@@ -77,7 +77,7 @@ export async function SiteHeader() {
             <CartSheet />
           </div>
         </div>
-        <div className="pb-2.5 lg:hidden">
+        <div className="pb-3 lg:hidden">
           <HeaderSearch />
         </div>
       </header>

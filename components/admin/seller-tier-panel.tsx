@@ -21,7 +21,7 @@ export function SellerTierPanel({ entry }: { entry: SellerDirectoryEntry }) {
         </h3>
         <ActionForm action={setSellerTierAction} successMessage="Level saved." className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <input type="hidden" name="userId" value={entry.id} />
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor={`tier-${entry.id}`}>Set level</Label>
             <select id={`tier-${entry.id}`} name="tier" defaultValue={String(entry.tier)} className="h-10 rounded-md border border-input bg-background px-3 text-sm">
               {[0, 1, 2, 3].map((t) => (
@@ -31,7 +31,7 @@ export function SellerTierPanel({ entry }: { entry: SellerDirectoryEntry }) {
               ))}
             </select>
           </div>
-          <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-1 flex-col gap-2">
             <Label htmlFor={`tier-reason-${entry.id}`}>Reason</Label>
             <Input id={`tier-reason-${entry.id}`} name="reason" required placeholder="For example: site visit done" />
           </div>
@@ -48,11 +48,11 @@ export function SellerTierPanel({ entry }: { entry: SellerDirectoryEntry }) {
 
         <ActionForm action={setSellerLimitOverrideAction} successMessage="Limits saved." className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <input type="hidden" name="userId" value={entry.id} />
-          <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-1 flex-col gap-2">
             <Label htmlFor={`lim-m-${entry.id}`}>Own limit per 30 days (₦)</Label>
             <Input id={`lim-m-${entry.id}`} name="monthly" inputMode="numeric" defaultValue={entry.limitOverrideMonthly ?? ''} placeholder="Level default" />
           </div>
-          <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-1 flex-col gap-2">
             <Label htmlFor={`lim-s-${entry.id}`}>Own limit per order (₦)</Label>
             <Input id={`lim-s-${entry.id}`} name="single" inputMode="numeric" defaultValue={entry.limitOverrideSingle ?? ''} placeholder="Level default" />
           </div>
@@ -74,7 +74,7 @@ export function SellerTierPanel({ entry }: { entry: SellerDirectoryEntry }) {
         ) : (
           <ActionForm action={suspendSellerAction} className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <input type="hidden" name="userId" value={entry.id} />
-            <div className="flex flex-1 flex-col gap-1.5">
+            <div className="flex flex-1 flex-col gap-2">
               <Label htmlFor={`suspend-${entry.id}`}>Suspend this seller</Label>
               <Input id={`suspend-${entry.id}`} name="reason" required placeholder="Reason" />
             </div>
@@ -90,7 +90,7 @@ export function SellerTierPanel({ entry }: { entry: SellerDirectoryEntry }) {
         {entry.tierHistory.length === 0 ? (
           <p className="text-sm text-muted-foreground">No changes yet.</p>
         ) : (
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col gap-2">
             {entry.tierHistory.map((e, i) => (
               <li key={i} className="text-sm text-ink">
                 <span className="tabular-nums text-muted-foreground">{formatLagosDate(e.createdAt)}</span> · Tier {e.fromTier} to Tier {e.toTier} · {e.reason}

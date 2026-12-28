@@ -153,7 +153,7 @@ export function HeaderSearch() {
                       />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium text-text-storefront">{m.name}</div>
-                        <div className="truncate text-xs text-muted-foreground">{m.category}</div>
+                        <div className="truncate text-sm text-muted-foreground">{m.category}</div>
                       </div>
                       <div className="shrink-0 text-sm font-semibold tabular-nums text-text-storefront">
                         {formatNaira(m.catalogPrice)}
@@ -165,7 +165,7 @@ export function HeaderSearch() {
               <button
                 type="button"
                 onClick={() => goToCatalog(query.trim())}
-                className="block min-h-11 w-full border-t border-hairline px-4 py-2.5 text-center text-sm font-medium text-orange-text hover:bg-canvas"
+                className="block min-h-11 w-full border-t border-hairline px-4 py-3 text-center text-sm font-medium text-orange-text hover:bg-canvas"
               >
                 See all results for &quot;{query.trim()}&quot;
               </button>

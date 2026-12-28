@@ -65,7 +65,7 @@ export function CyclesTable({ cycles }: { cycles: AdminCycleSummary[] }) {
                 <TableRow key={cycle.id}>
                   <TableCell className="text-ink">
                     {cycle.material.name}
-                    <span className="ml-1.5 text-xs text-muted-foreground">{cycle.material.category}</span>
+                    <span className="ml-2 text-sm text-muted-foreground">{cycle.material.category}</span>
                   </TableCell>
                   <TableCell className="text-ink">{cycle.region ?? 'National'}</TableCell>
                   <TableCell className="text-ink">

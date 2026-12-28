@@ -17,7 +17,7 @@ export function ReferenceProductRow({
     <TableRow>
       <TableCell className="text-ink">
         <div className="font-medium">{product.name}</div>
-        <div className="text-xs text-muted-foreground">
+        <div className="text-sm text-muted-foreground">
           {product.sku} · {product.category.name}
         </div>
       </TableCell>

@@ -26,7 +26,7 @@ export function SellerTabBar() {
       <div aria-hidden className="h-[calc(64px+env(safe-area-inset-bottom))] lg:hidden" />
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-surface/95 px-1.5 pt-2 pb-[calc(4px+env(safe-area-inset-bottom))] backdrop-blur-[10px] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-surface/95 px-2 pt-2 pb-[calc(4px+env(safe-area-inset-bottom))] backdrop-blur-[10px] lg:hidden"
       >
         {TABS.map(({ href, label, icon: Icon, match }) => {
           const active = match(pathname);

@@ -31,7 +31,7 @@ export function ForgotPasswordForm({ role }: { role: string }) {
 
   return (
     <>
-      <h1 className="mb-7 text-2xl font-semibold tracking-tight text-ink">Forgot password</h1>
+      <h1 className="mb-7 text-heading-lg font-semibold tracking-tight text-ink">Forgot password</h1>
 
       {result?.message ? (
         <p role="status" className="rounded-lg bg-surface p-4 text-sm text-ink shadow-[0_0_0_1px_var(--color-hairline)]">{result.message}</p>

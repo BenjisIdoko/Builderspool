@@ -58,14 +58,14 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-4xl">
-      <Link href="/seller/rfqs" className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm text-muted-foreground outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring">
+      <Link href="/seller/rfqs" className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-muted-foreground outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring">
         <ArrowLeftIcon aria-hidden className="size-4" />
         All RFQs
       </Link>
       <h1 className="mb-1 text-pretty text-heading-lg text-ink">{rfq.category}</h1>
       <p className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-muted-foreground">
         <span>{rfq.zoneName}</span>
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-2">
           <ClockIcon aria-hidden className="size-3.5" />
           Bids close {closesText(rfq.bidsCloseAt)}
         </span>
@@ -126,7 +126,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
           <p className="mb-3 max-w-[64ch] text-pretty text-sm text-muted-foreground">You are paid after the fulfilment centre checks the goods.</p>
           <ul className="divide-y divide-hairline">
             {rfq.supply.map((l) => (
-              <li key={l.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
+              <li key={l.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                 <div className="min-w-0 basis-60 flex-1">
                   <div className="text-sm font-medium text-ink">
                     {l.material} <span className="font-normal text-slate">× {l.quantity.toLocaleString('en-NG')} {l.unit}</span>
@@ -161,7 +161,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
           </div>
           <ul className="divide-y divide-hairline">
             {rfq.myBid.scores.map((s) => (
-              <li key={s.criterion} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
+              <li key={s.criterion} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                 <div className="min-w-0 basis-60 flex-1">
                   <div className="text-sm font-medium text-ink">{CRITERION_LABEL[s.criterion]}</div>
                   <div className="text-sm text-muted-foreground">{s.reason}</div>
@@ -201,7 +201,7 @@ export default async function SellerRfqPage({ params }: { params: Promise<{ shee
                 </div>
                 {l.myPrice !== null && (
                   <div className="text-right">
-                    <div className="text-xs text-muted-foreground">Your price</div>
+                    <div className="text-sm text-muted-foreground">Your price</div>
                     <div className="font-mono font-medium tabular-nums text-ink">
                       <Money amount={l.myPrice} />
                     </div>

@@ -141,7 +141,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <Avatar name={order.buyer.name} className="size-10 text-sm" />
             <div>
               <div className="text-sm font-semibold text-ink">{buyerName}</div>
-              <div className="text-xs text-muted-foreground">{order.buyer.email}</div>
+              <div className="text-sm text-muted-foreground">{order.buyer.email}</div>
             </div>
           </div>
           <div className="flex gap-2">
@@ -178,7 +178,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
 
       {order.deliveryAddress && (
         <div className="mb-8 rounded-card bg-card-alt p-5">
-          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             <MapPinIcon className="size-3.5" />
             Delivery destination
           </div>
@@ -186,10 +186,10 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <div>
               <div className="text-sm whitespace-pre-line text-ink">{order.deliveryAddress}</div>
               {order.deliveryWindow && (
-                <div className="mt-2 text-xs text-muted-foreground">Preferred window: {order.deliveryWindow}</div>
+                <div className="mt-2 text-sm text-muted-foreground">Preferred window: {order.deliveryWindow}</div>
               )}
               {order.deliveryNotes && (
-                <div className="mt-1 text-xs text-muted-foreground">Offload notes: {order.deliveryNotes}</div>
+                <div className="mt-1 text-sm text-muted-foreground">Offload notes: {order.deliveryNotes}</div>
               )}
             </div>
             {(order.deliveryContactName || order.deliveryContactPhone) && (
@@ -199,7 +199,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 {order.deliveryContactPhone && (
                   <a
                     href={`tel:${order.deliveryContactPhone}`}
-                    className="flex items-center gap-1.5 text-sm text-slate transition-colors hover:text-ink"
+                    className="flex items-center gap-2 text-sm text-slate transition-colors hover:text-ink"
                   >
                     <PhoneIcon className="size-3.5" />
                     {order.deliveryContactPhone}
@@ -240,7 +240,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                       {stage.title}
                     </span>
                     {stage.at && (
-                      <div className="mt-0.5 text-xs text-muted-foreground">
+                      <div className="mt-0.5 text-sm text-muted-foreground">
                         {formatLagosDateTime(stage.at)}
                       </div>
                     )}
@@ -265,7 +265,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
               <div key={i} className="flex items-center justify-between gap-4 py-3 text-sm">
                 <div className="min-w-0">
                   <div className="truncate font-medium text-ink">{a.material.name}</div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="text-sm text-muted-foreground">
                     {a.grnNumber ? `GRN ${a.grnNumber}` : 'Awaiting fulfillment center GRN'}
                   </div>
                 </div>
@@ -290,7 +290,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 <div className="min-w-0">
                   <div className="truncate font-medium text-ink">{item.material.name}</div>
                   {item.dispatch ? (
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <SteeringWheelIcon className="size-3.5" />
                       {item.dispatch.vehicle
                         ? `${item.dispatch.vehicle.type} · ${item.dispatch.vehicle.plateNumber}${
@@ -300,7 +300,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                       {item.dispatch.currentLocation && ` · ${item.dispatch.currentLocation}`}
                     </div>
                   ) : (
-                    <div className="text-xs text-muted-foreground">Not yet dispatched</div>
+                    <div className="text-sm text-muted-foreground">Not yet dispatched</div>
                   )}
                 </div>
                 {item.dispatch && (
@@ -327,9 +327,9 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 <div className="absolute top-1.5 left-0 size-[7px] rounded-full bg-border-strong" />
                 <div className="min-w-0 flex-1">
                   <span className="text-sm text-ink">{event.label}</span>
-                  {event.detail && <span className="ml-1.5 text-xs text-muted-foreground">({event.detail})</span>}
+                  {event.detail && <span className="ml-2 text-sm text-muted-foreground">({event.detail})</span>}
                 </div>
-                <span className="shrink-0 text-xs text-muted-foreground">
+                <span className="shrink-0 text-sm text-muted-foreground">
                   {formatLagosDateTime(event.at)}
                 </span>
               </div>
@@ -376,7 +376,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             </div>
           ))}
         </div>
-        <div className="flex flex-col gap-1.5 border-t border-border px-5 py-4 text-sm">
+        <div className="flex flex-col gap-2 border-t border-border px-5 py-4 text-sm">
           <div className="flex justify-between text-slate">
             <span>Subtotal</span>
             <span className="font-mono font-medium tabular-nums"><Money amount={subtotal} /></span>

@@ -53,7 +53,7 @@ export function ChecklistCard({ title, intro, checklist }: { title: string; intr
         {checklist.steps.map((step) => {
           const { Icon, weight, tone } = LOOK[step.status];
           return (
-            <li key={step.id} className="flex flex-wrap items-start gap-x-3 gap-y-2 py-3.5">
+            <li key={step.id} className="flex flex-wrap items-start gap-x-3 gap-y-2 py-4">
               <Icon weight={weight} className={`mt-0.5 size-5 shrink-0 ${tone}`} aria-hidden />
               <div className="min-w-0 flex-1 basis-60">
                 <div className="flex flex-wrap items-center gap-x-2">

@@ -49,7 +49,7 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
               hideFrom="lg"
               footer={
                 <>
-                  <div className="mb-3 flex items-center gap-2.5">
+                  <div className="mb-3 flex items-center gap-3">
                     <Avatar name={admin.name} className="size-8 text-xs" />
                     <div className="text-sm font-semibold text-ink">{admin.name}</div>
                   </div>

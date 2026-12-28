@@ -95,7 +95,7 @@ function NotificationRow({ n }: { n: Notification }) {
     <Link
       href={n.link ?? '#'}
       onClick={handleClick}
-      className={`flex w-full items-start gap-2.5 border-b border-border px-3.5 py-3 text-left outline-none transition-colors duration-150 last:border-0 hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+      className={`flex w-full items-start gap-3 border-b border-border px-4 py-3 text-left outline-none transition-colors duration-150 last:border-0 hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
         n.read ? '' : 'bg-info-soft/40'
       }`}
     >
@@ -103,7 +103,7 @@ function NotificationRow({ n }: { n: Notification }) {
         <Icon className="size-3.5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-2">
           <span className="text-sm font-semibold text-ink">{n.title}</span>
           {!n.read && (
             <>
@@ -112,7 +112,7 @@ function NotificationRow({ n }: { n: Notification }) {
             </>
           )}
         </span>
-        <span className="mt-0.5 block text-xs text-slate">{n.body}</span>
+        <span className="mt-0.5 block text-sm text-slate">{n.body}</span>
         <span className="mt-1 block text-xs text-muted-foreground">{timeAgo(n.createdAt)}</span>
       </span>
     </Link>
@@ -139,11 +139,11 @@ export function NotificationBell({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-80 p-0">
-        <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <span className="text-sm font-semibold text-ink">Notifications</span>
           {unreadCount > 0 && (
             <form action={markAllNotificationsReadAction}>
-              <button type="submit" className="-my-3 rounded-sm py-3 text-xs font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+              <button type="submit" className="-my-3 rounded-sm py-3 text-sm font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
                 Mark all read
               </button>
             </form>
@@ -169,7 +169,7 @@ export function NotificationBell({
         {notifications.length > 0 && (
           <Link
             href="/seller"
-            className="block border-t border-border px-3.5 py-3.5 text-center text-xs font-medium text-brand outline-none hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            className="block border-t border-border px-4 py-4 text-center text-sm font-medium text-brand outline-none hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           >
             View open demand pools →
           </Link>

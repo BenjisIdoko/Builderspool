@@ -21,8 +21,8 @@ export function KpiRowSkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="rounded-xl border border-border bg-surface p-5">
           <Skeleton className="mb-4 size-9 rounded-lg" />
-          <Skeleton className="mb-1.5 h-3 w-20" />
-          <Skeleton className="mb-2.5 h-6 w-16" />
+          <Skeleton className="mb-2 h-3 w-20" />
+          <Skeleton className="mb-3 h-6 w-16" />
           <Skeleton className="h-5 w-24 rounded-full" />
         </div>
       ))}
@@ -33,7 +33,7 @@ export function KpiRowSkeleton({ count = 4 }: { count?: number }) {
 export function TableSkeleton({ rows = 6, cols = 4 }: { rows?: number; cols?: number }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-surface">
-      <div className="border-b border-border px-4 py-3.5">
+      <div className="border-b border-border px-4 py-4">
         <div className="flex gap-8">
           {Array.from({ length: cols }).map((_, i) => (
             <Skeleton key={i} className="h-3 w-16" />
@@ -61,7 +61,7 @@ export function CardGridSkeleton({ count = 8 }: { count?: number }) {
           <Skeleton className="aspect-square w-full rounded-none" />
           <div className="p-3">
             <Skeleton className="mb-2 h-3 w-16" />
-            <Skeleton className="mb-1.5 h-4 w-full" />
+            <Skeleton className="mb-2 h-4 w-full" />
             <Skeleton className="h-4 w-20" />
           </div>
         </div>
@@ -75,7 +75,7 @@ export function DetailSkeleton() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px]">
       <div>
         <Skeleton className="aspect-square w-full rounded-md" />
-        <div className="mt-3 grid grid-cols-4 gap-2.5">
+        <div className="mt-3 grid grid-cols-4 gap-3">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="aspect-square rounded-lg" />
           ))}
@@ -99,7 +99,7 @@ export function FormSkeleton({ fields = 4 }: { fields?: number }) {
     <div className="max-w-xl rounded-lg border border-border bg-surface p-6">
       {Array.from({ length: fields }).map((_, i) => (
         <div key={i} className="mb-5 last:mb-0">
-          <Skeleton className="mb-1.5 h-3 w-24" />
+          <Skeleton className="mb-2 h-3 w-24" />
           <Skeleton className="h-10 w-full" />
         </div>
       ))}
@@ -115,7 +115,7 @@ export function TimelineSkeleton({ steps = 4 }: { steps?: number }) {
         <div key={i} className="flex items-start gap-3 pb-6 last:pb-0">
           <Skeleton className="size-6 shrink-0 rounded-full" />
           <div className="w-full">
-            <Skeleton className="mb-1.5 h-4 w-40" />
+            <Skeleton className="mb-2 h-4 w-40" />
             <Skeleton className="h-3 w-56 max-w-full" />
           </div>
         </div>

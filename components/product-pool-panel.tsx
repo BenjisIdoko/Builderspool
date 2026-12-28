@@ -17,7 +17,7 @@ export function ProductPoolPanel({ pool, unit }: { pool: PoolSnapshot; unit: str
       className="rounded-card bg-pale-blue p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-body-sm font-semibold text-ink">
+        <span className="inline-flex items-center gap-2 text-body-sm font-semibold text-ink">
           <UsersThreeIcon weight="fill" className="size-4" />
           Pool &amp; Save
         </span>

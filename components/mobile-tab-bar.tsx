@@ -58,7 +58,7 @@ export function MobileTabBar() {
       />
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-hairline bg-surface px-1.5 pt-1.5 pb-[calc(4px+env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-hairline bg-surface px-2 pt-2 pb-[calc(4px+env(safe-area-inset-bottom))] md:hidden"
       >
         {TABS.map(({ href, label, icon: Icon, match }) => {
           const active = match(pathname);
@@ -75,7 +75,7 @@ export function MobileTabBar() {
               />
               {label}
               {label === "Cart" && itemCount > 0 && (
-                <span className="absolute top-0.5 left-1/2 ml-2.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-cta px-[3px] text-xs font-semibold text-white">
+                <span className="absolute top-0.5 left-1/2 ml-3 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-cta px-[3px] text-xs font-semibold text-white">
                   {formatBadgeCount(itemCount)}
                 </span>
               )}

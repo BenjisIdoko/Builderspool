@@ -17,7 +17,7 @@ type Mode = 'closed' | 'view' | 'edit' | 'delete';
 function Field({ label, value }: { label: string; value: string | null }) {
   return (
     <div>
-      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="text-sm text-muted-foreground">{label}</div>
       <div className="text-sm text-ink">{value || '—'}</div>
     </div>
   );
@@ -117,13 +117,13 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label htmlFor={`name-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`name-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Name
                 </Label>
                 <Input id={`name-${product.id}`} name="name" defaultValue={product.name} required />
               </div>
               <div>
-                <Label htmlFor={`sku-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`sku-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   SKU
                 </Label>
                 <Input id={`sku-${product.id}`} name="sku" defaultValue={product.sku} required />
@@ -131,7 +131,7 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
             </div>
 
             <div>
-              <Label htmlFor={`categoryId-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+              <Label htmlFor={`categoryId-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                 Category
               </Label>
               <Select name="categoryId" defaultValue={product.categoryId}>
@@ -150,31 +150,31 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label htmlFor={`standard-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`standard-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Standard
                 </Label>
                 <Input id={`standard-${product.id}`} name="standard" defaultValue={product.standard ?? ''} />
               </div>
               <div>
-                <Label htmlFor={`brand-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`brand-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Brand (specific)
                 </Label>
                 <Input id={`brand-${product.id}`} name="brand" defaultValue={product.brand ?? ''} />
               </div>
               <div>
-                <Label htmlFor={`unitOfSale-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`unitOfSale-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Unit of sale
                 </Label>
                 <Input id={`unitOfSale-${product.id}`} name="unitOfSale" defaultValue={product.unitOfSale} required />
               </div>
               <div>
-                <Label htmlFor={`packSize-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`packSize-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Pack size
                 </Label>
                 <Input id={`packSize-${product.id}`} name="packSize" defaultValue={product.packSize ?? ''} />
               </div>
               <div>
-                <Label htmlFor={`projectScale-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`projectScale-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Project scale
                 </Label>
                 <Select name="projectScale" defaultValue={product.projectScale}>
@@ -189,7 +189,7 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
                 </Select>
               </div>
               <div>
-                <Label htmlFor={`sourcingModel-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`sourcingModel-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Sourcing model
                 </Label>
                 <Select name="sourcingModel" defaultValue={product.sourcingModel}>
@@ -206,28 +206,28 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
             </div>
 
             <div>
-              <Label htmlFor={`commonBrands-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+              <Label htmlFor={`commonBrands-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                 Common brands
               </Label>
               <Input id={`commonBrands-${product.id}`} name="commonBrands" defaultValue={product.commonBrands ?? ''} />
             </div>
 
             <div>
-              <Label htmlFor={`specification-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+              <Label htmlFor={`specification-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                 Specification
               </Label>
               <Textarea id={`specification-${product.id}`} name="specification" defaultValue={product.specification ?? ''} />
             </div>
 
             <div>
-              <Label htmlFor={`description-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+              <Label htmlFor={`description-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                 Description
               </Label>
               <Textarea id={`description-${product.id}`} name="description" defaultValue={product.description ?? ''} />
             </div>
 
             <div>
-              <Label htmlFor={`priceNote-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+              <Label htmlFor={`priceNote-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                 Price note
               </Label>
               <Input id={`priceNote-${product.id}`} name="priceNote" defaultValue={product.priceNote ?? ''} />
@@ -235,13 +235,13 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label htmlFor={`imageUrl-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`imageUrl-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Image URL
                 </Label>
                 <Input id={`imageUrl-${product.id}`} name="imageUrl" defaultValue={product.imageUrl ?? ''} />
               </div>
               <div>
-                <Label htmlFor={`imageSearchTerm-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+                <Label htmlFor={`imageSearchTerm-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                   Image search term
                 </Label>
                 <Input id={`imageSearchTerm-${product.id}`} name="imageSearchTerm" defaultValue={product.imageSearchTerm ?? ''} />
@@ -249,7 +249,7 @@ export function ReferenceProductActions({ product, categories }: { product: Refe
             </div>
 
             <div>
-              <Label htmlFor={`notes-${product.id}`} className="mb-1 text-xs text-muted-foreground">
+              <Label htmlFor={`notes-${product.id}`} className="mb-1 text-sm text-muted-foreground">
                 Notes
               </Label>
               <Textarea id={`notes-${product.id}`} name="notes" defaultValue={product.notes ?? ''} />

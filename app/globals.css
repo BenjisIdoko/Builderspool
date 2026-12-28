@@ -175,6 +175,11 @@
 @theme {
   /* Type scale. Three weights only (400 body, 500 labels and buttons, 600 headings and prices).
      Body 16px, secondary 14px, meta 12px; nothing smaller. Line height falls as size rises. */
+  /* Tailwind's own small steps, on the same line heights as body / body-sm. */
+  --text-xs--line-height: 1.4;
+  --text-sm--line-height: 1.5;
+  --text-base--line-height: 1.55;
+
   --text-display-xl: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
   --text-display-xl--line-height: 1.1;
   --text-display-xl--letter-spacing: -0.03em;

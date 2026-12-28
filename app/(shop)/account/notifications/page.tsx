@@ -105,7 +105,7 @@ export default async function AccountNotificationsPage() {
                         )}
                       </div>
                       <p className="mt-1 text-pretty text-sm text-slate">{n.body}</p>
-                      <div className="mt-1 text-xs text-muted-foreground">
+                      <div className="mt-1 text-sm text-muted-foreground">
                         {formatLagosDateTime(n.createdAt)}
                       </div>
                     </div>

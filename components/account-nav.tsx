@@ -33,7 +33,7 @@ export function AccountNav() {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-11 items-center gap-2.5 rounded-md px-3 text-base whitespace-nowrap outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`flex min-h-11 items-center gap-3 rounded-md px-3 text-base whitespace-nowrap outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring ${
                   active ? 'bg-well font-semibold text-ink' : 'text-text-storefront hover:bg-well hover:text-ink'
                 }`}
               >

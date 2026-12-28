@@ -53,33 +53,33 @@ export function SellerAllocationList({ allocations }: { allocations: Allocation[
                   <Badge variant="outline" className={`${pillClass(allocationStatusTone(a.status))} mt-0.5`}>
                     {statusLabel(a)}
                   </Badge>
-                  {a.cascadeRound > 0 && a.status !== 'CANCELLED' && <div className="mt-1 text-xs text-muted-foreground">Passed to you from another supplier</div>}
+                  {a.cascadeRound > 0 && a.status !== 'CANCELLED' && <div className="mt-1 text-sm text-muted-foreground">Passed to you from another supplier</div>}
                 </div>
               </div>
 
               <div className="text-ink">
-                <span className="mr-1 text-xs text-muted-foreground sm:hidden">Quantity:</span>
+                <span className="mr-1 text-sm text-muted-foreground sm:hidden">Quantity:</span>
                 <span className="tabular-nums">{formatQuantity(a.quantityFilled, a.bid.material.unit)}</span>
                 {awaitingReply && a.acceptDeadlineAt && (
-                  <div className="mt-1 text-xs font-medium tabular-nums text-warning-text">Accept by {formatLagosDateTime(a.acceptDeadlineAt)}</div>
+                  <div className="mt-1 text-sm font-medium tabular-nums text-warning-text">Accept by {formatLagosDateTime(a.acceptDeadlineAt)}</div>
                 )}
               </div>
 
               <div>
-                <span className="mb-1 block text-xs font-semibold text-muted-foreground sm:hidden">Deliver to</span>
+                <span className="mb-1 block text-sm font-semibold text-muted-foreground sm:hidden">Deliver to</span>
                 {center ? (
                   <>
-                    <div className="flex items-center gap-1.5 font-medium text-ink">
+                    <div className="flex items-center gap-2 font-medium text-ink">
                       <TruckIcon aria-hidden className="size-3.5 shrink-0 text-brand" />
                       {center.name}
                     </div>
-                    <div className="text-pretty text-xs text-slate">{center.address}</div>
+                    <div className="text-pretty text-sm text-slate">{center.address}</div>
                   </>
                 ) : (
-                  <span className="text-xs text-muted-foreground">No fulfilment centre on record.</span>
+                  <span className="text-sm text-muted-foreground">No fulfilment centre on record.</span>
                 )}
                 {a.receivedAt && (
-                  <div className="mt-1 text-xs tabular-nums text-brand">
+                  <div className="mt-1 text-sm tabular-nums text-brand">
                     Received {formatLagosDateTime(a.receivedAt)}
                     {a.grnNumber && <span className="ml-1 text-muted-foreground">{a.grnNumber}</span>}
                   </div>
@@ -89,15 +89,15 @@ export function SellerAllocationList({ allocations }: { allocations: Allocation[
               {awaitingReply ? (
                 <AwardResponse allocationId={a.id} />
               ) : a.status === 'CANCELLED' ? (
-                <div className="text-pretty text-xs text-muted-foreground">{CANCEL_LABEL[a.cancelReason ?? ''] ?? 'This award was withdrawn.'}</div>
+                <div className="text-pretty text-sm text-muted-foreground">{CANCEL_LABEL[a.cancelReason ?? ''] ?? 'This award was withdrawn.'}</div>
               ) : (
                 <div>
-                  <span className="mb-1 block text-xs font-semibold text-muted-foreground sm:hidden">Payout</span>
+                  <span className="mb-1 block text-sm font-semibold text-muted-foreground sm:hidden">Payout</span>
                   <Badge variant="outline" className={pillClass(payoutStatusTone(a.payoutStatus))}>
                     {PAYOUT_LABEL[a.payoutStatus]}
                   </Badge>
                   {a.payoutStatus === 'PAID' && a.payoutReference && <div className="mt-1 font-mono text-xs text-muted-foreground">{a.payoutReference}</div>}
-                  {a.payoutStatus === 'ON_HOLD' && a.holdReason && <div className="mt-1 text-pretty text-xs text-danger">{a.holdReason}</div>}
+                  {a.payoutStatus === 'ON_HOLD' && a.holdReason && <div className="mt-1 text-pretty text-sm text-danger">{a.holdReason}</div>}
                 </div>
               )}
             </li>

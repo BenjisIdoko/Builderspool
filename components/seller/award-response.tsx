@@ -22,7 +22,7 @@ export function AwardResponse({ allocationId }: { allocationId: string }) {
   }
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       {confirmingDecline ? (
         <div className="space-y-2">
           <p className="text-pretty text-sm text-ink">Decline this award? It goes to the next supplier and you can&apos;t undo this.</p>

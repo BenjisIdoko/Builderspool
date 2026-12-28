@@ -96,7 +96,7 @@ export default async function AdminMaterialsPage({
       {needsReviewCount > 0 && (
         <Link
           href={urlFor({ review: !needsReview, category: '', page: 1 })}
-          className={`mb-6 flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm transition-colors ${
+          className={`mb-6 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm transition-colors ${
             needsReview ? 'border-warning bg-warning-soft text-warning-text' : 'border-warning/40 bg-warning-soft/50 text-warning-text hover:bg-warning-soft'
           }`}
         >
@@ -113,7 +113,7 @@ export default async function AdminMaterialsPage({
         <div className="flex flex-wrap gap-1">
           <Link href={urlFor({ category: '', page: 1 })}>
             <span
-              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 !category ? 'bg-ink text-canvas' : 'bg-well text-slate hover:text-ink'
               }`}
             >
@@ -123,7 +123,7 @@ export default async function AdminMaterialsPage({
           {categories.map((c) => (
             <Link key={c} href={urlFor({ category: c, page: 1 })}>
               <span
-                className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                   category === c ? 'bg-ink text-canvas' : 'bg-well text-slate hover:text-ink'
                 }`}
               >
@@ -137,7 +137,7 @@ export default async function AdminMaterialsPage({
           {retiredCount > 0 && (
             <Link href={urlFor({ retired: !showRetired, category: '', page: 1 })}>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                   showRetired ? 'bg-ink text-canvas' : 'bg-well text-slate hover:text-ink'
                 }`}
               >

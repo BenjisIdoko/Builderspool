@@ -37,7 +37,7 @@ function AddStationDialog({ available, children }: { available: PickupCenter[]; 
             <div className="max-h-[60vh] w-full space-y-4 overflow-y-auto">
               <input type="hidden" name="centerId" value={choice} />
               {regions.length > 1 && (
-                <div className="max-w-xs space-y-1.5">
+                <div className="max-w-xs space-y-2">
                   <span id="add-station-region" className="text-sm font-medium text-ink">
                     Region
                   </span>
@@ -104,7 +104,7 @@ export function SavedStations({ saved, available, defaultId }: { saved: PickupCe
                 <h3 className="text-pretty text-sm font-semibold text-ink">{c.name}</h3>
                 {isDefault && <Badge variant="success">Default</Badge>}
               </div>
-              <p className="mt-1 flex items-start gap-1.5 text-pretty text-sm text-muted-foreground">
+              <p className="mt-1 flex items-start gap-2 text-pretty text-sm text-muted-foreground">
                 <MapPinIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />
                 {c.address}
               </p>

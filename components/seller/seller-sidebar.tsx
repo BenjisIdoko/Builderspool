@@ -69,7 +69,7 @@ export function SellerSidebar({
   return (
     <aside className="hidden w-[264px] shrink-0 flex-col self-start overflow-y-auto bg-ink text-white [scrollbar-width:thin] lg:sticky lg:top-0 lg:flex lg:h-svh">
       <Link href="/seller" className="flex items-center justify-between gap-2 border-b border-white/10 px-[18px] py-[22px] pb-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70">
-        <span className="flex items-center gap-2.5">
+        <span className="flex items-center gap-3">
           <LogoTile className="size-9" />
           <span className="leading-tight">
             <span className="block font-display text-sm font-semibold tracking-[-0.02em] text-white">BUILDERS<span className="text-orange">POOL</span></span>
@@ -78,14 +78,14 @@ export function SellerSidebar({
         </span>
       </Link>
 
-      <div className="px-[18px] pt-3.5 pb-2">
+      <div className="px-[18px] pt-4 pb-2">
         <SidebarSearchTrigger />
       </div>
 
       <nav className="flex flex-col gap-5 p-3">
         {LINK_GROUPS.map((group) => (
           <div key={group.label}>
-            <div className="mb-1.5 px-3 text-xs font-semibold tracking-wide text-white/50 uppercase">
+            <div className="mb-2 px-3 text-xs font-semibold tracking-wide text-white/50 uppercase">
               {group.label}
             </div>
             <div className="flex flex-col gap-1">
@@ -96,14 +96,14 @@ export function SellerSidebar({
                     key={link.href}
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/70 ${
+                    className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/70 ${
                       active ? 'bg-white/15 text-white' : 'text-white/75 hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     <link.icon className="size-4.5" />
                     <span className="flex-1">{link.label}</span>
                     {link.href === '/seller/kyc' && (
-                      <span className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${pillClass(profile.suspendedAt || profile.kycStatus === 'SUSPENDED' ? 'danger' : tiersOn ? 'info' : kycStatusTone(profile.kycStatus))}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${pillClass(profile.suspendedAt || profile.kycStatus === 'SUSPENDED' ? 'danger' : tiersOn ? 'info' : kycStatusTone(profile.kycStatus))}`}>
                         {profile.suspendedAt || profile.kycStatus === 'SUSPENDED' ? 'Suspended' : tiersOn ? `Tier ${profile.verificationTier}` : KYC_BADGE_LABEL[profile.kycStatus]}
                       </span>
                     )}
@@ -115,21 +115,21 @@ export function SellerSidebar({
         ))}
       </nav>
 
-      <div className="mt-auto p-3.5">
+      <div className="mt-auto p-4">
         <div
-          className="flex items-center gap-2.5 rounded-lg border border-white/15 bg-white/10 px-3 py-2.5"
+          className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-3 py-3"
           title={profile.regionsServed.join(', ')}
         >
           <Avatar
             name={profile.user.businessName ?? profile.user.name}
-            className="size-8 shrink-0 bg-white! text-xs text-ink!"
+            className="size-8 shrink-0 bg-white! text-sm text-ink!"
           />
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold text-white">
               {profile.user.businessName ?? profile.user.name}
             </div>
             <form action={signOutSeller}>
-              <button type="submit" className="-my-2 rounded-sm py-2 text-xs text-white/75 outline-none hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white/70">
+              <button type="submit" className="-my-2 rounded-sm py-2 text-sm text-white/75 outline-none hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white/70">
                 Log out
               </button>
             </form>

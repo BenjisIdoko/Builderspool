@@ -84,7 +84,7 @@ export function SearchProvider({ portal, children }: { portal: 'admin' | 'seller
             className="w-full max-w-lg overflow-hidden rounded-card bg-card-alt shadow-[0_16px_40px_rgba(16,24,40,0.18)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-2.5 border-b border-border px-4 py-3.5">
+            <div className="flex items-center gap-3 border-b border-border px-4 py-4">
               <MagnifyingGlassIcon className="size-4 shrink-0 text-muted-foreground" />
               <input
                 ref={inputRef}
@@ -109,14 +109,14 @@ export function SearchProvider({ portal, children }: { portal: 'admin' | 'seller
                       key={`${r.type}-${r.label}-${i}`}
                       type="button"
                       onClick={() => goTo(r.href)}
-                      className="flex w-full items-center gap-3 border-b border-border px-4 py-2.5 text-left last:border-0 hover:bg-well"
+                      className="flex w-full items-center gap-3 border-b border-border px-4 py-3 text-left last:border-0 hover:bg-well"
                     >
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-well text-slate">
                         <Icon className="size-3.5" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-ink">{r.label}</span>
-                        <span className="block truncate text-xs text-muted-foreground">{r.sublabel}</span>
+                        <span className="block truncate text-sm text-muted-foreground">{r.sublabel}</span>
                       </span>
                     </button>
                   );
@@ -145,7 +145,7 @@ export function TopbarSearchTrigger({ width = 240 }: { width?: number }) {
       type="button"
       onClick={open}
       style={{ width }}
-      className="flex h-[34px] shrink-0 items-center gap-2 rounded-md border border-border bg-well px-3 text-left text-xs text-muted-foreground hover:bg-well/70"
+      className="flex h-[34px] shrink-0 items-center gap-2 rounded-md border border-border bg-well px-3 text-left text-sm text-muted-foreground hover:bg-well/70"
     >
       <MagnifyingGlassIcon className="size-3.5 shrink-0" />
       Search anything…
@@ -160,11 +160,11 @@ export function SidebarSearchTrigger() {
     <button
       type="button"
       onClick={open}
-      className="flex h-[34px] w-full items-center gap-2 rounded-md border border-white/15 bg-white/10 px-2.5 text-left text-xs text-white/70 hover:bg-white/15"
+      className="flex h-[34px] w-full items-center gap-2 rounded-md border border-white/15 bg-white/10 px-3 text-left text-sm text-white/70 hover:bg-white/15"
     >
       <MagnifyingGlassIcon className="size-3.5 shrink-0" />
       <span className="flex-1">Search</span>
-      <span className="shrink-0 rounded-sm border border-white/20 bg-white/10 px-1.5 py-0.5 text-xs text-white/70">
+      <span className="shrink-0 rounded-sm border border-white/20 bg-white/10 px-2 py-0.5 text-xs text-white/70">
         ⌘K
       </span>
     </button>

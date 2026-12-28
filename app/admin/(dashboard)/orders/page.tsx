@@ -56,7 +56,7 @@ function shortOrderNumber(id: string) {
 
 export const metadata = { title: 'Orders' };
 
-const PILL = 'inline-flex min-h-9 items-center rounded-md px-3.5 text-xs font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring';
+const PILL = 'inline-flex min-h-9 items-center rounded-md px-4 text-sm font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring';
 
 export default async function AdminOrdersPage({
   searchParams,
@@ -175,7 +175,7 @@ export default async function AdminOrdersPage({
         Orders <span className="font-normal text-muted-foreground tabular-nums">({total} matching)</span>
       </h2>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Filter by status" className="flex flex-wrap gap-1.5">
+        <nav aria-label="Filter by status" className="flex flex-wrap gap-2">
           {STATUS_FILTERS.map((f) => {
             const active = validStatus === f.value;
             return (

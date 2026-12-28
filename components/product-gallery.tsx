@@ -57,7 +57,7 @@ export function ProductGallery({
           ))}
         </div>
         {slides.length > 1 && (
-          <div className="mt-3 flex justify-center gap-1.5" aria-hidden>
+          <div className="mt-3 flex justify-center gap-2" aria-hidden>
             {slides.map((_, i) => (
               <span key={i} className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${i === activeIndex ? 'w-4 bg-brand' : 'w-1.5 bg-border-strong'}`} />
             ))}
@@ -81,7 +81,7 @@ export function ProductGallery({
         )}
       </button>
 
-      <div className="mt-3 grid grid-cols-4 gap-2.5">
+      <div className="mt-3 grid grid-cols-4 gap-3">
         {slots.map((img, i) => (
           <button
             key={i}

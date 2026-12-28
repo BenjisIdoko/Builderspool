@@ -24,14 +24,14 @@ export function IdentityForm({ action, state, idType, idNumberTail }: Props) {
   return (
     <ActionForm action={action} successMessage="Sent. We will confirm it shortly." className="flex flex-col gap-3 sm:flex-row sm:items-end">
       {state === 'WAITING' && <p className="text-sm text-muted-foreground sm:basis-full">{idType} ending {idNumberTail} is waiting to be confirmed. Send it again to correct it.</p>}
-      <div className="flex flex-col gap-1.5 sm:w-32">
+      <div className="flex flex-col gap-2 sm:w-32">
         <Label htmlFor="identityType">ID type</Label>
         <select id="identityType" name="identityType" defaultValue="NIN" className="h-10 rounded-md border border-input bg-background px-3 text-sm">
           <option value="NIN">NIN</option>
           <option value="BVN">BVN</option>
         </select>
       </div>
-      <div className="flex flex-col gap-1.5 sm:w-64">
+      <div className="flex flex-col gap-2 sm:w-64">
         <Label htmlFor="identityNumber">11-digit number</Label>
         <Input id="identityNumber" name="identityNumber" inputMode="numeric" required maxLength={13} autoComplete="off" />
       </div>

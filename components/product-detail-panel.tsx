@@ -78,7 +78,7 @@ export function ProductDetailPanel({
             <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border">
               {SPEC_FIELDS.map(({ key, label }) => (
                 <div key={key} className="bg-surface p-4">
-                  <div className="mb-1.5 text-xs text-muted-foreground">{label}</div>
+                  <div className="mb-2 text-sm text-muted-foreground">{label}</div>
                   <div className="text-sm font-semibold text-ink">{material[key] ?? '—'}</div>
                 </div>
               ))}
@@ -94,7 +94,7 @@ export function ProductDetailPanel({
 
           <div className="rounded-lg bg-surface p-4 shadow-[0_0_0_1px_var(--color-hairline)]">
             <div className="mb-1 text-sm font-semibold text-slate">Serving hubs</div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {fulfillmentCenters.map((center) => (
                 <Badge key={center.name} variant="outline" className="border-border text-slate">
                   {center.name}
@@ -104,7 +104,7 @@ export function ProductDetailPanel({
           </div>
 
           <div className="rounded-lg bg-surface p-4 shadow-[0_0_0_1px_var(--color-hairline)]">
-            <div className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-slate">
+            <div className="mb-1 flex items-center gap-2 text-sm font-semibold text-slate">
               <BellIcon className="size-3.5" />
               Notify me at a target price
             </div>

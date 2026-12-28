@@ -49,11 +49,11 @@ export function SellerOrderTableRow({
       <TableCell className="py-3 font-semibold text-ink">{shortId}</TableCell>
       <TableCell className="py-3 text-ink">
         <div className="max-w-48 truncate font-semibold">{buyerName}</div>
-        <div className="max-w-48 truncate text-xs text-muted-foreground">
+        <div className="max-w-48 truncate text-sm text-muted-foreground">
           {materialName} · {formatQuantity(quantity, unit)}
         </div>
         {expanded && (
-          <div className="mt-1.5 flex flex-col gap-0.5 text-xs text-slate">
+          <div className="mt-2 flex flex-col gap-0.5 text-sm text-slate">
             <span>
               <span className="font-semibold">Drop-off:</span> {centerName ?? 'No fulfilment centre on record'}
               {centerAddress ? ` — ${centerAddress}` : ''}
@@ -81,7 +81,7 @@ export function SellerOrderTableRow({
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           aria-label={`${expanded ? 'Hide' : 'View'} details for ${shortId}`}
-          className="min-h-11 rounded-md border border-border-strong bg-surface px-4 text-xs font-semibold text-ink outline-none transition-[background-color,scale] duration-150 hover:bg-well focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96] lg:min-h-8 lg:px-3"
+          className="min-h-11 rounded-md border border-border-strong bg-surface px-4 text-sm font-semibold text-ink outline-none transition-[background-color,scale] duration-150 hover:bg-well focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96] lg:min-h-8 lg:px-3"
         >
           {expanded ? 'Hide' : 'View'}
         </button>

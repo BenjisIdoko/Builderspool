@@ -30,7 +30,7 @@ const ID_TYPES = ['NIN', 'International passport', "Driver's licence"];
 
 function Field({ id, label, hint, children }: { id: string; label: string; hint?: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
       {children}
       {hint && <p className="text-pretty text-caption text-muted-foreground">{hint}</p>}
@@ -109,7 +109,7 @@ export function KycForm({
             <Input id="cacNumber" name="cacNumber" required autoComplete="off" className="bg-surface" defaultValue={values.cacNumber} />
           </Field>
           {cac.verifiedName && (
-            <p role="status" className="flex items-start gap-1.5 text-pretty text-sm text-success">
+            <p role="status" className="flex items-start gap-2 text-pretty text-sm text-success">
               <CheckCircleIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
               <span>
                 Verified: {cac.verifiedName}
@@ -118,7 +118,7 @@ export function KycForm({
             </p>
           )}
           {cac.error && (
-            <p role="alert" className="flex items-start gap-1.5 text-pretty text-sm text-danger">
+            <p role="alert" className="flex items-start gap-2 text-pretty text-sm text-danger">
               <WarningIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
               <span>{cac.error}</span>
             </p>

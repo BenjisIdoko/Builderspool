@@ -26,9 +26,9 @@ const DATE = { dateStyle: 'medium', timeZone: 'Africa/Lagos' } as const;
 function Detail({ label, children, note }: { label: string; children: React.ReactNode; note?: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="mb-1 text-xs text-muted-foreground">{label}</dt>
+      <dt className="mb-1 text-sm text-muted-foreground">{label}</dt>
       <dd className="break-words text-sm text-ink">{children}</dd>
-      {note && <dd className="mt-1 text-xs text-muted-foreground">{note}</dd>}
+      {note && <dd className="mt-1 text-sm text-muted-foreground">{note}</dd>}
     </div>
   );
 }
@@ -86,25 +86,25 @@ export default async function SellerKycPage() {
           </span>
         )}
         {profile.kycStatus === 'PENDING' && (
-          <span className="flex items-center gap-1.5 text-pretty text-sm text-muted-foreground">
+          <span className="flex items-center gap-2 text-pretty text-sm text-muted-foreground">
             <ClockIcon aria-hidden className="size-4 shrink-0" />
             Submitted {profile.kycSubmittedAt?.toLocaleDateString('en-NG', DATE)}. Our team hasn&apos;t reviewed it yet.
           </span>
         )}
         {profile.kycStatus === 'APPROVED' && (
-          <span className="flex items-center gap-1.5 text-pretty text-sm text-muted-foreground">
+          <span className="flex items-center gap-2 text-pretty text-sm text-muted-foreground">
             <CheckCircleIcon aria-hidden className="size-4 shrink-0 text-success" />
             Verified on {profile.kycReviewedAt?.toLocaleDateString('en-NG', DATE)}.
           </span>
         )}
         {profile.kycStatus === 'REJECTED' && (
-          <span className="flex items-start gap-1.5 text-pretty text-sm text-danger">
+          <span className="flex items-start gap-2 text-pretty text-sm text-danger">
             <WarningIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
             {profile.kycRejectionReason ?? 'Your details were not accepted.'} Fix them below and resubmit.
           </span>
         )}
         {profile.kycStatus === 'SUSPENDED' && (
-          <span className="flex items-start gap-1.5 text-pretty text-sm text-danger">
+          <span className="flex items-start gap-2 text-pretty text-sm text-danger">
             <WarningIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
             Your account is paused, so you can&apos;t bid until BuildersPool reactivates it.
             {profile.suspensionReason ? ` Reason: ${profile.suspensionReason}` : ''}
@@ -211,7 +211,7 @@ export default async function SellerKycPage() {
                 label="CAC number"
                 note={
                   profile.cacVerifiedAt && profile.cacVerifiedCompanyName ? (
-                    <span className="flex items-center gap-1.5 text-success">
+                    <span className="flex items-center gap-2 text-success">
                       <CheckCircleIcon aria-hidden className="size-3.5 shrink-0" />
                       Verified: {profile.cacVerifiedCompanyName}
                     </span>

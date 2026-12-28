@@ -19,7 +19,7 @@ export function LimitMeter({ used, monthly, level }: { used: number; monthly: nu
         <span className="font-semibold text-ink tabular-nums">
           {formatNaira(used)} <span className="font-normal text-muted-foreground">of {formatNaira(monthly)}</span>
         </span>
-        <span className="text-xs text-muted-foreground">accepted in the last 30 days</span>
+        <span className="text-sm text-muted-foreground">accepted in the last 30 days</span>
       </div>
       <div
         role="progressbar"

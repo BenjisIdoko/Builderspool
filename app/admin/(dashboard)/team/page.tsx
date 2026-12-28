@@ -43,7 +43,7 @@ export default async function AdminTeamPage() {
         ) : (
           <ul className="divide-y divide-border">
             {members.map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-4 px-5 py-3.5">
+              <li key={m.id} className="flex items-center justify-between gap-4 px-5 py-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="truncate text-sm font-medium text-ink">{m.name}</span>
@@ -51,7 +51,7 @@ export default async function AdminTeamPage() {
                       {m.disabledAt ? 'Disabled' : (ROLE_LABEL[m.role] ?? m.role)}
                     </Badge>
                   </div>
-                  <div className="truncate text-xs text-muted-foreground">
+                  <div className="truncate text-sm text-muted-foreground">
                     {m.email}
                     {m.disabledAt ? ` · ${ROLE_LABEL[m.role] ?? m.role}` : ''}
                   </div>

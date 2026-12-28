@@ -33,7 +33,7 @@ export function BuyerSignInForm() {
 
   return (
     <>
-      <h1 className="mb-7 text-2xl font-semibold tracking-tight text-ink">Log in</h1>
+      <h1 className="mb-7 text-heading-lg font-semibold tracking-tight text-ink">Log in</h1>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <Label htmlFor="email" className={AUTH_LABEL}>
@@ -53,7 +53,7 @@ export function BuyerSignInForm() {
           <PasswordInput className={AUTH_INPUT} id="password" name="password" required autoComplete="current-password" />
         </div>
 
-        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-slate">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-slate">
           <Checkbox name="remember" />
           Remember me
         </label>

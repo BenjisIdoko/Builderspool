@@ -88,7 +88,7 @@ export function ListingForm({
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="new-category">Category</Label>
             <Select
               value={category}
@@ -109,7 +109,7 @@ export function ListingForm({
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="new-material">Product</Label>
             <Select name="materialId" required value={materialId} onValueChange={setMaterialId} disabled={!category}>
               <SelectTrigger id="new-material" className="h-11 w-full">
@@ -155,22 +155,22 @@ export function ListingForm({
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor={`price-${values?.id ?? 'new'}`} className="flex-wrap gap-x-1.5 gap-y-1">
+        <div className="space-y-2">
+          <Label htmlFor={`price-${values?.id ?? 'new'}`} className="flex-wrap gap-x-2 gap-y-1">
             Your price (₦)
             {selected && <span className="font-normal text-muted-foreground">per {selected.unit}</span>}
           </Label>
           <Input id={`price-${values?.id ?? 'new'}`} name="price" inputMode="decimal" autoComplete="off" required defaultValue={values?.price} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`stock-${values?.id ?? 'new'}`}>Stock on hand</Label>
           <Input id={`stock-${values?.id ?? 'new'}`} name="stockQty" inputMode="numeric" autoComplete="off" required defaultValue={values?.stockQty ?? '0'} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`lead-${values?.id ?? 'new'}`}>Lead time (days)</Label>
           <Input id={`lead-${values?.id ?? 'new'}`} name="leadTimeDays" inputMode="numeric" autoComplete="off" required defaultValue={values?.leadTimeDays ?? '1'} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`shelf-${values?.id ?? 'new'}`}>Shelf life (days){selected?.perishable ? '' : ', if it applies'}</Label>
           <Input id={`shelf-${values?.id ?? 'new'}`} name="shelfLifeDays" inputMode="numeric" autoComplete="off" required={selected?.perishable} defaultValue={values?.shelfLifeDays} />
         </div>
@@ -193,11 +193,11 @@ export function ListingForm({
         </ul>
       )}
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor={`photos-${values?.id ?? 'new'}`}>Photos</Label>
         {uploadsEnabled ? (
           <>
-            <Input id={`photos-${values?.id ?? 'new'}`} name="photos" type="file" accept="image/jpeg,image/png" multiple className="cursor-pointer py-0 pl-1.5 text-sm text-muted-foreground file:mr-3 file:h-8 file:cursor-pointer file:rounded-md file:bg-well file:px-3 file:text-sm file:font-medium file:text-ink file:transition-colors hover:file:bg-border-strong/40" />
+            <Input id={`photos-${values?.id ?? 'new'}`} name="photos" type="file" accept="image/jpeg,image/png" multiple className="cursor-pointer py-0 pl-2 text-sm text-muted-foreground file:mr-3 file:h-8 file:cursor-pointer file:rounded-md file:bg-well file:px-3 file:text-sm file:font-medium file:text-ink file:transition-colors hover:file:bg-border-strong/40" />
             <p className="text-pretty text-caption text-muted-foreground">JPEG or PNG, at least 1000px on the shorter side, 4 MB or smaller each.</p>
           </>
         ) : (

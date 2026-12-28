@@ -72,7 +72,7 @@ export default async function CatalogPage({
                 >
                   <input type="radio" readOnly aria-hidden="true" tabIndex={-1} checked={category === c.name} className="size-3.5 accent-brand" />
                   <span className="truncate">{c.name}</span>
-                  <span className="ml-auto text-xs tabular-nums text-muted-foreground">{c.count}</span>
+                  <span className="ml-auto text-sm tabular-nums text-muted-foreground">{c.count}</span>
                 </Link>
               ))}
             </div>
@@ -161,7 +161,7 @@ export default async function CatalogPage({
           )}
 
           {pageCount > 1 && (
-            <nav aria-label="Pagination" className="mt-8 flex items-center justify-center gap-1.5">
+            <nav aria-label="Pagination" className="mt-8 flex items-center justify-center gap-2">
               {page > 1 && (
                 <Link
                   href={urlFor({ page: page - 1 })}
@@ -174,7 +174,7 @@ export default async function CatalogPage({
               {Array.from({ length: pageCount }, (_, i) => i + 1)
                 .filter((p) => p === 1 || p === pageCount || Math.abs(p - page) <= 1)
                 .map((p, i, arr) => (
-                  <span key={p} className="flex items-center gap-1.5">
+                  <span key={p} className="flex items-center gap-2">
                     {i > 0 && arr[i - 1] !== p - 1 && <span className="px-1 text-sm text-muted-foreground">…</span>}
                     <Link
                       href={urlFor({ page: p })}

@@ -75,17 +75,17 @@ function RequestDialog({ currentBank }: { currentBank: string | null }) {
           }}
           className="space-y-4"
         >
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="new-bank">Bank</Label>
             <Input id="new-bank" name="bankName" required autoComplete="off" />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="new-account">Account number</Label>
               <Input id="new-account" name="bankAccountNumber" required inputMode="numeric" pattern="\d{10}" autoComplete="off" />
               <p className="text-caption text-muted-foreground">10 digits.</p>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="new-account-name">Account name</Label>
               <Input id="new-account-name" name="bankAccountName" required autoComplete="off" />
             </div>
@@ -127,15 +127,15 @@ export function BankChangePanel({
       </h2>
       <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
         <div>
-          <dt className="text-xs text-muted-foreground">Bank</dt>
+          <dt className="text-sm text-muted-foreground">Bank</dt>
           <dd className="text-ink">{current.bankName ?? '—'}</dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground">Account number</dt>
+          <dt className="text-sm text-muted-foreground">Account number</dt>
           <dd className="font-mono tabular-nums text-ink">{current.accountMasked}</dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground">Account name</dt>
+          <dt className="text-sm text-muted-foreground">Account name</dt>
           <dd className="break-words text-ink">{current.accountName ?? '—'}</dd>
         </div>
       </dl>
@@ -170,7 +170,7 @@ export function BankChangePanel({
             }}
             className="flex flex-wrap items-end gap-3"
           >
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="bank-code">Code</Label>
               <Input
                 id="bank-code"

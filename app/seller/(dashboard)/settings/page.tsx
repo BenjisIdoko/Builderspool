@@ -32,7 +32,7 @@ const CARD = 'rounded-card bg-card-alt p-5 shadow-[0_0_0_1px_var(--color-hairlin
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="mb-1 text-xs text-muted-foreground">{label}</dt>
+      <dt className="mb-1 text-sm text-muted-foreground">{label}</dt>
       <dd className="break-words text-sm font-semibold text-ink">{value}</dd>
     </div>
   );
@@ -120,7 +120,7 @@ export default async function SellerSettingsPage() {
             Verification
           </h2>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border pb-3">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-3">
               <FileTextIcon aria-hidden className="size-4 text-muted-foreground" />
               <span className="text-sm font-semibold text-ink">CAC / business registration</span>
             </div>

@@ -55,13 +55,13 @@ export function CheckoutLineItems({
                     {line.sellerName && <span> · {line.sellerName}</span>}
                   </div>
                   {onToggleItemMode && (
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
                       {hasSeller ? (
-                        <div className="inline-flex rounded-md border border-border bg-well p-0.5 text-xs font-semibold">
+                        <div className="inline-flex rounded-md border border-border bg-well p-0.5 text-sm font-semibold">
                           <button
                             type="button"
                             onClick={() => onToggleItemMode(line.materialId, 'POOL')}
-                            className={`rounded-md px-2.5 py-0.5 transition-colors ${
+                            className={`rounded-md px-3 py-0.5 transition-colors ${
                               lineMode === 'POOL' ? 'bg-brand text-white' : 'text-slate hover:text-ink'
                             }`}
                           >
@@ -70,7 +70,7 @@ export function CheckoutLineItems({
                           <button
                             type="button"
                             onClick={() => onToggleItemMode(line.materialId, 'DIRECT')}
-                            className={`rounded-md px-2.5 py-0.5 transition-colors ${
+                            className={`rounded-md px-3 py-0.5 transition-colors ${
                               lineMode === 'DIRECT' ? 'bg-ink text-white' : 'text-slate hover:text-ink'
                             }`}
                           >
@@ -78,7 +78,7 @@ export function CheckoutLineItems({
                           </button>
                         </div>
                       ) : (
-                        <span className="text-xs font-semibold text-cyan-text">
+                        <span className="text-sm font-semibold text-cyan-text">
                           Pool &amp; Save
                         </span>
                       )}
@@ -121,7 +121,7 @@ export function AddMoreMaterials() {
   return (
     <Link
       href="/catalog"
-      className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
     >
       <PlusIcon className="size-4" />
       Add more materials

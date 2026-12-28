@@ -87,7 +87,7 @@ export default async function AdminSavingsPage({
       <div className="mb-6 flex flex-wrap gap-1">
         <Link href="/admin/savings">
           <span
-            className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               !validQueue ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
             }`}
           >
@@ -97,7 +97,7 @@ export default async function AdminSavingsPage({
         {QUEUE_FILTERS.map((f) => (
           <Link key={f.value} href={`/admin/savings?queue=${f.value}`}>
             <span
-              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 validQueue === f.value ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
               }`}
             >
@@ -135,7 +135,7 @@ export default async function AdminSavingsPage({
                     <div className="max-w-40 truncate">{entry.originEntryId ? 'Credit returned' : (entry.allocation?.bid.material.name ?? entry.sheetFulfilment?.orderItem.material.name)}</div>
                   </TableCell>
                   <TableCell className="py-3 text-ink">
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-sm text-muted-foreground">
                       {entry.originEntryId ? 'Returned on a refund' : `${formatNaira(Number(entry.referenceValue))} → ${formatNaira(Number(entry.actualValue))}`}
                     </div>
                   </TableCell>
@@ -147,7 +147,7 @@ export default async function AdminSavingsPage({
                       {WALLET_LABEL[entry.state]}
                     </Badge>
                     {entry.state === 'PAID' && entry.paymentReference && (
-                      <div className="mt-1 text-xs text-muted-foreground">{entry.paymentReference}</div>
+                      <div className="mt-1 text-sm text-muted-foreground">{entry.paymentReference}</div>
                     )}
                   </TableCell>
                   <TableCell className="py-3 text-right">

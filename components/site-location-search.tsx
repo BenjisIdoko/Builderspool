@@ -106,7 +106,7 @@ export function SiteLocationSearch({
 
   return (
     <div className="relative">
-      <Label htmlFor={inputId} className="mb-1.5 text-body-sm font-medium text-ink">
+      <Label htmlFor={inputId} className="mb-2 text-body-sm font-medium text-ink">
         Find your site on the map
       </Label>
       <div className="relative">
@@ -148,7 +148,7 @@ export function SiteLocationSearch({
                 e.preventDefault();
                 void choose(s);
               }}
-              className={`flex min-h-11 cursor-pointer flex-col justify-center rounded-sm px-3 py-1.5 text-sm ${i === active ? 'bg-info-soft' : 'hover:bg-well/60'}`}
+              className={`flex min-h-11 cursor-pointer flex-col justify-center rounded-sm px-3 py-2 text-sm ${i === active ? 'bg-info-soft' : 'hover:bg-well/60'}`}
             >
               <span className="font-medium text-ink">{s.main}</span>
               {s.secondary && <span className="text-caption text-muted-foreground">{s.secondary}</span>}
@@ -156,7 +156,7 @@ export function SiteLocationSearch({
           ))}
         </ul>
       )}
-      <p className="mt-1.5 min-h-5 text-caption text-muted-foreground" role="status" aria-live="polite">
+      <p className="mt-2 min-h-5 text-caption text-muted-foreground" role="status" aria-live="polite">
         {loading && searched ? 'Searching…' : error ? <span className="text-warning-text">{error}</span> : site ? 'Site found. Your delivery price is worked out from it.' : null}
       </p>
     </div>

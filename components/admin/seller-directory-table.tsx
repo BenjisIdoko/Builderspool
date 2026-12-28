@@ -41,14 +41,14 @@ export function SellerDirectoryTable({ sellers, tiersOn = false }: { sellers: Se
   return (
     <div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-        <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-1.5">
+        <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-2">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab}
               type="button"
               aria-pressed={status === tab}
               onClick={() => setStatus(tab)}
-              className={`inline-flex min-h-9 items-center rounded-md px-3.5 text-xs font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`inline-flex min-h-9 items-center rounded-md px-4 text-sm font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring ${
                 status === tab ? 'bg-ink text-canvas' : 'bg-well text-slate hover:text-ink'
               }`}
             >

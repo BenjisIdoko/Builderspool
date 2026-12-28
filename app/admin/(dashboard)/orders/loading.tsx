@@ -33,7 +33,7 @@ export default function OrdersLoading() {
         {[0, 1, 2, 3, 4, 5].map((row) => (
           <div key={row} className="flex items-center gap-4 border-b border-border p-3 last:border-0">
             <Skeleton className="h-4 flex-1" />
-            <div className="flex flex-1 items-center gap-2.5">
+            <div className="flex flex-1 items-center gap-3">
               <Skeleton className="size-8 shrink-0 rounded-full" />
               <div className="flex-1">
                 <Skeleton className="mb-1 h-3 w-24" />

@@ -66,7 +66,7 @@ export default async function SellerDashboardLayout({ children }: { children: Re
                   <div className="mb-1 text-sm font-semibold text-ink">
                     {profile.user.businessName ?? profile.user.name}
                   </div>
-                  <div className="mb-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPinIcon className="size-3.5" />
                     {profile.regionsServed.join(', ')}
                   </div>

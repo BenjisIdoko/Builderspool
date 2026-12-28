@@ -54,14 +54,14 @@ export default async function SellerPayoutsPage() {
         </p>
       )}
 
-      <dl className="mb-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+      <dl className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {cards.map((c) => (
           <div key={c.label} className="rounded-card bg-card-alt p-5 shadow-[0_0_0_1px_var(--color-hairline)]">
-            <dt className="mb-1.5 text-label text-muted-foreground uppercase">{c.label}</dt>
+            <dt className="mb-2 text-label text-muted-foreground uppercase">{c.label}</dt>
             <dd className={`font-mono text-figure-lg tabular-nums ${c.tone}`}>
               <AnimatedNaira value={c.amount} />
             </dd>
-            <dd className="mt-1 text-pretty text-xs text-muted-foreground">{c.note}</dd>
+            <dd className="mt-1 text-pretty text-sm text-muted-foreground">{c.note}</dd>
           </div>
         ))}
       </dl>

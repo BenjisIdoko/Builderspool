@@ -29,7 +29,7 @@ export function AuthSplitScreen({
         <div className="absolute inset-0 bg-gradient-to-br from-brand via-brand-deep to-brand-warm mix-blend-color" />
         <div className="absolute inset-0 bg-gradient-to-br from-ink/90 via-ink/65 to-ink/30" />
         <div className="relative flex h-full flex-col justify-center px-14 py-16">
-          <p className="max-w-md text-balance text-4xl leading-[1.1] font-semibold tracking-[-0.02em] text-white">
+          <p className="max-w-md text-balance text-display-lg leading-[1.1] font-semibold tracking-[-0.02em] text-white">
             {headline}
           </p>
         </div>

@@ -19,7 +19,7 @@ export function AddToCartButton({ material }: { material: BuyerMaterial }) {
       type="button"
       variant="outline"
       aria-label={`${added ? 'Added' : 'Add to cart'}: ${material.name}`}
-      className="w-full gap-1.5 border-cta text-cta hover:bg-cta hover:text-white"
+      className="w-full gap-2 border-cta text-cta hover:bg-cta hover:text-white"
       onClick={() => {
         addItem(
           {

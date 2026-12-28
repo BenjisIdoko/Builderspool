@@ -51,15 +51,15 @@ export function SellerRfqList({ rfqs }: { rfqs: Rfq[] }) {
                   {mine && <Badge variant={mine.variant}>{mine.label}</Badge>}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-2">
                     <MapPinIcon className="size-3.5" />
                     {r.zoneName}
                   </span>
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-2">
                     <StackIcon className="size-3.5" />
                     {r.lineCount} {r.lineCount === 1 ? 'item' : 'items'}
                   </span>
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-2">
                     <ClockIcon className="size-3.5" />
                     {closed ? 'Bids closed' : 'Bids close'} {formatLagosDateTime(r.bidsCloseAt)}
                   </span>

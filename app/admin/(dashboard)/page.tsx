@@ -172,7 +172,7 @@ export default async function AdminDashboardPage() {
         />
       )}
 
-      <div className="mb-7 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
+      <div className="mb-7 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
         {kpiCards.map((kpi) => (
           <KpiCard key={kpi.label} {...kpi} />
         ))}
@@ -181,20 +181,20 @@ export default async function AdminDashboardPage() {
       <div className="mb-14 grid grid-cols-1 items-start gap-5 lg:grid-cols-[1fr_320px]">
         <div className="flex flex-col gap-4">
           <div className="rounded-card bg-card-alt p-5">
-            <h2 className="mb-3.5 text-label text-muted-foreground uppercase">
+            <h2 className="mb-4 text-label text-muted-foreground uppercase">
               GMV trend (last {weeklyGmv.length} weeks)
             </h2>
-            <div className="flex h-36 items-end gap-2.5">
+            <div className="flex h-36 items-end gap-3">
               {weeklyGmv.map((week, i) => {
                 const isLast = i === weeklyGmv.length - 1;
                 const heightPct = Math.max(4, (week.total / maxWeeklyGmv) * 100);
                 return (
-                  <div key={week.weekStart.toISOString()} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <div key={week.weekStart.toISOString()} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                     <div
                       className={`w-full rounded-t-md ${isLast ? 'bg-brand' : 'bg-well'}`}
                       style={{ height: `${heightPct}%` }}
                     />
-                    <div className="text-xs text-muted-foreground">W{i + 1}</div>
+                    <div className="text-sm text-muted-foreground">W{i + 1}</div>
                   </div>
                 );
               })}
@@ -245,7 +245,7 @@ export default async function AdminDashboardPage() {
 
         <div className="flex flex-col gap-4">
           <div className="rounded-card bg-card-alt p-[18px]">
-            <h2 className="mb-3.5 text-label text-muted-foreground uppercase">
+            <h2 className="mb-4 text-label text-muted-foreground uppercase">
               Needs attention
             </h2>
             {attentionItems.length === 0 ? (
@@ -256,14 +256,14 @@ export default async function AdminDashboardPage() {
                   <Link
                     key={item.title}
                     href={item.href}
-                    className="flex items-center gap-2.5 rounded-lg p-2 hover:bg-well"
+                    className="flex items-center gap-3 rounded-lg p-2 hover:bg-well"
                   >
                     <span className="flex size-[26px] shrink-0 items-center justify-center rounded-lg bg-warning-soft text-warning-text">
                       <item.icon className="size-3.5" />
                     </span>
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold text-ink">{item.title}</div>
-                      <div className="truncate text-xs text-muted-foreground">{item.detail}</div>
+                      <div className="truncate text-sm text-muted-foreground">{item.detail}</div>
                     </div>
                   </Link>
                 ))}
@@ -272,7 +272,7 @@ export default async function AdminDashboardPage() {
           </div>
 
           <div className="rounded-card bg-card-alt p-[18px]">
-            <h2 className="mb-3.5 text-label text-muted-foreground uppercase">
+            <h2 className="mb-4 text-label text-muted-foreground uppercase">
               Top merchants (MTD)
             </h2>
             {topSellers.length === 0 ? (
@@ -283,7 +283,7 @@ export default async function AdminDashboardPage() {
                   <div key={s.name} className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold text-ink">{s.name}</div>
-                      <div className="truncate text-xs text-muted-foreground">{s.category}</div>
+                      <div className="truncate text-sm text-muted-foreground">{s.category}</div>
                     </div>
                     <div className="shrink-0 text-sm font-semibold tabular-nums text-ink">
                       {formatNaira(s.revenue)}
@@ -309,7 +309,7 @@ export default async function AdminDashboardPage() {
           <div className="flex flex-col gap-4">
             {cycleStatusCounts.map(({ status, count }) => (
               <div key={status}>
-                <div className="mb-1.5 flex items-center justify-between text-xs">
+                <div className="mb-2 flex items-center justify-between text-sm">
                   <Badge variant="outline" className={pillClass(cycleStatusTone(status))}>
                     {status.charAt(0) + status.slice(1).toLowerCase()}
                   </Badge>
@@ -360,7 +360,7 @@ export default async function AdminDashboardPage() {
                   <TableRow key={cycle.id}>
                     <TableCell className="py-3 text-ink">
                       {cycle.material.name}
-                      <span className="ml-1.5 text-xs text-muted-foreground">{cycle.material.category}</span>
+                      <span className="ml-2 text-sm text-muted-foreground">{cycle.material.category}</span>
                     </TableCell>
                     <TableCell className="py-3 text-ink">{cycle.region ?? 'National'}</TableCell>
                     <TableCell className="py-3 text-ink">

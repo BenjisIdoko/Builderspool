@@ -46,7 +46,7 @@ export function VerificationLevelCard({
       {needs && (
         <div>
           <h3 className="mb-2 text-sm font-semibold text-ink">{needs.goal}</h3>
-          <ul className="mb-3 flex flex-col gap-1.5">
+          <ul className="mb-3 flex flex-col gap-2">
             {needs.missing.length === 0 ? (
               <li className="flex items-center gap-2 text-sm text-ink">
                 <CheckCircleIcon aria-hidden weight="fill" className="size-4 text-success" />

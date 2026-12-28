@@ -36,7 +36,7 @@ export default async function AdminAreasPage() {
         ) : (
           <ul className="divide-y divide-hairline">
             {demand.map((d) => (
-              <li key={d.localityId} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-body-sm">
+              <li key={d.localityId} className="flex flex-wrap items-center justify-between gap-2 py-3 text-body-sm">
                 <span className="text-ink">
                   {d.name} <span className="text-slate">· {d.lga}</span>
                 </span>
@@ -186,7 +186,7 @@ export default async function AdminAreasPage() {
               </h3>
               <ul className="divide-y divide-hairline rounded-md bg-surface">
                 {lga.localities.map((loc) => (
-                  <li key={loc.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+                  <li key={loc.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                     <span className="text-body text-ink">
                       {loc.name}
                       <span className="ml-2 text-caption text-muted-foreground">{loc.kind.toLowerCase()}</span>

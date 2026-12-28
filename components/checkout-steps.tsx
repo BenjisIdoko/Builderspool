@@ -10,7 +10,7 @@ export function CheckoutSteps({ current }: { current: 0 | 1 | 2 }) {
       {STEPS.map((label, i) => (
         <div key={label} className="flex items-center gap-2">
           <span
-            className={`flex items-center gap-1.5 ${
+            className={`flex items-center gap-2 ${
               i < current ? 'text-ink' : i === current ? 'text-brand' : 'text-muted-foreground'
             }`}
           >

@@ -19,15 +19,15 @@ export function ChangePasswordForm({ action }: { action: (formData: FormData) =>
         onSuccess={() => wrap.current?.querySelectorAll('input').forEach((input) => (input.value = ''))}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
-        <div className="flex flex-col gap-1.5 sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]">
+        <div className="flex flex-col gap-2 sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]">
           <Label htmlFor="currentPassword">Current password</Label>
           <Input id="currentPassword" name="currentPassword" type="password" required autoComplete="current-password" />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           <Label htmlFor="newPassword">New password</Label>
           <Input id="newPassword" name="newPassword" type="password" required minLength={8} autoComplete="new-password" />
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-2">
           <Label htmlFor="confirmPassword">Confirm new password</Label>
           <Input id="confirmPassword" name="confirmPassword" type="password" required minLength={8} autoComplete="new-password" />
         </div>

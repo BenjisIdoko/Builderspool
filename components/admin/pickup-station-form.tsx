@@ -56,11 +56,11 @@ function StationFields({
       {values && <input type="hidden" name="id" value={values.id} />}
       <input type="hidden" name="region" value={region} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`${idPrefix}-name`}>Station name</Label>
           <Input id={`${idPrefix}-name`} name="name" required minLength={3} maxLength={80} autoComplete="off" placeholder="e.g. Bwari Pickup Station" defaultValue={values?.name} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`${idPrefix}-region`}>Region</Label>
           <Select value={region} onValueChange={setRegion}>
             <SelectTrigger id={`${idPrefix}-region`} className="h-11 w-full">
@@ -76,17 +76,17 @@ function StationFields({
           </Select>
         </div>
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-address`}>Street address</Label>
         <Input id={`${idPrefix}-address`} name="address" required minLength={8} maxLength={200} autoComplete="off" placeholder="Shop or plot number, street, area, city" defaultValue={values?.address} />
         <p className="text-caption text-muted-foreground">Buyers see this and get a map link from it, so include a landmark if it helps.</p>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`${idPrefix}-lat`}>Latitude (optional)</Label>
           <Input id={`${idPrefix}-lat`} name="latitude" inputMode="decimal" autoComplete="off" placeholder="e.g. 9.2836" defaultValue={values?.latitude ?? ''} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`${idPrefix}-lng`}>Longitude (optional)</Label>
           <Input id={`${idPrefix}-lng`} name="longitude" inputMode="decimal" autoComplete="off" placeholder="e.g. 7.3839" defaultValue={values?.longitude ?? ''} />
         </div>

@@ -99,7 +99,7 @@ export default async function AdminEscrowPage({
       <div className="mb-6 flex flex-wrap gap-1">
         <Link href="/admin/escrow">
           <span
-            className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               !validQueue ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
             }`}
           >
@@ -109,7 +109,7 @@ export default async function AdminEscrowPage({
         {QUEUE_FILTERS.map((f) => (
           <Link key={f.value} href={`/admin/escrow?queue=${f.value}`}>
             <span
-              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 validQueue === f.value ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
               }`}
             >
@@ -156,7 +156,7 @@ export default async function AdminEscrowPage({
                   </TableCell>
                   <TableCell className="py-3 text-ink">
                     <div className="max-w-40 truncate">{allocation.bid.material.name}</div>
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-sm text-muted-foreground">
                       {allocation.quantityFilled} {allocation.bid.material.unit}
                     </div>
                   </TableCell>
@@ -165,7 +165,7 @@ export default async function AdminEscrowPage({
                   </TableCell>
                   <TableCell className="py-3">
                     {allocation.grnNumber ? (
-                      <div className="text-xs text-ink">{allocation.grnNumber}</div>
+                      <div className="text-sm text-ink">{allocation.grnNumber}</div>
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}
@@ -175,11 +175,11 @@ export default async function AdminEscrowPage({
                       {PAYOUT_LABEL[allocation.payoutStatus]}
                     </Badge>
                     {allocation.payoutStatus === 'ON_HOLD' && allocation.holdReason && (
-                      <div className="mt-1 text-xs text-danger">{allocation.holdReason}</div>
+                      <div className="mt-1 text-sm text-danger">{allocation.holdReason}</div>
                     )}
                   </TableCell>
                   <TableCell className="py-3 text-right">
-                    <div className="flex flex-wrap justify-end gap-1.5">
+                    <div className="flex flex-wrap justify-end gap-2">
                       {allocation.status !== 'CANCELLED' && !allocation.receivedAt && (
                         <ActionForm action={issueGrnAction}>
                           <input type="hidden" name="allocationId" value={allocation.id} />

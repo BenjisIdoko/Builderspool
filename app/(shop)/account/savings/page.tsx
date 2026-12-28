@@ -34,17 +34,17 @@ export default async function AccountSavingsPage() {
         <dl className="grid grid-cols-1 gap-4 border-b border-border p-5 sm:grid-cols-3">
           <div>
             <dt className="text-caption text-muted-foreground">{withdrawalsEnabled ? 'Available' : 'Savings credit'}</dt>
-            <dd className="text-xl font-semibold tabular-nums text-ink">{formatNaira(wallet.available)}</dd>
+            <dd className="text-heading-md font-semibold tabular-nums text-ink">{formatNaira(wallet.available)}</dd>
           </div>
           {withdrawalsEnabled ? (
             <>
               <div>
                 <dt className="text-caption text-muted-foreground">Withdrawal requested</dt>
-                <dd className="text-xl font-semibold tabular-nums text-ink">{formatNaira(wallet.withdrawalRequested)}</dd>
+                <dd className="text-heading-md font-semibold tabular-nums text-ink">{formatNaira(wallet.withdrawalRequested)}</dd>
               </div>
               <div>
                 <dt className="text-caption text-muted-foreground">Paid out so far</dt>
-                <dd className="text-xl font-semibold tabular-nums text-ink">{formatNaira(wallet.paidOut)}</dd>
+                <dd className="text-heading-md font-semibold tabular-nums text-ink">{formatNaira(wallet.paidOut)}</dd>
               </div>
             </>
           ) : (

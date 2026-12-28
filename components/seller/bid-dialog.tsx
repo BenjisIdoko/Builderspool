@@ -38,7 +38,7 @@ export function BidDialog({
           <Badge variant="outline" className="w-fit bg-pale-blue text-cyan-text border-cyan/30">
             Blind auction submission
           </Badge>
-          <DialogTitle className="text-lg">{cycle.material.name}</DialogTitle>
+          <DialogTitle className="text-heading-sm">{cycle.material.name}</DialogTitle>
           <p className="text-pretty text-sm text-slate">
             Consolidated pool:{' '}
             <span className="font-semibold text-ink">
@@ -49,11 +49,11 @@ export function BidDialog({
         </DialogHeader>
 
         <div className="rounded-lg bg-canvas p-4 shadow-[0_0_0_1px_var(--color-hairline)]">
-          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-ink">
+          <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
             <ShieldCheckIcon className="size-4 text-success" />
             Confidential blind auction guarantee
           </div>
-          <p className="text-xs leading-relaxed text-slate">
+          <p className="text-sm leading-relaxed text-slate">
             Other suppliers can&apos;t see your unit price or capacity. Awards are scored on price,
             performance, capacity, delivery, geography and responsiveness.
           </p>
@@ -66,7 +66,7 @@ export function BidDialog({
         >
           <input type="hidden" name="cycleId" value={cycle.id} />
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor={`unitPrice-${cycle.id}`}>Wholesale unit bid price (₦ per {cycle.material.unit})</Label>
             <Input
               id={`unitPrice-${cycle.id}`}
@@ -82,7 +82,7 @@ export function BidDialog({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label htmlFor={`quantityOffered-${cycle.id}`}>Offered supply quantity</Label>
               <Input
                 id={`quantityOffered-${cycle.id}`}
@@ -95,9 +95,9 @@ export function BidDialog({
                 value={quantity || ''}
                 onChange={(e) => setQuantity(Number(e.target.value))}
               />
-              <p className="text-xs text-muted-foreground">Can be partial capacity</p>
+              <p className="text-sm text-muted-foreground">Can be partial capacity</p>
             </div>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Label htmlFor={`estimatedDeliveryDays-${cycle.id}`}>Hub delivery lead time (days)</Label>
               <Input
                 id={`estimatedDeliveryDays-${cycle.id}`}
@@ -109,14 +109,14 @@ export function BidDialog({
                 required
                 defaultValue={cycle.myBid?.estimatedDeliveryDays}
               />
-              <p className="text-xs text-muted-foreground">Days to reach regional hub</p>
+              <p className="text-sm text-muted-foreground">Days to reach regional hub</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between border-t border-border pt-4">
             <div>
-              <div className="text-xs text-muted-foreground">Total bid value</div>
-              <div className="text-lg font-semibold tabular-nums text-ink">{formatNaira(totalBidValue)}</div>
+              <div className="text-sm text-muted-foreground">Total bid value</div>
+              <div className="text-heading-sm font-semibold tabular-nums text-ink">{formatNaira(totalBidValue)}</div>
             </div>
             <Button type="submit">{cycle.myBid ? 'Update bid' : 'Seal & submit bid'}</Button>
           </div>

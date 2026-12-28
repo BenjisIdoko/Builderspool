@@ -115,13 +115,13 @@ export default async function AdminSheetsPage() {
                           <Button type="submit" size="sm" variant="outline">Pay vendor</Button>
                         </ActionForm>
                       )}
-                      <ActionForm action={holdSheetFulfilmentAction} className="flex items-center gap-1.5">
+                      <ActionForm action={holdSheetFulfilmentAction} className="flex items-center gap-2">
                         <input type="hidden" name="id" value={f.id} />
                         {f.payoutStatus !== 'ON_HOLD' && <Input name="note" placeholder="Hold reason" aria-label="Hold reason" maxLength={200} className="h-8 w-32 px-2 text-caption" />}
                         <Button type="submit" size="sm" variant="ghost">{f.payoutStatus === 'ON_HOLD' ? 'Release hold' : 'Hold payout'}</Button>
                       </ActionForm>
                       {f.status === 'PENDING' && (
-                        <ActionForm action={failSheetFulfilmentAction} confirm={{ title: 'Mark this line as not supplied?', description: 'The line is sent back or refunded. It can’t be undone.', confirmLabel: 'Mark not supplied', destructive: true }} className="flex items-center gap-1.5">
+                        <ActionForm action={failSheetFulfilmentAction} confirm={{ title: 'Mark this line as not supplied?', description: 'The line is sent back or refunded. It can’t be undone.', confirmLabel: 'Mark not supplied', destructive: true }} className="flex items-center gap-2">
                           <input type="hidden" name="id" value={f.id} />
                           <Input name="reason" required placeholder="Why not supplied?" aria-label="Why the vendor did not supply this line" maxLength={300} className="h-8 w-36 px-2 text-caption" />
                           <Button type="submit" size="sm" variant="ghost">Not supplied</Button>

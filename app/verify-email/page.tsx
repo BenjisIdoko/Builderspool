@@ -42,7 +42,7 @@ export default async function VerifyEmailPage({
     return (
       <AuthSplitScreen headline="Verify your email.">
         <CheckCircleIcon className="mb-3 size-8 text-success" />
-        <h1 className="mb-1 text-2xl font-semibold tracking-tight text-ink">Email verified</h1>
+        <h1 className="mb-1 text-heading-lg font-semibold tracking-tight text-ink">Email verified</h1>
         <p className="mb-7 text-sm text-muted-foreground">Your email address is confirmed. Sign in to carry on.</p>
         <Link href={target.href} className="text-sm font-medium text-brand hover:underline">
           {target.label}
@@ -54,7 +54,7 @@ export default async function VerifyEmailPage({
   return (
     <AuthSplitScreen headline="Verify your email.">
       <XCircleIcon className="mb-3 size-8 text-danger" />
-      <h1 className="mb-1 text-2xl font-semibold tracking-tight text-ink">Couldn&apos;t verify</h1>
+      <h1 className="mb-1 text-heading-lg font-semibold tracking-tight text-ink">Couldn&apos;t verify</h1>
       <p className="mb-7 text-sm text-danger">{result.error}</p>
       <Link href="/" className="text-sm font-medium text-brand hover:underline">
         Back to BuildersPool

@@ -30,7 +30,7 @@ export function SellerAccountMenu({ name, isOwner }: { name: string; isOwner: bo
           <CaretDownIcon aria-hidden className="size-3.5 transition-transform duration-150 group-data-[state=open]:rotate-180" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60 p-1.5">
+      <DropdownMenuContent align="end" className="w-60 p-2">
         <div className="px-3 py-2">
           <div className="truncate text-sm font-semibold text-ink">{name}</div>
           <div className="text-caption text-muted-foreground">{isOwner ? 'Owner' : 'Staff'}</div>

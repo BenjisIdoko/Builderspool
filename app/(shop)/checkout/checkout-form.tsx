@@ -335,7 +335,7 @@ export function CheckoutForm({
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px]">
       <div className="flex flex-col">
-        <div className="mb-3.5 text-heading-sm text-ink">{areas.enabled ? '01 · Where are you?' : '01 · Region'}</div>
+        <div className="mb-4 text-heading-sm text-ink">{areas.enabled ? '01 · Where are you?' : '01 · Region'}</div>
         {areas.enabled ? (
           <div className="mb-10">
             <CheckoutLocalityPicker
@@ -370,7 +370,7 @@ export function CheckoutForm({
         </div>
         )}
 
-        <div className="mb-3.5 text-heading-sm text-ink">
+        <div className="mb-4 text-heading-sm text-ink">
           02 · Items (<AnimatedCount value={lines.length} />)
         </div>
         <CheckoutLineItems
@@ -383,7 +383,7 @@ export function CheckoutForm({
 
         {fulfillmentMethod === 'PICKUP' && center && (
           <>
-            <div className="mt-10 mb-3.5 text-heading-sm text-ink">03 · Collect your order</div>
+            <div className="mt-10 mb-4 text-heading-sm text-ink">03 · Collect your order</div>
             {regionCenters.length > 1 && (
               <div className="mb-4">
                 <PickupStationList centers={regionCenters} value={center.id} onChange={setPickedCenterId} label="Pickup station for this order" />
@@ -402,7 +402,7 @@ export function CheckoutForm({
 
         {fulfillmentMethod === 'DELIVERY' && (
           <>
-            <div className="mt-10 mb-3.5 text-heading-sm text-ink">03 · Delivery details</div>
+            <div className="mt-10 mb-4 text-heading-sm text-ink">03 · Delivery details</div>
             <div className="flex flex-col gap-8 rounded-card bg-surface p-5">
               {savedAddresses.length > 0 && (
                 <fieldset className="flex flex-col gap-3">
@@ -486,7 +486,7 @@ export function CheckoutForm({
                   </div>
                 )}
                 <div>
-                  <Label htmlFor="deliveryAddress" className="mb-1.5 text-body-sm font-medium text-ink">
+                  <Label htmlFor="deliveryAddress" className="mb-2 text-body-sm font-medium text-ink">
                     Site address
                   </Label>
                   <Textarea
@@ -499,7 +499,7 @@ export function CheckoutForm({
                   />
                 </div>
                 <div>
-                  <Label htmlFor="landmark" className="mb-1.5 text-body-sm font-medium text-ink">
+                  <Label htmlFor="landmark" className="mb-2 text-body-sm font-medium text-ink">
                     Nearest landmark <span className="font-normal text-muted-foreground">(optional)</span>
                   </Label>
                   <Input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. Opposite the filling station" />
@@ -510,7 +510,7 @@ export function CheckoutForm({
                 <legend className="mb-1 text-heading-sm text-ink">Contact on site</legend>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="deliveryContactName" className="mb-1.5 text-body-sm font-medium text-ink">
+                    <Label htmlFor="deliveryContactName" className="mb-2 text-body-sm font-medium text-ink">
                       Contact name
                     </Label>
                     <Input
@@ -522,7 +522,7 @@ export function CheckoutForm({
                     />
                   </div>
                   <div>
-                    <Label htmlFor="deliveryContactPhone" className="mb-1.5 text-body-sm font-medium text-ink">
+                    <Label htmlFor="deliveryContactPhone" className="mb-2 text-body-sm font-medium text-ink">
                       Contact phone
                     </Label>
                     <Input
@@ -543,14 +543,14 @@ export function CheckoutForm({
                 <legend className="mb-1 text-heading-sm text-ink">Timing and offloading</legend>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="neededBy" className="mb-1.5 text-body-sm font-medium text-ink">
+                    <Label htmlFor="neededBy" className="mb-2 text-body-sm font-medium text-ink">
                       Needed on site by <span className="font-normal text-muted-foreground">(optional)</span>
                     </Label>
                     <DatePicker id="neededBy" min={earliestDate} value={neededBy} onChange={setNeededBy} placeholder="Pick a date" />
                     <p className="mt-1 text-caption text-muted-foreground">Earliest: {formatYmd(earliestDate)}</p>
                   </div>
                   <div>
-                    <Label htmlFor="deliveryWindow" className="mb-1.5 text-body-sm font-medium text-ink">
+                    <Label htmlFor="deliveryWindow" className="mb-2 text-body-sm font-medium text-ink">
                       Preferred time of day <span className="font-normal text-muted-foreground">(optional)</span>
                     </Label>
                     <Select value={deliveryWindow || 'any'} onValueChange={(v) => setDeliveryWindow(v === 'any' ? '' : v)}>
@@ -569,7 +569,7 @@ export function CheckoutForm({
                   </div>
                 </div>
                 <div>
-                  <Label htmlFor="deliveryNotes" className="mb-1.5 text-body-sm font-medium text-ink">
+                  <Label htmlFor="deliveryNotes" className="mb-2 text-body-sm font-medium text-ink">
                     Offloading notes <span className="font-normal text-muted-foreground">(optional)</span>
                   </Label>
                   <Textarea
@@ -604,16 +604,16 @@ export function CheckoutForm({
           </div>
           {fulfillmentMethod === 'PICKUP' && center ? (
             <>
-              <div className="mt-1 text-lg font-semibold">{center.name}</div>
+              <div className="mt-1 text-heading-sm font-semibold">{center.name}</div>
             </>
           ) : (
-            <div className="mt-1 text-lg font-semibold">
+            <div className="mt-1 text-heading-sm font-semibold">
               {areas.enabled ? (zone ? zone.name : 'Choose your area') : `${region.charAt(0) + region.slice(1).toLowerCase()} region`}
             </div>
           )}
         </div>
 
-        <div className="mb-5 text-xl font-semibold text-ink">
+        <div className="mb-5 text-heading-md font-semibold text-ink">
           {lines.length} {lines.length === 1 ? 'item' : 'items'}
         </div>
 
@@ -650,7 +650,7 @@ export function CheckoutForm({
                   setMode(opt.value);
                   setItemModeOverrides({});
                 }}
-                className={`flex items-start gap-2.5 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`flex items-start gap-3 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ${
                   selected ? 'border-brand bg-info-soft' : 'border-input enabled:hover:border-brand'
                 }`}
               >
@@ -693,7 +693,7 @@ export function CheckoutForm({
                   selected ? 'border-brand bg-info-soft' : 'border-input enabled:hover:border-brand'
                 }`}
               >
-                <span className="flex items-start gap-2.5">
+                <span className="flex items-start gap-3">
                   <RadioDot selected={selected} className="mt-0.5" />
                   <span>
                     <span className="block font-semibold text-ink">{label}</span>
@@ -771,7 +771,7 @@ export function CheckoutForm({
                 key={method}
                 type="button"
                 onClick={() => setPaymentMethod(method)}
-                className={`flex items-center gap-2.5 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] ${
+                className={`flex items-center gap-3 rounded-md border p-3 text-left text-sm transition-[border-color,background-color,scale] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring active:not-disabled:scale-[0.98] ${
                   selected ? 'border-brand bg-info-soft' : 'border-input hover:border-brand'
                 }`}
               >
@@ -791,7 +791,7 @@ export function CheckoutForm({
                 applySavingsCredit ? 'border-brand bg-info-soft' : 'border-input hover:border-brand'
               }`}
             >
-              <span className="flex items-start gap-2.5">
+              <span className="flex items-start gap-3">
                 <input
                   type="checkbox"
                   checked={applySavingsCredit}
@@ -799,7 +799,7 @@ export function CheckoutForm({
                   className="mt-0.5 size-4 shrink-0 accent-brand"
                 />
                 <span>
-                  <span className="flex items-center gap-1.5 font-semibold text-ink">
+                  <span className="flex items-center gap-2 font-semibold text-ink">
                     <WalletIcon className="size-4 text-brand" />
                     Apply savings credit
                   </span>
@@ -820,7 +820,7 @@ export function CheckoutForm({
           Suppliers are paid only after we receive your goods.
         </p>
 
-        <div className="flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
+        <div className="flex flex-col gap-2 border-t border-border pt-4 text-sm">
           <div className="flex justify-between text-slate">
             <span>Materials subtotal</span>
             <AnimatedNaira value={subtotal} className="font-semibold text-ink" />
@@ -840,7 +840,7 @@ export function CheckoutForm({
               <span className="font-semibold tabular-nums">−{formatNaira(savingsDiscount)}</span>
             </div>
           )}
-          <div className="flex justify-between border-t border-border pt-2.5 text-base font-semibold text-ink">
+          <div className="flex justify-between border-t border-border pt-3 text-base font-semibold text-ink">
             <span>Order total</span>
             <AnimatedNaira value={total} />
           </div>

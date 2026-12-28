@@ -73,7 +73,7 @@ export function RfqBidForm({ sheetId, lines }: { sheetId: string; lines: RfqLine
                 </div>
               </div>
               <div className="w-full sm:w-40">
-                <label className="mb-1 block text-xs text-muted-foreground" htmlFor={`price-${l.id}`}>
+                <label className="mb-1 block text-sm text-muted-foreground" htmlFor={`price-${l.id}`}>
                   Your price each (₦)
                 </label>
                 <Input

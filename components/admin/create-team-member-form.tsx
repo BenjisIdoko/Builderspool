@@ -37,7 +37,7 @@ export function CreateTeamMemberForm() {
       <h2 className="text-heading-sm text-ink">Add a team member</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="member-role" className="mb-1.5 text-xs text-muted-foreground">
+          <Label htmlFor="member-role" className="mb-2 text-sm text-muted-foreground">
             Role
           </Label>
           <Select name="role" required>
@@ -54,19 +54,19 @@ export function CreateTeamMemberForm() {
           </Select>
         </div>
         <div>
-          <Label htmlFor="member-name" className="mb-1.5 text-xs text-muted-foreground">
+          <Label htmlFor="member-name" className="mb-2 text-sm text-muted-foreground">
             Name
           </Label>
           <Input id="member-name" name="name" required autoComplete="off" />
         </div>
         <div>
-          <Label htmlFor="member-email" className="mb-1.5 text-xs text-muted-foreground">
+          <Label htmlFor="member-email" className="mb-2 text-sm text-muted-foreground">
             Email
           </Label>
           <Input id="member-email" name="email" type="email" required autoComplete="off" />
         </div>
         <div>
-          <Label htmlFor="member-password" className="mb-1.5 text-xs text-muted-foreground">
+          <Label htmlFor="member-password" className="mb-2 text-sm text-muted-foreground">
             Starting password
           </Label>
           <Input id="member-password" name="password" type="text" minLength={8} required autoComplete="off" />

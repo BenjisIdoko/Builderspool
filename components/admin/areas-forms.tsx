@@ -79,7 +79,7 @@ export function AddZoneForm() {
       className="flex flex-wrap items-end gap-3"
     >
       <div className="min-w-60 flex-1">
-        <Label htmlFor="zone-name" className="mb-1.5 text-body-sm font-medium text-ink">
+        <Label htmlFor="zone-name" className="mb-2 text-body-sm font-medium text-ink">
           New zone
         </Label>
         <Input id="zone-name" name="name" required placeholder="e.g. AMAC – City Centre" autoComplete="off" />
@@ -154,7 +154,7 @@ export function AddLocalityForm({ lgas }: { lgas: { id: string; name: string }[]
       className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
     >
       <div>
-        <Label htmlFor="loc-lga" className="mb-1.5 text-body-sm font-medium text-ink">
+        <Label htmlFor="loc-lga" className="mb-2 text-body-sm font-medium text-ink">
           Area Council
         </Label>
         <Select name="lgaId" required>
@@ -171,13 +171,13 @@ export function AddLocalityForm({ lgas }: { lgas: { id: string; name: string }[]
         </Select>
       </div>
       <div>
-        <Label htmlFor="loc-name" className="mb-1.5 text-body-sm font-medium text-ink">
+        <Label htmlFor="loc-name" className="mb-2 text-body-sm font-medium text-ink">
           Locality
         </Label>
         <Input id="loc-name" name="name" required autoComplete="off" placeholder="e.g. Katampe" />
       </div>
       <div>
-        <Label htmlFor="loc-kind" className="mb-1.5 text-body-sm font-medium text-ink">
+        <Label htmlFor="loc-kind" className="mb-2 text-body-sm font-medium text-ink">
           Type
         </Label>
         <Select name="kind" defaultValue="DISTRICT">

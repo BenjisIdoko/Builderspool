@@ -112,7 +112,7 @@ export function ListingReviewView({
         ) : (
           <ul className="divide-y divide-hairline">
             {decided.map((row) => (
-              <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-body-sm">
+              <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-body-sm">
                 <span className="text-ink">
                   {row.material} <span className="text-slate">· {row.seller}</span>
                 </span>

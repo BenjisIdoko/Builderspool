@@ -72,7 +72,7 @@ export function CategoryMegaMenu({ menu }: { menu: CategoryMenuItem[] }) {
               <Link
                 href={`/catalog?category=${encodeURIComponent(active.name)}`}
                 onClick={() => setOpen(false)}
-                className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-orange-text outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-orange-text outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Shop all in {active.name}
                 <ArrowRightIcon aria-hidden className="size-4" />

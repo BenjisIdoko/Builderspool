@@ -74,8 +74,8 @@ export default async function AdminUsersPage({
       <div className="mb-10 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {ROLE_FILTERS.map((f) => (
           <div key={f.label} className="rounded-lg bg-card-alt p-4">
-            <div className="mb-1 text-xs text-muted-foreground">{f.label}</div>
-            <div className="text-xl font-semibold text-ink">{counts[f.countKey]}</div>
+            <div className="mb-1 text-sm text-muted-foreground">{f.label}</div>
+            <div className="text-heading-md font-semibold text-ink">{counts[f.countKey]}</div>
           </div>
         ))}
       </div>
@@ -87,7 +87,7 @@ export default async function AdminUsersPage({
             return (
               <Link key={f.label} href={urlFor({ role: f.value ?? '', page: 1 })}>
                 <span
-                  className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                     active ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
                   }`}
                 >
@@ -137,11 +137,11 @@ export default async function AdminUsersPage({
               {users.map((u) => (
                 <TableRow key={u.id}>
                   <TableCell className="py-3">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-3">
                       <Avatar name={u.name} className="size-8 shrink-0 text-xs" />
                       <div className="min-w-0">
                         <div className="max-w-44 truncate font-medium text-ink">{u.name}</div>
-                        <div className="max-w-44 truncate text-xs text-muted-foreground">{u.email}</div>
+                        <div className="max-w-44 truncate text-sm text-muted-foreground">{u.email}</div>
                       </div>
                     </div>
                   </TableCell>
@@ -165,16 +165,16 @@ export default async function AdminUsersPage({
                   <TableCell className="py-3 text-ink">{u.location ?? '—'}</TableCell>
                   <TableCell className="py-3 text-ink">
                     {u.role === 'SELLER' && u.sellerProfile ? (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <span className="font-semibold">{u.sellerProfile.trustScore.toFixed(0)}</span>
-                        <span className="text-xs text-muted-foreground">trust score</span>
+                        <span className="text-sm text-muted-foreground">trust score</span>
                       </div>
                     ) : u.role === 'BUYER' ? (
                       <span>
                         {u._count.orders} order{u._count.orders === 1 ? '' : 's'}
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                      <span className="flex items-center gap-2 text-muted-foreground">
                         <UserCircleIcon className="size-4" />
                         Ops account
                       </span>

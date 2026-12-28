@@ -118,7 +118,7 @@ export default async function AdminCycleDetailPage({ params }: { params: Promise
                       {bid.status.replace('_', ' ').toLowerCase()}
                     </Badge>
                     {bid.rejectionReason && (
-                      <div className="mt-1 text-xs text-muted-foreground">
+                      <div className="mt-1 text-sm text-muted-foreground">
                         {REJECTION_LABEL[bid.rejectionReason] ?? bid.rejectionReason}
                       </div>
                     )}
@@ -166,8 +166,8 @@ export default async function AdminCycleDetailPage({ params }: { params: Promise
                     <TableCell>
                       {allocation.grnNumber ? (
                         <>
-                          <div className="text-xs text-ink">{allocation.grnNumber}</div>
-                          <div className="text-xs text-muted-foreground">
+                          <div className="text-sm text-ink">{allocation.grnNumber}</div>
+                          <div className="text-sm text-muted-foreground">
                             {formatLagosDateTime(allocation.receivedAt!)}
                           </div>
                         </>
@@ -180,14 +180,14 @@ export default async function AdminCycleDetailPage({ params }: { params: Promise
                         {PAYOUT_STATUS_LABEL[allocation.payoutStatus]}
                       </Badge>
                       {allocation.payoutStatus === 'PAID' && allocation.payoutReference && (
-                        <div className="mt-1 text-xs text-muted-foreground">{allocation.payoutReference}</div>
+                        <div className="mt-1 text-sm text-muted-foreground">{allocation.payoutReference}</div>
                       )}
                       {allocation.payoutStatus === 'ON_HOLD' && allocation.holdReason && (
-                        <div className="mt-1 text-xs text-danger">{allocation.holdReason}</div>
+                        <div className="mt-1 text-sm text-danger">{allocation.holdReason}</div>
                       )}
                     </TableCell>
                     <TableCell>
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
                         {allocation.status !== 'CANCELLED' && !allocation.receivedAt && (
                           <ActionForm action={issueGrnAction}>
                             <input type="hidden" name="allocationId" value={allocation.id} />

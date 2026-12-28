@@ -44,7 +44,7 @@ export function MobileNav({
             <SheetClose asChild key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-slate transition-colors hover:bg-well hover:text-ink"
+                className="rounded-md px-3 py-3 text-sm font-medium text-slate transition-colors hover:bg-well hover:text-ink"
               >
                 {link.label}
               </Link>

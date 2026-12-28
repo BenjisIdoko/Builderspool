@@ -48,16 +48,16 @@ export function OrderTableRow({
     <TableRow>
       <TableCell className="py-3 font-semibold text-ink" title={orderId}>
         <span className="font-mono">{shortId}</span>
-        <div className="text-xs font-normal tabular-nums text-muted-foreground">
+        <div className="text-sm font-normal tabular-nums text-muted-foreground">
           {date} · {time}
         </div>
       </TableCell>
       <TableCell className="py-3 text-ink">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <Avatar name={buyerName} className="size-8 shrink-0 text-xs" />
           <div className="min-w-0">
             <div className="max-w-40 truncate font-medium">{buyerName}</div>
-            <div className="max-w-40 truncate text-xs text-muted-foreground">{buyerEmail}</div>
+            <div className="max-w-40 truncate text-sm text-muted-foreground">{buyerEmail}</div>
             {expanded && (
               <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-slate">
                 <span>{itemCount} item{itemCount === 1 ? '' : 's'}</span>

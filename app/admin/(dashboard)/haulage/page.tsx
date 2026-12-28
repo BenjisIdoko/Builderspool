@@ -86,7 +86,7 @@ export default async function AdminHaulagePage({
       <div className="mb-6 flex flex-wrap gap-1">
         <Link href="/admin/haulage">
           <span
-            className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               !validStatus ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
             }`}
           >
@@ -96,7 +96,7 @@ export default async function AdminHaulagePage({
         {STATUS_FILTERS.map((s) => (
           <Link key={s} href={`/admin/haulage?status=${s}`}>
             <span
-              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 validStatus === s ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
               }`}
             >
@@ -132,7 +132,7 @@ export default async function AdminHaulagePage({
                       <Link data-row-action href={`/admin/orders/${dispatch.orderItem.orderId}`} className="font-semibold hover:underline">
                         #{dispatch.orderItem.orderId.slice(-6).toUpperCase()}
                       </Link>
-                      <div className="text-xs text-muted-foreground">{dispatch.orderItem.material.name}</div>
+                      <div className="text-sm text-muted-foreground">{dispatch.orderItem.material.name}</div>
                     </TableCell>
                     <TableCell className="py-3 text-ink">
                       {dispatch.orderItem.order.buyer.businessName ?? dispatch.orderItem.order.buyer.name}
@@ -142,7 +142,7 @@ export default async function AdminHaulagePage({
                           (pickup items never get one), so this is the driver's
                           actual destination, not just a region. */}
                       {dispatch.orderItem.order.deliveryAddress && (
-                        <div className="mt-0.5 max-w-52 truncate text-xs text-muted-foreground" title={dispatch.orderItem.order.deliveryAddress}>
+                        <div className="mt-0.5 max-w-52 truncate text-sm text-muted-foreground" title={dispatch.orderItem.order.deliveryAddress}>
                           {dispatch.orderItem.order.deliveryAddress}
                         </div>
                       )}
@@ -154,7 +154,7 @@ export default async function AdminHaulagePage({
                             {dispatch.vehicle.type} · {dispatch.vehicle.plateNumber}
                           </div>
                           {dispatch.vehicle.driver && (
-                            <div className="text-xs text-muted-foreground">{dispatch.vehicle.driver.name}</div>
+                            <div className="text-sm text-muted-foreground">{dispatch.vehicle.driver.name}</div>
                           )}
                         </>
                       ) : (
@@ -162,14 +162,14 @@ export default async function AdminHaulagePage({
                       )}
                     </TableCell>
                     <TableCell className="py-3">
-                      <ActionForm action={updateDispatchLocationAction} className="flex items-center gap-1.5">
+                      <ActionForm action={updateDispatchLocationAction} className="flex items-center gap-2">
                         <input type="hidden" name="dispatchId" value={dispatch.id} />
                         <MapPinIcon className="size-3.5 shrink-0 text-muted-foreground" />
                         <Input
                           name="location"
                           defaultValue={dispatch.currentLocation ?? ''}
                           placeholder="Not logged"
-                          className="h-8 w-40 text-xs no-zoom"
+                          className="h-8 w-40 text-sm no-zoom"
                           disabled={dispatch.status === 'CANCELLED' || dispatch.status === 'DELIVERED'}
                         />
                         {dispatch.status !== 'CANCELLED' && dispatch.status !== 'DELIVERED' && (
@@ -185,7 +185,7 @@ export default async function AdminHaulagePage({
                       </Badge>
                     </TableCell>
                     <TableCell className="py-3 text-right">
-                      <div className="flex justify-end gap-1.5">
+                      <div className="flex justify-end gap-2">
                         {next && (
                           <ActionForm action={advanceDispatchAction}>
                             <input type="hidden" name="dispatchId" value={dispatch.id} />

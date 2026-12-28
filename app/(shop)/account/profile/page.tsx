@@ -20,23 +20,23 @@ export default async function AccountProfilePage() {
           Your details
         </h2>
         <ActionForm action={updateBuyerProfile} successMessage="Saved." className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5 sm:col-span-2">
+          <div className="flex flex-col gap-2 sm:col-span-2">
             <Label htmlFor="email">Email</Label>
             <Input id="email" value={buyer.email} disabled />
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="name">Name</Label>
             <Input id="name" name="name" required autoComplete="name" defaultValue={buyer.name} />
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="phone">Phone</Label>
             <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" defaultValue={buyer.phone ?? ''} />
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="businessName">Business name</Label>
             <Input id="businessName" name="businessName" autoComplete="organization" defaultValue={buyer.businessName ?? ''} />
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="location">Job site or delivery location</Label>
             <Input id="location" name="location" autoComplete="street-address" defaultValue={buyer.location ?? ''} />
           </div>

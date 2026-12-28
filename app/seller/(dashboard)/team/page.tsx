@@ -47,7 +47,7 @@ export default async function SellerTeamPage() {
                     <span className="truncate text-sm font-medium text-ink">{m.user.name}</span>
                     {m.user.passwordHash ? <Badge variant="success">Active</Badge> : <Badge variant="warning">Invite not used yet</Badge>}
                   </div>
-                  <div className="truncate text-xs text-muted-foreground">{m.user.email}</div>
+                  <div className="truncate text-sm text-muted-foreground">{m.user.email}</div>
                 </div>
                 <StaffActions staffUserId={m.user.id} name={m.user.name} invitePending={!m.user.passwordHash} />
               </li>

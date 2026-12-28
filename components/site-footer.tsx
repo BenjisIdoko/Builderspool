@@ -21,7 +21,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="col-span-6 md:col-span-4 lg:col-span-2">
-          <div className="mb-2.5 text-label text-white/60 uppercase">Buy</div>
+          <div className="mb-3 text-label text-white/60 uppercase">Buy</div>
           <div className="flex flex-col items-start text-sm">
             <Link href="/catalog" className="text-white/85 inline-flex min-h-11 items-center rounded-sm outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 lg:min-h-8">
               Browse materials
@@ -35,7 +35,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="col-span-6 md:col-span-4 lg:col-span-2">
-          <div className="mb-2.5 text-label text-white/60 uppercase">Sell</div>
+          <div className="mb-3 text-label text-white/60 uppercase">Sell</div>
           <div className="flex flex-col items-start text-sm">
             <Link href="/seller/signup" className="text-white/85 inline-flex min-h-11 items-center rounded-sm outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 lg:min-h-8">
               Become a supplier
@@ -46,7 +46,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="col-span-12 md:col-span-4 lg:col-span-3">
-          <div className="mb-2.5 text-label text-white/60 uppercase">
+          <div className="mb-3 text-label text-white/60 uppercase">
             Contact
           </div>
           <div className="flex flex-col items-start text-sm">
@@ -59,7 +59,7 @@ export function SiteFooter() {
             <a href="mailto:info@builderspool.net" className="text-white/85 inline-flex min-h-11 items-center rounded-sm outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 lg:min-h-8">
               info@builderspool.net
             </a>
-            <span className="mt-1.5 text-white/60">Monday to Saturday, 8am – 6pm</span>
+            <span className="mt-2 text-white/60">Monday to Saturday, 8am – 6pm</span>
           </div>
         </div>
       </div>

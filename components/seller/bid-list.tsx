@@ -38,15 +38,15 @@ export function SellerBidList({ bids }: { bids: SellerBid[] }) {
               </Badge>
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-muted-foreground">
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-2">
                 <StackIcon className="size-3.5" />
                 {formatQuantity(bid.quantityOffered, bid.material.unit)}
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-2">
                 <TruckIcon className="size-3.5" />
                 {bid.estimatedDeliveryDays}-day delivery
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-2">
                 <ClockIcon className="size-3.5" />
                 {formatLagosDateTime(bid.submittedAt)}
               </span>

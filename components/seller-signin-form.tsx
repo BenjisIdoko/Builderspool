@@ -32,7 +32,7 @@ export function SellerSignInForm() {
 
   return (
     <>
-      <h1 className="mb-7 text-2xl font-semibold tracking-tight text-ink">Seller login</h1>
+      <h1 className="mb-7 text-heading-lg font-semibold tracking-tight text-ink">Seller login</h1>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>

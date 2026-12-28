@@ -41,7 +41,7 @@ function NotificationRow({ n }: { n: BuyerNotification }) {
     <Link
       href={n.link ?? '/account/notifications'}
       onClick={handleClick}
-      className={`flex w-full items-start gap-2.5 border-b border-border px-3.5 py-3 text-left outline-none transition-colors duration-150 last:border-0 hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+      className={`flex w-full items-start gap-3 border-b border-border px-4 py-3 text-left outline-none transition-colors duration-150 last:border-0 hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
         n.read ? '' : 'bg-info-soft/40'
       }`}
     >
@@ -49,7 +49,7 @@ function NotificationRow({ n }: { n: BuyerNotification }) {
         <Icon className="size-3.5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-2">
           <span className="text-sm font-semibold text-ink">{n.title}</span>
           {!n.read && (
             <>
@@ -93,7 +93,7 @@ export function BuyerNotificationBell({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80 p-0">
-        <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <span className="text-sm font-semibold text-ink">Notifications</span>
           {unreadCount > 0 && (
             <form action={markAllBuyerNotificationsReadAction}>
@@ -125,7 +125,7 @@ export function BuyerNotificationBell({
 
         <Link
           href="/account/notifications"
-          className="block border-t border-border px-3.5 py-3 text-center text-sm font-medium text-brand outline-none hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="block border-t border-border px-4 py-3 text-center text-sm font-medium text-brand outline-none hover:bg-well focus-visible:bg-well focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           View all notifications →
         </Link>

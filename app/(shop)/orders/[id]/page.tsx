@@ -145,7 +145,7 @@ export default async function OrderConfirmationPage({
               </span>
               {order.status === 'PENDING_PAYMENT' && ' — payment is still outstanding.'}
             </p>
-            <p className="mt-1 flex items-center gap-1.5 text-xs tabular-nums text-muted-foreground">
+            <p className="mt-1 flex items-center gap-2 text-sm tabular-nums text-muted-foreground">
               <ClockIcon className="size-3.5" />
               {elapsed} since order placed
             </p>
@@ -166,7 +166,7 @@ export default async function OrderConfirmationPage({
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {center && (
           <div className="rounded-lg bg-surface p-5">
-            <div className="mb-1.5 text-xs font-semibold text-muted-foreground uppercase">From</div>
+            <div className="mb-2 text-xs font-semibold text-muted-foreground uppercase">From</div>
             <div className="flex items-start gap-2">
               {isPickup ? (
                 <StorefrontIcon className="mt-0.5 size-4 shrink-0 text-brand" />
@@ -181,7 +181,7 @@ export default async function OrderConfirmationPage({
           </div>
         )}
         <div className="rounded-lg bg-surface p-5">
-          <div className="mb-1.5 text-xs font-semibold text-muted-foreground uppercase">
+          <div className="mb-2 text-xs font-semibold text-muted-foreground uppercase">
             {isPickup ? 'Pickup for' : 'Ship to'}
           </div>
           <div className="text-sm font-semibold text-ink">{buyer.businessName ?? buyer.name}</div>
@@ -205,12 +205,12 @@ export default async function OrderConfirmationPage({
       <div className="mb-8 rounded-lg bg-surface p-5">
         <div className="mb-3 text-xs font-semibold text-muted-foreground uppercase">Contact</div>
         <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
-          <span className="flex items-center gap-1.5 text-ink">
+          <span className="flex items-center gap-2 text-ink">
             <EnvelopeSimpleIcon className="size-4 text-slate" />
             {buyer.email}
           </span>
           {buyer.phone && (
-            <span className="flex items-center gap-1.5 text-ink">
+            <span className="flex items-center gap-2 text-ink">
               <PhoneIcon className="size-4 text-slate" />
               {buyer.phone}
             </span>
@@ -218,13 +218,13 @@ export default async function OrderConfirmationPage({
         </div>
         {(order.deliveryContactName || order.deliveryContactPhone) && (
           <div className="mt-4 border-t border-border pt-4">
-            <div className="mb-1.5 text-xs font-semibold text-muted-foreground uppercase">
+            <div className="mb-2 text-xs font-semibold text-muted-foreground uppercase">
               Site contact for this delivery
             </div>
             <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm">
               {order.deliveryContactName && <span className="text-ink">{order.deliveryContactName}</span>}
               {order.deliveryContactPhone && (
-                <span className="flex items-center gap-1.5 text-ink">
+                <span className="flex items-center gap-2 text-ink">
                   <PhoneIcon className="size-4 text-slate" />
                   {order.deliveryContactPhone}
                 </span>
@@ -233,7 +233,7 @@ export default async function OrderConfirmationPage({
           </div>
         )}
         {(order.deliveryWindow || order.deliveryNotes) && (
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-border pt-4 text-sm">
+          <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 text-sm">
             {order.deliveryWindow && (
               <div>
                 <span className="font-semibold text-ink">Preferred window: </span>
@@ -305,7 +305,7 @@ export default async function OrderConfirmationPage({
               <div key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm">
                 <div className="min-w-0">
                   <div className="truncate font-medium text-ink">{item.material.name}</div>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <SteeringWheelIcon className="size-3.5" />
                     {item.dispatch!.vehicle?.type ?? 'Vehicle to be assigned'}
                     {item.dispatch!.currentLocation && ` · ${item.dispatch!.currentLocation}`}
@@ -374,7 +374,7 @@ export default async function OrderConfirmationPage({
             );
           })}
         </div>
-        <div className="flex flex-col gap-1.5 border-t border-border px-5 py-4 text-sm">
+        <div className="flex flex-col gap-2 border-t border-border px-5 py-4 text-sm">
           <div className="flex justify-between text-slate">
             <span>Subtotal</span>
             <span className="font-semibold tabular-nums">{formatNaira(subtotal)}</span>

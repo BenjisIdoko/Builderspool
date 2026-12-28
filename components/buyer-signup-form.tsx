@@ -32,7 +32,7 @@ export function BuyerSignUpForm() {
 
   return (
     <>
-      <h1 className="mb-7 text-2xl font-semibold tracking-tight text-ink">Create your account</h1>
+      <h1 className="mb-7 text-heading-lg font-semibold tracking-tight text-ink">Create your account</h1>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
@@ -52,7 +52,7 @@ export function BuyerSignUpForm() {
             Password
           </Label>
           <PasswordInput className={AUTH_INPUT} id="password" name="password" required autoComplete="new-password" minLength={8} aria-describedby="password-hint" />
-          <p id="password-hint" className="mt-1.5 text-sm text-muted-foreground">At least 8 characters.</p>
+          <p id="password-hint" className="mt-2 text-sm text-muted-foreground">At least 8 characters.</p>
         </div>
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
 

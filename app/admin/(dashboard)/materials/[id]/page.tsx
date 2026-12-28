@@ -22,14 +22,14 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20 [&>*]:max-w-3xl">
       <Link
         href="/admin/materials"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-ink"
+        className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-ink"
       >
         <ArrowLeftIcon className="size-3.5" />
         Catalog materials
       </Link>
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="mb-1 text-xs text-muted-foreground">{material.category}</div>
+          <div className="mb-1 text-sm text-muted-foreground">{material.category}</div>
           <h1 className="text-heading-lg text-ink">{material.name}</h1>
         </div>
         <ActionForm
@@ -42,7 +42,7 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
         >
           <input type="hidden" name="id" value={material.id} />
           <input type="hidden" name="retired" value={(!material.retired).toString()} />
-          <Button type="submit" variant="outline" size="sm" className="gap-1.5">
+          <Button type="submit" variant="outline" size="sm" className="gap-2">
             {material.retired ? (
               <>
                 <ArrowCounterClockwiseIcon className="size-3.5" />
@@ -64,7 +64,7 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
       </p>
 
       {material.retired && (
-        <div className="mb-6 flex items-center gap-2 rounded-lg border border-border bg-well px-4 py-2.5 text-sm text-slate">
+        <div className="mb-6 flex items-center gap-2 rounded-lg border border-border bg-well px-4 py-3 text-sm text-slate">
           <ArchiveIcon className="size-4 shrink-0" />
           Retired — off the live buyer catalog. Kept on record for its order/bid history rather than
           deleted. Restore it above to make it purchasable again.
@@ -72,7 +72,7 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
       )}
 
       {material.needsPriceReview && (
-        <div className="mb-6 flex items-center gap-2 rounded-lg border border-warning bg-warning-soft px-4 py-2.5 text-sm text-warning-text">
+        <div className="mb-6 flex items-center gap-2 rounded-lg border border-warning bg-warning-soft px-4 py-3 text-sm text-warning-text">
           <WarningIcon className="size-4 shrink-0" />
           Imported from the catalogue reference library with no researched price — this is a ₦
           {material.catalogPrice} placeholder. Set a real price below to publish it properly.
@@ -86,7 +86,7 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
           <h2 className="mb-4 text-label text-slate uppercase">Pricing &amp; availability</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="catalogPrice" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="catalogPrice" className="mb-2 text-sm text-muted-foreground">
                 Catalog price (₦)
               </Label>
               <Input
@@ -100,7 +100,7 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
               />
             </div>
             <div>
-              <Label htmlFor="sourcingScope" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="sourcingScope" className="mb-2 text-sm text-muted-foreground">
                 Sourcing scope
               </Label>
               <Select name="sourcingScope" defaultValue={material.sourcingScope}>
@@ -120,31 +120,31 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
           <h2 className="mb-4 text-label text-slate uppercase">Specification</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="grade" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="grade" className="mb-2 text-sm text-muted-foreground">
                 Grade
               </Label>
               <Input id="grade" name="grade" defaultValue={material.grade ?? ''} placeholder="e.g. Grade 60" />
             </div>
             <div>
-              <Label htmlFor="standard" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="standard" className="mb-2 text-sm text-muted-foreground">
                 Standard
               </Label>
               <Input id="standard" name="standard" defaultValue={material.standard ?? ''} placeholder="e.g. NIS 117" />
             </div>
             <div>
-              <Label htmlFor="dimensions" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="dimensions" className="mb-2 text-sm text-muted-foreground">
                 Dimensions
               </Label>
               <Input id="dimensions" name="dimensions" defaultValue={material.dimensions ?? ''} placeholder="e.g. 12mm x 12m" />
             </div>
             <div>
-              <Label htmlFor="weight" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="weight" className="mb-2 text-sm text-muted-foreground">
                 Weight
               </Label>
               <Input id="weight" name="weight" defaultValue={material.weight ?? ''} placeholder="e.g. 50kg" />
             </div>
             <div className="sm:col-span-2">
-              <Label htmlFor="spec" className="mb-1.5 text-xs text-muted-foreground">
+              <Label htmlFor="spec" className="mb-2 text-sm text-muted-foreground">
                 Free-text spec
               </Label>
               <Input id="spec" name="spec" defaultValue={material.spec ?? ''} placeholder="Additional notes" />
@@ -154,7 +154,7 @@ export default async function AdminMaterialEditPage({ params }: { params: Promis
 
         <div className="rounded-lg bg-card-alt p-6">
           <h2 className="mb-4 text-label text-slate uppercase">Image</h2>
-          <Label htmlFor="imageUrl" className="mb-1.5 text-xs text-muted-foreground">
+          <Label htmlFor="imageUrl" className="mb-2 text-sm text-muted-foreground">
             Image URL
           </Label>
           <Input id="imageUrl" name="imageUrl" defaultValue={material.imageUrl ?? ''} placeholder="https://…" />

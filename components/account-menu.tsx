@@ -25,14 +25,14 @@ export function AccountMenu({ firstName }: { firstName: string }) {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="group hidden min-h-11 items-center gap-1.5 rounded-md px-2 text-base font-medium text-text-storefront outline-none transition-colors duration-150 hover:text-orange-text focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-well md:inline-flex"
+          className="group hidden min-h-11 items-center gap-2 rounded-md px-2 text-base font-medium text-text-storefront outline-none transition-colors duration-150 hover:text-orange-text focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-well md:inline-flex"
         >
           <UserIcon aria-hidden className="size-5" />
           Hi, {firstName}
           <CaretDownIcon aria-hidden className="size-3.5 transition-transform duration-150 group-data-[state=open]:rotate-180" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60 p-1.5">
+      <DropdownMenuContent align="end" className="w-60 p-2">
         {LINKS.map(({ href, label, icon: Icon }) => (
           <DropdownMenuItem key={href} asChild className="min-h-11 px-3 text-base">
             <Link href={href}>

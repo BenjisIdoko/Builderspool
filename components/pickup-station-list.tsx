@@ -22,7 +22,7 @@ export function PickupStationList({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-col gap-2.5">
+    <div role="radiogroup" aria-label={label} className="flex flex-col gap-3">
       {centers.map((c) => {
         const selected = c.id === value;
         return (
@@ -43,7 +43,7 @@ export function PickupStationList({
               />
               <span className="min-w-0 flex-1">
                 <span className="block text-pretty text-sm font-semibold text-ink">{c.name}</span>
-                <span className="mt-0.5 flex items-start gap-1.5 text-pretty text-sm text-muted-foreground">
+                <span className="mt-0.5 flex items-start gap-2 text-pretty text-sm text-muted-foreground">
                   <MapPinIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />
                   {c.address}
                 </span>

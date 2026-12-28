@@ -96,7 +96,7 @@ export default async function SellerDashboardPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
-      <div className="mb-2.5 flex flex-wrap items-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center gap-2">
         {tiersOn ? (
           <Link href="/seller/kyc" className="-my-2 inline-flex items-center rounded-full py-2 outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Badge variant="outline" className={pillClass(profile!.suspendedAt || profile!.kycStatus === 'SUSPENDED' ? 'danger' : 'info')}>
@@ -169,7 +169,7 @@ export default async function SellerDashboardPage() {
       {!showChecklist && !tiersOn && profile!.kycStatus !== 'APPROVED' && (
         <Link
           href="/seller/kyc"
-          className={`mb-8 flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm transition-colors ${
+          className={`mb-8 flex items-center gap-3 rounded-lg border px-4 py-3 text-sm transition-colors ${
             profile!.kycStatus === 'PENDING'
               ? 'border-warning/40 bg-warning-soft/60 text-warning-text hover:bg-warning-soft'
               : 'border-danger/40 bg-danger-soft/60 text-danger hover:bg-danger-soft'
@@ -191,7 +191,7 @@ export default async function SellerDashboardPage() {
         </Link>
       )}
 
-      <div className="mb-8 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {kpiCards.map((kpi) => (
           <KpiCard key={kpi.label} {...kpi} />
         ))}
@@ -213,14 +213,14 @@ export default async function SellerDashboardPage() {
             <>
             <div className="flex flex-col gap-2 md:hidden">
               {allocations.slice(0, 6).map((a) => (
-                <div key={a.id} className="rounded-card bg-card-alt px-3.5 py-3">
+                <div key={a.id} className="rounded-card bg-card-alt px-4 py-3">
                   <div className="mb-1 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-ink">#{a.id.slice(-6).toUpperCase()}</span>
+                    <span className="text-sm font-semibold text-ink">#{a.id.slice(-6).toUpperCase()}</span>
                     <Badge variant="outline" className={pillClass(payoutStatusTone(a.payoutStatus))}>
                       {PAYOUT_LABEL[a.payoutStatus]}
                     </Badge>
                   </div>
-                  <div className="truncate text-xs text-slate">
+                  <div className="truncate text-sm text-slate">
                     {a.bid.material.name} · {formatQuantity(a.quantityFilled, a.bid.material.unit)}
                   </div>
                   <div className="text-sm font-semibold tabular-nums text-ink">
@@ -249,7 +249,7 @@ export default async function SellerDashboardPage() {
                       </TableCell>
                       <TableCell className="py-3 text-ink">
                         <div className="max-w-40 truncate">{a.bid.material.name}</div>
-                        <div className="text-xs text-muted-foreground">
+                        <div className="text-sm text-muted-foreground">
                           {formatQuantity(a.quantityFilled, a.bid.material.unit)}
                         </div>
                       </TableCell>
@@ -303,14 +303,14 @@ export default async function SellerDashboardPage() {
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {cycles.map((cycle) => (
             <div key={cycle.id} className="flex flex-col rounded-card bg-card-alt p-5">
               <div className="mb-3 flex items-baseline justify-between gap-2">
-                <span className="text-xs font-semibold text-slate">
+                <span className="text-sm font-semibold text-slate">
                   {cycle.region ?? 'National'}
                 </span>
-                <span className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+                <span className="flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
                   <ClockIcon className="size-3" />
                   {cycle.canBid
                     ? `Bids close ${formatLagosClock(cycle.bidsCloseAt)}`
@@ -321,9 +321,9 @@ export default async function SellerDashboardPage() {
               </div>
 
               <div className="mb-0.5 text-base font-semibold text-ink">{cycle.material.name}</div>
-              <div className="mb-3.5 text-xs text-muted-foreground">{cycle.material.category}</div>
+              <div className="mb-4 text-sm text-muted-foreground">{cycle.material.category}</div>
               {cycle.material.spec && (
-                <div className="mb-4 text-xs leading-relaxed text-slate">{cycle.material.spec}</div>
+                <div className="mb-4 text-sm leading-relaxed text-slate">{cycle.material.spec}</div>
               )}
 
               <div className="mb-1 flex justify-between text-sm">
@@ -334,7 +334,7 @@ export default async function SellerDashboardPage() {
               </div>
 
               {cycle.myBid && (
-                <div className="mt-3 flex items-start gap-1.5 rounded-md bg-well px-3 py-2.5 text-xs tabular-nums text-ink">
+                <div className="mt-3 flex items-start gap-2 rounded-md bg-well px-3 py-3 text-sm tabular-nums text-ink">
                   <CheckCircleIcon className="mt-0.5 size-3.5 shrink-0 text-brand" />
                   <span>
                     Your bid: <span className="font-semibold">{formatNaira(cycle.myBid.unitPrice)}</span> for{' '}
@@ -349,7 +349,7 @@ export default async function SellerDashboardPage() {
                 {cycle.canBid ? (
                   <BidDialog cycle={cycle} />
                 ) : (
-                  <p className="text-pretty text-xs text-muted-foreground">
+                  <p className="text-pretty text-sm text-muted-foreground">
                     Still collecting demand. Blind bidding opens when the pool closes
                     {cycle.poolClosesAt
                       ? ` at ${formatLagosClock(cycle.poolClosesAt)}`

@@ -36,13 +36,13 @@ export function AddStaffForm() {
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="staff-name" className="mb-1.5">
+          <Label htmlFor="staff-name" className="mb-2">
             Name
           </Label>
           <Input id="staff-name" name="name" required autoComplete="off" />
         </div>
         <div>
-          <Label htmlFor="staff-email" className="mb-1.5">
+          <Label htmlFor="staff-email" className="mb-2">
             Email
           </Label>
           <Input id="staff-email" name="email" type="email" required autoComplete="off" />

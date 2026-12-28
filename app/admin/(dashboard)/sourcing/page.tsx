@@ -69,7 +69,7 @@ export default async function AdminSourcingPage() {
         ) : (
           <ul className="divide-y divide-hairline">
             {closed.map((row) => (
-              <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+              <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
                 <span className="text-ink">
                   {row.orderItem.material.name} · {formatQuantity(row.quantity, row.orderItem.material.unit)}
                   {row.note && <span className="text-slate"> · {row.note}</span>}

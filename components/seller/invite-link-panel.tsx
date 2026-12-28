@@ -38,7 +38,7 @@ export function InviteLinkPanel({ name, inviteUrl, onDismiss }: { name: string; 
           className="h-11 min-w-0 flex-1 rounded-md border border-input bg-surface px-3 font-mono text-caption no-zoom text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={`Invite link for ${name}`}
         />
-        <Button type="button" variant="outline" onClick={copy} className="shrink-0 gap-1.5">
+        <Button type="button" variant="outline" onClick={copy} className="shrink-0 gap-2">
           {copied ? <CheckIcon aria-hidden className="size-4" /> : <CopyIcon aria-hidden className="size-4" />}
           {copied ? 'Copied' : 'Copy link'}
         </Button>

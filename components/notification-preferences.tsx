@@ -47,7 +47,7 @@ export function NotificationPreferences({ action, values, phone, phoneHref, smsE
         </label>
       ))}
       {phoneHere && (
-        <div className="mt-1 flex max-w-xs flex-col gap-1.5">
+        <div className="mt-1 flex max-w-xs flex-col gap-2">
           <Label htmlFor="notify-phone" className="text-sm font-semibold text-ink">
             Phone number for text messages
           </Label>

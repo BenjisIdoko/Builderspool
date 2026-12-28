@@ -25,7 +25,7 @@ export function ContactBankForm({
   return (
     <div className="flex flex-col gap-6">
       <ActionForm action={phoneAction} successMessage="Phone number saved." className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="flex flex-col gap-1.5 sm:w-72">
+        <div className="flex flex-col gap-2 sm:w-72">
           <Label htmlFor="phone">Phone number</Label>
           <Input id="phone" name="phone" type="tel" defaultValue={phone ?? ''} required autoComplete="tel" disabled={!canEdit} />
         </div>
@@ -35,29 +35,29 @@ export function ContactBankForm({
       {bank ? (
         <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <dt className="mb-1 text-xs text-muted-foreground">Bank</dt>
+            <dt className="mb-1 text-sm text-muted-foreground">Bank</dt>
             <dd className="text-sm font-semibold text-ink">{bank.bankName}</dd>
           </div>
           <div>
-            <dt className="mb-1 text-xs text-muted-foreground">Account number</dt>
+            <dt className="mb-1 text-sm text-muted-foreground">Account number</dt>
             <dd className="font-mono text-sm font-semibold text-ink">{`•••• ${bank.accountNumber.slice(-4)}`}</dd>
           </div>
           <div>
-            <dt className="mb-1 text-xs text-muted-foreground">Account name</dt>
+            <dt className="mb-1 text-sm text-muted-foreground">Account name</dt>
             <dd className="text-sm font-semibold text-ink">{bank.accountName}</dd>
           </div>
         </dl>
       ) : canEdit ? (
         <ActionForm action={bankAction} successMessage="Bank details saved." className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="bankName">Bank</Label>
             <Input id="bankName" name="bankName" required />
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="bankAccountNumber">Account number</Label>
             <Input id="bankAccountNumber" name="bankAccountNumber" inputMode="numeric" required maxLength={10} minLength={10} />
           </div>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <Label htmlFor="bankAccountName">Account name</Label>
             <Input id="bankAccountName" name="bankAccountName" required />
           </div>

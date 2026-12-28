@@ -117,7 +117,7 @@ export default async function AdminVerificationPage({
       <div className="mb-6 flex flex-wrap gap-1">
         <Link href="/admin/verification">
           <span
-            className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               !validStatus ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
             }`}
           >
@@ -127,7 +127,7 @@ export default async function AdminVerificationPage({
         {STATUS_FILTERS.map((s) => (
           <Link key={s} href={`/admin/verification?status=${s}`}>
             <span
-              className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                 validStatus === s ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
               }`}
             >
@@ -159,13 +159,13 @@ export default async function AdminVerificationPage({
                 return (
                   <TableRow key={seller.id}>
                     <TableCell className="py-3">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-3">
                         <Avatar name={seller.name} className="size-8 shrink-0 text-xs" />
                         <div className="min-w-0">
                           <div className="max-w-48 truncate font-medium text-ink">
                             {seller.businessName ?? seller.name}
                           </div>
-                          <div className="max-w-48 truncate text-xs text-muted-foreground">{seller.email}</div>
+                          <div className="max-w-48 truncate text-sm text-muted-foreground">{seller.email}</div>
                         </div>
                       </div>
                     </TableCell>

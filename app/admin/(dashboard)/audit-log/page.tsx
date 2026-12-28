@@ -60,7 +60,7 @@ export default async function AdminAuditLogPage({
           {[{ value: '', label: 'All' }, ...types.map((t) => ({ value: t.entityType, label: t.entityType }))].map((f) => (
             <Link key={f.label} href={urlFor({ type: f.value })}>
               <span
-                className={`inline-flex items-center rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
                   (type ?? '') === f.value ? 'bg-ink text-canvas' : 'text-slate hover:bg-well hover:text-ink'
                 }`}
               >

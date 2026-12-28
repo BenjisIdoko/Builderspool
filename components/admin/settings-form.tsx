@@ -57,12 +57,12 @@ export function SettingsForm({
                         <Label htmlFor={d.key} className="text-sm text-ink">
                           {d.label}
                         </Label>
-                        {d.help && <p className="text-xs text-muted-foreground">{d.help}</p>}
+                        {d.help && <p className="text-sm text-muted-foreground">{d.help}</p>}
                       </div>
                     </>
                   ) : (
                     <>
-                      <Label htmlFor={d.key} className="mb-1.5 text-xs text-muted-foreground">
+                      <Label htmlFor={d.key} className="mb-2 text-sm text-muted-foreground">
                         {d.label}
                       </Label>
                       {d.type === 'time' ? (
@@ -79,7 +79,7 @@ export function SettingsForm({
                           defaultValue={String(values[d.key])}
                         />
                       )}
-                      {d.help && <p className="mt-1 text-xs text-muted-foreground">{d.help}</p>}
+                      {d.help && <p className="mt-1 text-sm text-muted-foreground">{d.help}</p>}
                     </>
                   )}
                 </div>

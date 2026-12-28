@@ -27,7 +27,7 @@ export function IdentityCheckCard({ item }: { item: PendingIdentity }) {
         </ActionForm>
         <ActionForm action={rejectIdentityAction} className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-end">
           <input type="hidden" name="userId" value={item.userId} />
-          <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-1 flex-col gap-2">
             <Label htmlFor={`reject-${item.userId}`}>Reason if it does not check out</Label>
             <Input id={`reject-${item.userId}`} name="reason" required />
           </div>

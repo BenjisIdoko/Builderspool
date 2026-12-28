@@ -52,7 +52,7 @@ export function ApprovalChecklist({
           return (
             <li key={item.key}>
               <label
-                className={`flex min-h-12 items-center gap-3 px-4 py-2.5 transition-colors duration-150 has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-ring ${
+                className={`flex min-h-12 items-center gap-3 px-4 py-3 transition-colors duration-150 has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-ring ${
                   canEdit && !locked ? 'cursor-pointer hover:bg-well/60' : ''
                 }`}
               >

@@ -49,7 +49,7 @@ export function MaterialTableRow({
   return (
     <TableRow>
       <TableCell className="py-3 text-ink">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <div className="max-w-64 truncate font-medium">{name}</div>
           {retired && (
             <Badge variant="outline" className="w-fit shrink-0 gap-1 border-border text-muted-foreground">
@@ -58,9 +58,9 @@ export function MaterialTableRow({
             </Badge>
           )}
         </div>
-        <div className="text-xs text-muted-foreground">{category}</div>
+        <div className="text-sm text-muted-foreground">{category}</div>
         {expanded && (
-          <div className="mt-1.5 flex flex-col gap-0.5 text-xs text-slate">
+          <div className="mt-2 flex flex-col gap-0.5 text-sm text-slate">
             {details.length > 0 ? (
               details.map((d) => (
                 <span key={d.label}>
@@ -76,7 +76,7 @@ export function MaterialTableRow({
       </TableCell>
       <TableCell className="py-3 text-ink">{unit}</TableCell>
       <TableCell className="py-3 font-semibold text-ink">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           {priceFormatted}
           {needsPriceReview && <WarningIcon className="size-3.5 text-warning-text" />}
         </div>
@@ -90,11 +90,11 @@ export function MaterialTableRow({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mr-1.5 h-7 rounded-md border border-border-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-well"
+          className="mr-2 h-7 rounded-md border border-border-strong bg-surface px-3 text-sm font-semibold text-ink hover:bg-well"
         >
           {expanded ? 'Hide' : 'View'}
         </button>
-        <Link data-row-action href={`/admin/materials/${id}`} className="inline-flex items-center gap-1.5 text-sm text-brand hover:underline">
+        <Link data-row-action href={`/admin/materials/${id}`} className="inline-flex items-center gap-2 text-sm text-brand hover:underline">
           <PencilSimpleIcon className="size-3.5" />
           Edit
         </Link>

@@ -63,15 +63,15 @@ export default async function AdminDeliveryPricingPage() {
               <input type="hidden" name="id" value={v.id} />
               <div className="mb-3 text-sm font-medium text-ink">{v.name}</div>
               <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor={`kg-${v.id}`}>Maximum load (kg)</Label>
                   <Input id={`kg-${v.id}`} name="maxLoadKg" inputMode="numeric" required defaultValue={v.maxLoadKg} />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor={`len-${v.id}`}>Longest item (m)</Label>
                   <Input id={`len-${v.id}`} name="maxLengthM" inputMode="decimal" defaultValue={v.maxLengthM?.toString() ?? ''} />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor={`rate-${v.id}`}>Rate per km (₦)</Label>
                   <Input id={`rate-${v.id}`} name="ratePerKm" inputMode="decimal" placeholder="Not set" defaultValue={v.ratePerKm?.toString() ?? ''} />
                 </div>
@@ -104,11 +104,11 @@ export default async function AdminDeliveryPricingPage() {
                 </div>
               </div>
               <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto]">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor={`w-${m.id}`}>Weight per unit (kg)</Label>
                   <Input id={`w-${m.id}`} name="unitWeightKg" inputMode="decimal" placeholder="Not set" defaultValue={m.unitWeightKg?.toString() ?? ''} />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor={`l-${m.id}`}>Longest side (m)</Label>
                   <Input id={`l-${m.id}`} name="longestSideM" inputMode="decimal" placeholder="Optional" defaultValue={m.longestSideM?.toString() ?? ''} />
                 </div>

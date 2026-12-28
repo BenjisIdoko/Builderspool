@@ -59,27 +59,27 @@ function AddressForm({
       {address && <input type="hidden" name="id" value={address.id} />}
       <input type="hidden" name="localityId" value={localityId} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`${prefix}-name`}>Name of the person receiving</Label>
           <Input id={`${prefix}-name`} name="contactName" required autoComplete="name" defaultValue={address?.contactName ?? defaultName} />
         </div>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <Label htmlFor={`${prefix}-phone`}>Phone</Label>
           <Input id={`${prefix}-phone`} name="contactPhone" type="tel" inputMode="tel" required autoComplete="tel" defaultValue={address?.contactPhone ?? defaultPhone} />
         </div>
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor={`${prefix}-address`}>Delivery address</Label>
         <Input id={`${prefix}-address`} name="address" required minLength={8} maxLength={200} autoComplete="street-address" placeholder="Site, street and area" defaultValue={address?.address} />
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         <Label htmlFor={`${prefix}-landmark`}>
           Nearest landmark <span className="font-normal text-muted-foreground">(optional)</span>
         </Label>
         <Input id={`${prefix}-landmark`} name="landmark" maxLength={120} autoComplete="off" placeholder="e.g. Opposite the filling station" defaultValue={address?.landmark ?? ''} />
       </div>
       {areas.enabled && (
-        <div className="max-w-sm space-y-1.5">
+        <div className="max-w-sm space-y-2">
           <span id={`${prefix}-area`} className="text-sm font-medium text-ink">
             Area
           </span>
@@ -193,7 +193,7 @@ export function DeliveryAddresses({
               <h3 className="text-pretty text-sm font-semibold text-ink">{a.contactName}</h3>
               {a.isDefault && <Badge variant="success">Default</Badge>}
             </div>
-            <p className="mt-1 flex items-start gap-1.5 text-pretty text-sm text-muted-foreground">
+            <p className="mt-1 flex items-start gap-2 text-pretty text-sm text-muted-foreground">
               <MapPinIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />
               <span>
                 {a.address}

@@ -20,7 +20,7 @@ const RECENT_ORDERS = 5;
 function OverviewCard({ id, title, href, action, children }: { id: string; title: string; href: string; action: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={id} className={`flex flex-col ${ACCOUNT_CARD}`}>
-      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
         <h2 id={id} className="text-heading-sm text-ink">
           {title}
         </h2>
@@ -96,7 +96,7 @@ export default async function AccountPage() {
         </OverviewCard>
 
         <OverviewCard id="savings-heading" title="Savings credit" href="/account/savings" action="Details">
-          <div className="text-xl font-semibold tabular-nums text-ink">{formatNaira(wallet.available)}</div>
+          <div className="text-heading-md font-semibold tabular-nums text-ink">{formatNaira(wallet.available)}</div>
         </OverviewCard>
 
         <OverviewCard id="alerts-heading" title="Price alerts" href="/account/alerts" action="Manage">
@@ -104,7 +104,7 @@ export default async function AccountPage() {
             <p className="text-pretty text-sm text-muted-foreground">No alerts yet. Set a target price on any material.</p>
           ) : (
             <>
-              <div className="text-xl font-semibold tabular-nums text-ink">{priceAlerts.length}</div>
+              <div className="text-heading-md font-semibold tabular-nums text-ink">{priceAlerts.length}</div>
               <p className="mt-1 text-sm tabular-nums text-muted-foreground">
                 {reached} {reached === 1 ? 'target' : 'targets'} reached
               </p>
@@ -114,7 +114,7 @@ export default async function AccountPage() {
       </div>
 
       <section aria-labelledby="orders-heading" className={`mt-4 ${ACCOUNT_CARD}`}>
-        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <h2 id="orders-heading" className="text-heading-sm text-ink">
             Recent orders
           </h2>

@@ -92,7 +92,7 @@ typography:
     price-sm:    { family: sans, size: "1rem",     px: 16, weight: 600, line: 1.2, numerals: tabular, use: "offer rows, cart lines" }
     wordmark:    { family: sans, size: "1.625rem", px: 26, weight: 600, tracking: "-0.03em", mobile: "20px" }
 
-spacing:   # 4px base. Components use 4–24. Sections use the rhythm tokens.
+spacing:   # 4px base. Components use 4–24, no in-between steps (6, 10, 14); 2px only for optical alignment. Sections use the rhythm tokens.
   base: [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128]
   section-rhythm: { phone: { tight: 32, default: 48, loose: 72 }, desktop: { tight: 48, default: 80, loose: 120 } }
 

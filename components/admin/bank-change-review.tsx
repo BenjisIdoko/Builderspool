@@ -61,13 +61,13 @@ export function BankChangeReviewCard({ request }: { request: BankChangeRow }) {
         <Detail label="Account name" oldValue={request.oldAccountName} newValue={request.newAccountName} />
       </dl>
 
-      <p className="mt-3 flex items-center gap-1.5 text-sm text-success">
+      <p className="mt-3 flex items-center gap-2 text-sm text-success">
         <ShieldCheckIcon aria-hidden className="size-4 shrink-0" />
         <span className="tabular-nums">Emailed code confirmed {request.otpVerifiedAt ? formatLagosDateTime(request.otpVerifiedAt) : ''}</span>
       </p>
 
       <div className="mt-4 rounded-md bg-surface p-4">
-        <h4 className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+        <h4 className="flex items-center gap-2 text-sm font-semibold text-ink">
           <PhoneIcon aria-hidden className="size-4" />
           Confirmation call
         </h4>
@@ -77,7 +77,7 @@ export function BankChangeReviewCard({ request }: { request: BankChangeRow }) {
           </p>
         ) : request.callRequired ? (
           <div className="mt-1 space-y-3">
-            <p className="flex items-start gap-1.5 text-pretty text-sm text-warning-text">
+            <p className="flex items-start gap-2 text-pretty text-sm text-warning-text">
               <WarningIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
               <span>
                 Call the owner on <strong className="tabular-nums">{request.seller.phone ?? 'a number you can verify (none on file)'}</strong> and confirm the change, then log it. Approval is blocked until you do.

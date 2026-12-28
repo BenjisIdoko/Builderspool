@@ -21,9 +21,9 @@ export function SellerDirectoryRow({ entry, tiersOn = false }: { entry: SellerDi
     <TableRow>
       <TableCell className="py-3 text-ink">
         <div className="max-w-48 truncate font-medium">{entry.name}</div>
-        <div className="text-xs text-muted-foreground">{entry.category ?? 'No category yet'}</div>
+        <div className="text-sm text-muted-foreground">{entry.category ?? 'No category yet'}</div>
         {expanded && (
-          <div className="mt-1.5 flex flex-col gap-0.5 text-caption text-slate">
+          <div className="mt-2 flex flex-col gap-0.5 text-caption text-slate">
             <span>
               <span className="font-semibold">Email:</span> {entry.email}
             </span>
@@ -44,7 +44,7 @@ export function SellerDirectoryRow({ entry, tiersOn = false }: { entry: SellerDi
       <TableCell className="py-3 text-right font-mono font-medium tabular-nums text-ink"><Money amount={entry.gmvMtd} /></TableCell>
       <TableCell className="py-3">
         {tiersOn ? (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             <Badge variant="outline" className={pillClass(entry.suspended ? 'danger' : 'info')}>
               {entry.suspended ? 'Suspended' : `Tier ${entry.tier}${entry.tierManual ? ' (set by hand)' : ''}`}
             </Badge>
@@ -59,7 +59,7 @@ export function SellerDirectoryRow({ entry, tiersOn = false }: { entry: SellerDi
         {entry.kycStatus === 'PENDING' && (
           <ActionForm
             action={approveKycAction}
-            className="mr-1.5 inline-block"
+            className="mr-2 inline-block"
             confirm={{
               title: `Approve ${entry.name}?`,
               description: 'They can bid and list products straight away. The decision is recorded in the audit log.',
