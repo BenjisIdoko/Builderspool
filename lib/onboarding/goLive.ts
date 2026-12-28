@@ -109,7 +109,15 @@ export function buildGoLiveChecklist(s: GoLiveSnapshot): Checklist {
   steps.push(
     s.sheetsOn
       ? { id: 'sheets', title: 'The sheet engine is on', status: 'done', detail: 'Paid pool orders with a zone join category sheets.' }
-      : { id: 'sheets', title: 'The sheet engine is on', status: 'todo', detail: 'Switch it on when the steps above are done. Until then orders use the older per-material pools.', href: '/admin/settings', cta: 'Open settings' },
+      : {
+          id: 'sheets',
+          title: 'The sheet engine is on',
+          // Not the next move while anything above it is still open.
+          status: steps.every((x) => x.status === 'done' || x.status === 'info') ? 'todo' : 'blocked',
+          detail: 'Switch it on when the steps above are done. Until then orders use the older per-material pools.',
+          href: '/admin/settings',
+          cta: 'Open settings',
+        },
   );
 
   return summarise(steps, (all) => all.every((x) => x.status === 'done' || x.status === 'info'));

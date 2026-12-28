@@ -167,7 +167,6 @@ export default async function AdminDashboardPage() {
       {!readiness.complete && (
         <ChecklistCard
           title="Go-live readiness"
-          intro="What must be true before the sheet engine takes real orders. It reads live data, so a row turns green as soon as the work is done."
           checklist={readiness}
         />
       )}

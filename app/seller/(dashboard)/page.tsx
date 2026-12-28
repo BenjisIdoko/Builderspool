@@ -161,7 +161,6 @@ export default async function SellerDashboardPage() {
       {showChecklist && onboarding && (
         <ChecklistCard
           title="Get ready to sell"
-          intro="Five short steps before your first bid. Each row shows who has the next move."
           checklist={onboarding}
         />
       )}
