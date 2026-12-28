@@ -42,7 +42,6 @@ export function MaterialCard({
               ),
             )}</span>
         </Link>
-        {material.spec && <p className="line-clamp-2 text-sm text-muted-foreground">{material.spec}</p>}
       </CardContent>
 
       <CardFooter className="mt-auto flex-col items-stretch gap-3 border-0 bg-transparent p-0">
