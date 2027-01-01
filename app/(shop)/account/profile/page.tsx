@@ -1,7 +1,6 @@
 import { requireBuyer } from '@/lib/buyer/auth';
 import { AccountShell, ACCOUNT_CARD_PAD } from '@/components/account-shell';
 import { ActionForm } from '@/components/ui/action-form';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ChangePasswordForm } from '@/components/change-password-form';
@@ -19,7 +18,7 @@ export default async function AccountProfilePage() {
         <h2 id="profile-heading" className="mb-4 text-heading-sm text-ink">
           Your details
         </h2>
-        <ActionForm action={updateBuyerProfile} successMessage="Saved." className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ActionForm action={updateBuyerProfile} saveBar className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-2 sm:col-span-2">
             <Label htmlFor="email">Email</Label>
             <Input id="email" value={buyer.email} disabled />
@@ -39,9 +38,6 @@ export default async function AccountProfilePage() {
           <div className="flex flex-col gap-2">
             <Label htmlFor="location">Job site or delivery location</Label>
             <Input id="location" name="location" autoComplete="street-address" defaultValue={buyer.location ?? ''} />
-          </div>
-          <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-            <Button type="submit">Save changes</Button>
           </div>
         </ActionForm>
       </section>

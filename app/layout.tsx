@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { PwaRegister } from '@/components/pwa-register';
+import { Toaster } from '@/components/ui/toast';
 
 // One text face (DESIGN.md v3.0): Plus Jakarta Sans is a variable font, so all
 // weights come from one file per subset. The naira sign (U+20A6) lives in the
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </noscript>
         {children}
         <PwaRegister />
+        <Toaster />
       </body>
     </html>
   );
